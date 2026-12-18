@@ -1,8 +1,8 @@
 {
   "name": "مؤسسة إتقان — متابعة الصلوات",
   "short_name": "إتقان",
-  "start_url": "/etqan-pray/",
-  "scope": "/etqan-pray/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#edf3ef",
   "theme_color": "#0e3b27",
