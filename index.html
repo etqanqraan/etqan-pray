@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#0e3b27" />
-<link rel="apple-touch-icon" href="icon-192.png" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="إتقان" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مؤسسة إتقان — تطبيق متابعة الصلوات</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0e3b27" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="إتقان" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230e3b27'/%3E%3Cpath d='M64 20c14 14 28 24 28 42a28 28 0 0 1-56 0c0-18 14-28 28-42z' fill='%23c69c47'/%3E%3Ccircle cx='64' cy='66' r='11' fill='%230e3b27'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -23,58 +25,64 @@
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 56px; }
 
+    /* Topbar (compact + shrinks on scroll) */
     .topbar {
       background: linear-gradient(135deg, var(--brand), #071e14); color: #fff;
-      padding: 10px 16px; position: sticky; top: 0; z-index: 60;
+      padding: 8px 14px; position: sticky; top: 0; z-index: 60;
       box-shadow: 0 8px 24px rgba(7, 30, 20, 0.28); border-bottom: 2px solid rgba(198,156,71,0.45);
+      transition: padding .2s ease;
     }
+    .topbar.scrolled { padding: 5px 12px; }
     .topbar-inner {
       max-width: 1140px; margin: 0 auto; display: flex; flex-wrap: wrap;
-      align-items: center; justify-content: space-between; gap: 10px;
+      align-items: center; justify-content: space-between; gap: 8px;
     }
-    .topbar-right, .topbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .brand-title { font-weight: 900; font-size: 1.04rem; }
+    .topbar-right, .topbar-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .brand-title { font-weight: 900; font-size: 0.98rem; }
     .clock-pill {
       background: rgba(255,255,255,0.12); border: 1px solid rgba(198,156,71,0.65);
-      border-radius: 999px; padding: 3px 13px; font-size: 0.82rem; font-weight: 800; color: #ffe8a3;
+      border-radius: 999px; padding: 2px 11px; font-size: 0.78rem; font-weight: 800; color: #ffe8a3;
     }
     .net-pill {
-      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
-      border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+      border-radius: 999px; font-size: 0.73rem; font-weight: 800;
     }
     .net-on { background: rgba(21,128,61,0.28); color: #bbf7d0; border: 1px solid rgba(134,239,172,0.45); }
     .net-off { background: rgba(185,28,28,0.32); color: #fecaca; border: 1px solid rgba(252,165,165,0.5); }
 
     .sync-badge {
-      padding: 4px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.18); transition: transform .15s ease;
+      padding: 3px 10px; border-radius: 999px; font-size: 0.73rem; font-weight: 800; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.18);
     }
-    .sync-badge:active { transform: scale(.96); }
     .sync-ok { background: #166534; color: #dcfce7; }
     .sync-pending { background: #b45309; color: #fef3c7; }
     .sync-off { background: #991b1b; color: #fee2e2; }
 
     .top-sync-btn {
       background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(198,156,71,0.55);
-      border-radius: 999px; padding: 4px 11px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+      border-radius: 999px; padding: 3px 10px; font-size: 0.73rem; font-weight: 800; cursor: pointer;
     }
-    .top-sync-btn:hover { background: rgba(198,156,71,0.28); }
 
     .avatar-btn {
-      width: 39px; height: 39px; border-radius: 50%; padding: 0; border: 2px solid var(--gold);
+      width: 34px; height: 34px; border-radius: 50%; padding: 0; border: 2px solid var(--gold);
       background: var(--soft); color: var(--brand); font-weight: 900; cursor: pointer;
       overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.25);
     }
     .avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
 
     .ptimes-strip {
-      max-width: 1140px; margin: 7px auto 0; display: flex; flex-wrap: wrap;
-      gap: 6px; justify-content: center; font-size: 0.74rem;
+      max-width: 1140px; margin: 5px auto 0; display: flex; flex-wrap: wrap;
+      gap: 5px; justify-content: center; align-items: center; font-size: 0.71rem;
+      transition: max-height .2s ease, opacity .2s ease, margin .2s ease;
     }
-    .pt-chip { background: rgba(255,255,255,0.1); padding: 2px 9px; border-radius: 8px; }
+    .topbar.scrolled .ptimes-strip { max-height: 0; opacity: 0; margin: 0; overflow: hidden; }
+    .pt-chip { background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 8px; }
+    .pt-loc-btn {
+      background: rgba(198,156,71,0.22); color: #ffe8a3; border: 1px solid rgba(198,156,71,0.5);
+      border-radius: 8px; padding: 1px 8px; font-size: 0.7rem; font-weight: 800; cursor: pointer;
+    }
 
-    .container { max-width: 1140px; margin: 16px auto; padding: 0 14px; }
+    .container { max-width: 1140px; margin: 14px auto; padding: 0 12px; }
     .alert {
       display: none; padding: 11px 15px; border-radius: 13px; margin-bottom: 12px;
       font-weight: 800; font-size: 0.9rem; border: 1px solid transparent;
@@ -85,118 +93,91 @@
 
     .card {
       background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
-      padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+      padding: 16px; margin-bottom: 13px; box-shadow: var(--shadow);
     }
-    .card h2 { margin: 0 0 12px; font-size: 1.08rem; color: var(--brand); font-weight: 900; }
+    .card h2 { margin: 0 0 12px; font-size: 1.06rem; color: var(--brand); font-weight: 900; }
 
     label { display: block; font-size: 0.83rem; font-weight: 800; margin-bottom: 4px; color: var(--brand); }
     input[type="text"], input[type="password"], input[type="date"], input[type="number"], select {
       width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px;
-      background: #fbfdfb; font-size: 0.92rem; transition: border-color .15s ease, box-shadow .15s ease;
+      background: #fbfdfb; font-size: 0.92rem;
     }
-    input:focus, select:focus { outline: none; border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(25,97,65,0.12); }
+
+    /* Arabic File Picker */
+    .file-wrap { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .file-input-hidden { display: none; }
+    .file-name-txt { font-size: 0.78rem; color: var(--muted); max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .btn {
-      border: none; border-radius: 12px; padding: 9px 14px; font-size: 0.86rem; font-weight: 800;
+      border: none; border-radius: 12px; padding: 9px 14px; font-size: 0.85rem; font-weight: 800;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: transform .12s ease, filter .15s ease, background .15s ease;
+      transition: transform .12s ease, filter .15s ease;
     }
-    .btn:hover { filter: brightness(0.97); }
     .btn:active { transform: scale(0.97); }
-    .btn-brand { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; box-shadow: 0 4px 12px rgba(14,59,39,0.2); }
-    .btn-gold { background: linear-gradient(135deg, #d3a84f, #b48832); color: #fff; box-shadow: 0 4px 12px rgba(198,156,71,0.25); }
+    .btn-brand { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #d3a84f, #b48832); color: #fff; }
     .btn-soft { background: var(--soft); color: var(--brand); border: 1px solid #bfd7c8; }
     .btn-danger { background: var(--err-bg); color: var(--err); border: 1px solid #fecaca; }
-    .btn-rec { background: #b91c1c; color: #fff; padding: 7px 11px; font-size: 0.79rem; border-radius: 11px; border: none; font-weight: 800; cursor: pointer; }
+    .btn-rec { background: #b91c1c; color: #fff; padding: 7px 11px; font-size: 0.78rem; border-radius: 11px; border: none; font-weight: 800; cursor: pointer; }
     .btn-rec.on { animation: blink 1s infinite; }
     @keyframes blink { 50% { opacity: 0.5; } }
 
-    .login-wrap { max-width: 470px; margin: 26px auto; }
+    .login-wrap { max-width: 470px; margin: 24px auto; }
     .acc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
     .acc-card {
       border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: #fbfdfb;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer;
     }
-    .acc-card:hover { border-color: var(--gold); background: var(--soft); }
-
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 13px; }
     .tab-btn {
       background: var(--surface); border: 1px solid var(--line); color: var(--ink);
-      padding: 9px 16px; border-radius: 999px; font-weight: 800; font-size: 0.86rem; cursor: pointer; white-space: nowrap;
-      transition: all .15s ease;
+      padding: 8px 15px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
     }
-    .tab-btn.active { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; border-color: var(--brand); box-shadow: 0 5px 14px rgba(14,59,39,0.2); }
+    .tab-btn.active { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; border-color: var(--brand); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    .kpi { background: linear-gradient(180deg, #fcfefd, #f2f7f4); border: 1px solid var(--line); border-radius: 15px; padding: 12px; text-align: center; }
-    .kpi strong { display: block; font-size: 1.35rem; color: var(--brand); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .kpi { background: #f5f9f6; border: 1px solid var(--line); border-radius: 15px; padding: 12px; text-align: center; }
+    .kpi strong { display: block; font-size: 1.3rem; color: var(--brand); }
     .kpi span { font-size: 0.78rem; color: var(--muted); }
 
-    .prayer-card {
-      border: 1px solid var(--line); border-radius: 17px; padding: 14px 16px; margin-bottom: 11px;
-      background: linear-gradient(180deg, #ffffff, #f8fbf9);
-    }
+    .prayer-card { border: 1px solid var(--line); border-radius: 17px; padding: 14px 16px; margin-bottom: 10px; background: #fcfdfb; }
     .prayer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .prayer-name { font-weight: 900; color: var(--brand); font-size: 0.98rem; }
-    .pill-pts { background: var(--soft); color: var(--brand); padding: 3px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
-    .ev-row { margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.8rem; }
-    audio { height: 30px; max-width: 200px; }
+    .prayer-name { font-weight: 900; color: var(--brand); }
+    .pill-pts { background: var(--soft); color: var(--brand); padding: 3px 10px; border-radius: 999px; font-size: 0.77rem; font-weight: 800; }
+    .ev-row { margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    audio { height: 30px; max-width: 190px; }
 
-    .sunnah-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 9px; }
-    .sunnah-item { border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; cursor: pointer; background: #fcfefd; }
+    .sunnah-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 9px; }
+    .sunnah-item { border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 0.87rem; cursor: pointer; background: #fcfefd; }
     .sunnah-item input { margin-left: 7px; accent-color: var(--brand); }
 
-    .podium-triangle {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: end; margin: 14px 0 18px;
-    }
+    .podium-triangle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: end; margin: 14px 0 18px; }
     @media (max-width: 680px) { .podium-triangle { grid-template-columns: 1fr; align-items: stretch; } }
-    .podium-slot {
-      border-radius: 18px; padding: 16px 12px; text-align: center; border: 1px solid var(--line);
-      background: linear-gradient(180deg, #fff, #f6faf7); box-shadow: var(--shadow);
-    }
-    .slot-1 { order: 2; transform: translateY(-14px); border-color: var(--gold); background: linear-gradient(180deg, var(--gold-soft), #fff); }
+    .podium-slot { border-radius: 18px; padding: 16px 12px; text-align: center; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow); }
+    .slot-1 { order: 2; transform: translateY(-12px); border-color: var(--gold); background: linear-gradient(180deg, var(--gold-soft), #fff); }
     .slot-2 { order: 1; border-color: #94a3b8; }
     .slot-3 { order: 3; border-color: #d97706; }
     @media (max-width: 680px) { .slot-1, .slot-2, .slot-3 { order: unset; transform: none; } }
-
-    .avatar-lg { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--gold); margin: 0 auto 8px; display: block; background: var(--soft); }
-    .avatar-fallback {
-      width: 76px; height: 76px; border-radius: 50%; border: 2.5px solid var(--gold); margin: 0 auto 8px;
-      display: flex; align-items: center; justify-content: center; background: var(--soft); color: var(--brand); font-weight: 900; font-size: 1.5rem;
-    }
+    .avatar-lg { width: 74px; height: 74px; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--gold); margin: 0 auto 8px; display: block; background: var(--soft); }
+    .avatar-fallback { width: 74px; height: 74px; border-radius: 50%; border: 2.5px solid var(--gold); margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; background: var(--soft); color: var(--brand); font-weight: 900; font-size: 1.45rem; }
     .lb-list { display: flex; flex-direction: column; gap: 8px; }
     .lb-row { border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; background: #fcfdfb; }
 
     .sup-card { border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; background: #fcfdfb; }
     .sup-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-
     .hist-day-card { border: 1px solid var(--line); border-radius: 15px; padding: 13px 15px; margin-bottom: 10px; background: #fcfefd; }
     .hist-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .hist-pill { background: var(--soft); color: var(--brand); padding: 3px 9px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; }
 
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(6, 20, 14, 0.55); z-index: 100;
-      display: flex; align-items: center; justify-content: center; padding: 14px;
-    }
-    .modal-box {
-      background: #fff; border-radius: 20px; width: 100%; max-width: 720px; max-height: 89vh;
-      overflow-y: auto; padding: 20px; border: 1px solid var(--line); box-shadow: 0 22px 50px rgba(0,0,0,0.28);
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(6, 20, 14, 0.55); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal-box { background: #fff; border-radius: 20px; width: 100%; max-width: 720px; max-height: 89vh; overflow-y: auto; padding: 20px; border: 1px solid var(--line); }
     .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-    .prayer-review-item {
-      border: 1px solid var(--line); border-radius: 13px; padding: 12px 14px; margin-bottom: 9px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: #fbfdfb;
-    }
+    .prayer-review-item { border: 1px solid var(--line); border-radius: 13px; padding: 12px 14px; margin-bottom: 9px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: #fbfdfb; }
     .prayer-review-item.is-approved { border-color: #86efac; background: #f4fdf7; }
     .prayer-review-item.is-rejected { border-color: #fca5a5; background: #fff7f7; }
-
-    .rev-summary {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      background: var(--soft); border: 1px solid #bfd7c8; border-radius: 14px;
-      padding: 10px 12px; margin: 10px 0 12px; text-align: center;
-    }
+    .rev-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--soft); border: 1px solid #bfd7c8; border-radius: 14px; padding: 10px 12px; margin: 10px 0 12px; text-align: center; }
     .rev-summary strong { display: block; font-size: 1.15rem; color: var(--brand); }
     .rev-summary span { font-size: 0.75rem; color: var(--muted); }
 
@@ -206,14 +187,14 @@
 </head>
 <body>
 
-  <header class="topbar">
+  <header class="topbar" id="mainTopbar">
     <div class="topbar-inner">
       <div class="topbar-right">
         <button type="button" id="headerAvatarBtn" class="avatar-btn hidden" title="إعدادات الحساب والبروفايل" onclick="openProfileModal()">إ</button>
         <div class="brand-title">🕌 مؤسسة إتقان</div>
       </div>
       <div class="clock-pill" id="liveClock">--:--:--</div>
-      <div class="topbar-left">
+      <div class="topbar-left" id="authStatusGroup" class="hidden">
         <div id="netIndicator" class="net-pill net-on">● أونلاين</div>
         <button type="button" class="top-sync-btn" onclick="syncPendingQueue()">🔄 مزامنة</button>
         <div id="syncBadge" class="sync-badge sync-ok" onclick="syncPendingQueue()">🟢 متزامن</div>
@@ -258,8 +239,9 @@
         <div class="card">
           <div class="grid-2">
             <div>
-              <label for="selectedDate">تاريخ التسجيل</label>
+              <label for="selectedDate">تاريخ التسجيل (يوم/شهر/سنة)</label>
               <input type="date" id="selectedDate" onchange="loadLocalAndRemoteDay()" />
+              <div class="hint" id="selectedDateAr" style="margin-top:3px;"></div>
             </div>
             <div>
               <label for="genderSelect">النوع (لمعايير النقاط)</label>
@@ -365,6 +347,31 @@
     </section>
   </main>
 
+  <!-- مودال تحديد الموقع -->
+  <div id="locationModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeLocationModal()">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-top">
+        <strong style="color:var(--brand);">تحديد مدينة الطالب لمواقيت الصلاة</strong>
+        <button type="button" class="btn btn-soft" onclick="closeLocationModal()">✕</button>
+      </div>
+      <div style="margin-bottom:10px;">
+        <button type="button" class="btn btn-gold" style="width:100%" onclick="detectLocationAuto()">📍 حدد موقعي تلقائيًا</button>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div>
+          <label for="locCountry">الدولة</label>
+          <select id="locCountry" onchange="onCountryChange()"></select>
+        </div>
+        <div>
+          <label for="locCity">المدينة</label>
+          <select id="locCity"></select>
+        </div>
+      </div>
+      <button type="button" class="btn btn-brand" style="width:100%" onclick="saveManualLocation()">حفظ المدينة وتحديث المواعيد</button>
+    </div>
+  </div>
+
+  <!-- مودال البروفايل -->
   <div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeProfileModal()">
     <div class="modal-box">
       <div class="modal-top">
@@ -376,7 +383,11 @@
         <div>
           <strong id="modalUserName">-</strong>
           <div class="hint" id="modalUserMeta">-</div>
-          <input type="file" id="avatarFile" accept="image/*" style="margin-top:6px;max-width:250px;" />
+          <div class="file-wrap" style="margin-top:6px;">
+            <input type="file" id="avatarFile" class="file-input-hidden" accept="image/*" onchange="onAvatarPick(event)" />
+            <button type="button" class="btn btn-soft" onclick="document.getElementById('avatarFile').click()">اختر صورة</button>
+            <span id="avatarFileName" class="file-name-txt">لم يتم اختيار ملف</span>
+          </div>
           <button type="button" class="btn btn-gold" style="margin-top:6px;" onclick="uploadNewAvatar()">رفع وتحديث الصورة</button>
         </div>
       </div>
@@ -384,6 +395,9 @@
         <div><label for="curPass">كلمة المرور الحالية</label><input type="password" id="curPass" /></div>
         <div><label for="newPass">كلمة المرور الجديدة</label><input type="password" id="newPass" /></div>
         <div style="display:flex;align-items:flex-end;"><button type="button" class="btn btn-brand" style="width:100%" onclick="changeMyPassword()">تغيير كلمة المرور</button></div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <button type="button" class="btn btn-soft" onclick="closeProfileModal();openLocationModal()">📍 تغيير مدينة مواقيت الصلاة</button>
       </div>
       <div class="hint" style="margin-bottom:6px;">الحسابات المحفوظة (حتى 5):</div>
       <div id="modalAccountsList" class="acc-grid" style="margin-bottom:12px;"></div>
@@ -394,6 +408,7 @@
     </div>
   </div>
 
+  <!-- مودال مراجعة المشرف -->
   <div id="dayReviewModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeDayReviewModal()">
     <div class="modal-box">
       <div class="modal-top">
@@ -420,7 +435,7 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-cxzzPtjt47VKymAGWHUdfyKzGktbPhUco8DUkAesL-1RcGyJJuJxsDi0IyysyMBufw/exec";
-    const KEYS = { ACCOUNTS: "etqan_acc_v4", QUEUE: "etqan_q_v4", CACHE: "etqan_cache_v4_" };
+    const KEYS = { ACCOUNTS: "etqan_acc_v5", QUEUE: "etqan_q_v5", CACHE: "etqan_cache_v5_", LOC: "etqan_loc_v5" };
     const PRAYERS = [
       { key: "fajr", label: "الفجر" }, { key: "dhuhr", label: "الظهر" },
       { key: "asr", label: "العصر" }, { key: "maghrib", label: "المغرب" }, { key: "isha", label: "العشاء" }
@@ -431,24 +446,119 @@
       { id: "العشاء البعدية", label: "العشاء البعدية", pts: 5 }, { id: "صلاة الضحى", label: "الضحى", pts: 10 },
       { id: "الوتر / قيام الليل", label: "الوتر / قيام الليل", pts: 10 }
     ];
+    const COUNTRIES = [
+      { code: "EG", name: "مصر", method: 5, cities: ["القاهرة", "الجيزة", "الإسكندرية", "المنصورة", "أسيوط", "أسوان"] },
+      { code: "SA", name: "السعودية", method: 4, cities: ["الرياض", "مكة المكرمة", "المدينة المنورة", "جدة", "الدمام"] },
+      { code: "AE", name: "الإمارات", method: 8, cities: ["دبي", "أبوظبي", "الشارقة"] },
+      { code: "KW", name: "الكويت", method: 9, cities: ["مدينة الكويت"] },
+      { code: "QA", name: "قطر", method: 10, cities: ["الدوحة"] },
+      { code: "JO", name: "الأردن", method: 3, cities: ["عمّان", "إربد"] },
+      { code: "TR", name: "تركيا", method: 13, cities: ["إسطنبول", "أنقرة"] },
+      { code: "GB", name: "المملكة المتحدة", method: 3, cities: ["لندن", "مانشستر"] }
+    ];
 
     let activeUser = null, activePassword = "", evState = { fajr:{}, dhuhr:{}, asr:{}, maghrib:{}, isha:{} };
     let recorder = null, recChunks = [], recKey = null;
     let supervisorQueueData = [], historyCache = [], modalRecord = null, modalPrayerPts = {};
+    let currentLocation = JSON.parse(localStorage.getItem(KEYS.LOC) || "null") || {
+      mode: "manual", countryCode: "EG", countryName: "مصر", city: "القاهرة", method: 5, prompted: false
+    };
 
+    function getLocalDateStr(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+    function formatArDate(iso) {
+      if (!iso || !iso.includes("-")) return "";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
     function startClock() {
       const f = () => document.getElementById("liveClock").textContent = new Date().toLocaleTimeString("ar-EG", { hour:"2-digit", minute:"2-digit", second:"2-digit" });
       f(); setInterval(f, 1000);
     }
+    window.addEventListener("scroll", () => {
+      document.getElementById("mainTopbar").classList.toggle("scrolled", window.scrollY > 24);
+    });
+
+    function initLocationSelectors() {
+      const cSel = document.getElementById("locCountry");
+      cSel.innerHTML = COUNTRIES.map(c => `<option value="${c.code}">${c.name}</option>`).join("");
+      cSel.value = currentLocation.countryCode || "EG";
+      onCountryChange(currentLocation.city);
+    }
+    function onCountryChange(presetCity) {
+      const code = document.getElementById("locCountry").value;
+      const c = COUNTRIES.find(x => x.code === code) || COUNTRIES[0];
+      const citySel = document.getElementById("locCity");
+      citySel.innerHTML = c.cities.map(ct => `<option value="${ct}">${ct}</option>`).join("");
+      if (presetCity && c.cities.includes(presetCity)) citySel.value = presetCity;
+    }
+    function openLocationModal() { initLocationSelectors(); document.getElementById("locationModal").classList.remove("hidden"); }
+    function closeLocationModal() { document.getElementById("locationModal").classList.add("hidden"); }
+
+    async function persistLocation(loc) {
+      currentLocation = { ...loc, prompted: true };
+      localStorage.setItem(KEYS.LOC, JSON.stringify(currentLocation));
+      await loadPrayerTimes();
+      if (activeUser && navigator.onLine) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "saveLocation", userId: activeUser.id, password: activePassword, location: currentLocation })
+          });
+        } catch (_) {}
+      }
+    }
+    async function saveManualLocation() {
+      const code = document.getElementById("locCountry").value;
+      const c = COUNTRIES.find(x => x.code === code) || COUNTRIES[0];
+      const city = document.getElementById("locCity").value || c.cities[0];
+      await persistLocation({ mode: "manual", countryCode: c.code, countryName: c.name, city, method: c.method, lat: null, lng: null });
+      closeLocationModal();
+      showAlert(`تم حفظ المدينة: ${city}`, "ok");
+    }
+    function detectLocationAuto() {
+      if (!navigator.geolocation) {
+        showAlert("المتصفح لا يدعم تحديد الموقع، اختر مدينتك يدويًا.", "warn");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const lat = pos.coords.latitude, lng = pos.coords.longitude;
+          await persistLocation({ mode: "auto", countryCode: currentLocation.countryCode || "EG", countryName: currentLocation.countryName || "مصر", city: "موقعي الحالي", method: currentLocation.method || 5, lat, lng });
+          closeLocationModal();
+          showAlert("تم تحديد موقعك تلقائيًا.", "ok");
+        },
+        async () => {
+          await persistLocation({ ...currentLocation, mode: "manual", lat: null, lng: null });
+          showAlert("تعذر الحصول على الإذن؛ يمكنك اختيار مدينتك يدويًا.", "warn");
+        },
+        { timeout: 10000 }
+      );
+    }
+
     async function loadPrayerTimes() {
+      const loc = currentLocation || { city: "القاهرة", countryName: "مصر", method: 5 };
+      const labelCity = loc.city || "القاهرة";
       try {
-        const res = await fetch("https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5");
+        const url = (loc.mode === "auto" && loc.lat != null && loc.lng != null)
+          ? `https://api.aladhan.com/v1/timings?latitude=${loc.lat}&longitude=${loc.lng}&method=${loc.method || 5}`
+          : `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(labelCity)}&country=${encodeURIComponent(loc.countryName || "Egypt")}&method=${loc.method || 5}`;
+        const res = await fetch(url);
         const t = (await res.json())?.data?.timings;
         if (!t) return;
         document.getElementById("prayerTimesStrip").innerHTML =
+          `<button type="button" class="pt-loc-btn" onclick="openLocationModal()">📍 ${labelCity}</button>` +
           `<span class="pt-chip">الفجر ${t.Fajr}</span><span class="pt-chip">الظهر ${t.Dhuhr}</span><span class="pt-chip">العصر ${t.Asr}</span><span class="pt-chip">المغرب ${t.Maghrib}</span><span class="pt-chip">العشاء ${t.Isha}</span>`;
-      } catch (_) {}
+      } catch (_) {
+        document.getElementById("prayerTimesStrip").innerHTML = `<button type="button" class="pt-loc-btn" onclick="openLocationModal()">📍 ${labelCity} (تغيير)</button>`;
+      }
     }
+
     function showAlert(msg, type="ok") {
       const el = document.getElementById("globalAlert");
       el.className = `alert ${type}`; el.textContent = msg; el.style.display = "block";
@@ -459,18 +569,18 @@
         ? [{label:"أول الوقت / جماعة في البيت (35)",pts:35},{label:"أول الوقت منفردة (25)",pts:25},{label:"آخر الوقت (10)",pts:10},{label:"لم تُصلَّ / قضاء (0)",pts:0}]
         : [{label:"الصف الأول وتكبيرة الإحرام (35)",pts:35},{label:"جماعة في المسجد (30)",pts:30},{label:"جماعة خارج المسجد (25)",pts:25},{label:"منفرد أول الوقت (20)",pts:20},{label:"منفرد آخر الوقت (10)",pts:10},{label:"لم تُصلَّ / قضاء (0)",pts:0}];
     }
-    function jsonp(url) {
-      return new Promise((resolve, reject) => {
-        const cb = "cb_" + Date.now() + "_" + Math.floor(Math.random()*9999);
-        const s = document.createElement("script");
-        const t = setTimeout(() => { cleanup(); reject(new Error("انتهت المهلة")); }, 15000);
-        function cleanup(){ clearTimeout(t); delete window[cb]; s.remove(); }
-        window[cb] = d => { cleanup(); resolve(d); };
-        s.onerror = () => { cleanup(); reject(new Error("تعذر الاتصال بالسيرفر")); };
-        s.src = `${url}${url.includes("?")?"&":"?"}callback=${cb}`; document.body.appendChild(s);
+    async function postJson(payload) {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
       });
+      return await res.json();
     }
-    async function callGet(url) { return window.location.protocol === "file:" ? await jsonp(url) : await (await fetch(url)).json(); }
+    async function getJson(url) {
+      const res = await fetch(url);
+      return await res.json();
+    }
 
     function getSavedAccounts(){ try{return JSON.parse(localStorage.getItem(KEYS.ACCOUNTS)||"[]");}catch(_){return [];} }
     function setSavedAccounts(a){ localStorage.setItem(KEYS.ACCOUNTS, JSON.stringify(a.slice(0,5))); }
@@ -483,10 +593,7 @@
       ).join("");
     }
     function pickAccount(id){ document.getElementById("loginId").value=id; document.getElementById("loginPass").value=""; document.getElementById("loginPass").focus(); }
-    function openAddAccount(){
-      if (getSavedAccounts().length >= 5) return showAlert("الحد الأقصى 5 حسابات.", "warn");
-      closeProfileModal(); logoutCurrent();
-    }
+    function openAddAccount(){ if (getSavedAccounts().length >= 5) return showAlert("الحد الأقصى 5 حسابات.", "warn"); closeProfileModal(); logoutCurrent(); }
 
     function setHeaderAvatar(){
       const btn = document.getElementById("headerAvatarBtn");
@@ -500,10 +607,9 @@
     function openProfileModal(){
       if (!activeUser) return;
       const saved = getSavedAccounts().find(a => a.id === activeUser.id);
-      const avatarSrc = activeUser.avatar || saved?.avatar || "";
       document.getElementById("modalUserName").textContent = activeUser.name;
       document.getElementById("modalUserMeta").textContent = `${activeUser.role} • ${activeUser.id}`;
-      document.getElementById("modalAvatarImg").src = avatarSrc;
+      document.getElementById("modalAvatarImg").src = activeUser.avatar || saved?.avatar || "";
       document.getElementById("modalAccountsList").innerHTML = getSavedAccounts().map(a =>
         `<div class="acc-card" onclick="closeProfileModal();logoutCurrent();pickAccount('${a.id}')"><div><strong>${a.name}</strong><div class="hint">${a.id}</div></div><span>تبديل</span></div>`
       ).join("");
@@ -511,55 +617,72 @@
     }
     function closeProfileModal(){ document.getElementById("profileModal").classList.add("hidden"); }
 
+    function setAuthVisible(loggedIn) {
+      document.getElementById("authStatusGroup").classList.toggle("hidden", !loggedIn);
+    }
+
     async function doLogin(){
       const id = document.getElementById("loginId").value.trim(), pass = document.getElementById("loginPass").value.trim();
-      if (!id || !pass) return showAlert("أدخل الرقم المؤسسي وكلمة المرور.", "err");
+      if (!id || !pass) return showAlert("الرقم المؤسسي أو كلمة المرور غير صحيحة.", "err");
       const btn = document.getElementById("loginBtn"); btn.disabled = true; btn.textContent = "جاري التحقق...";
       try {
         const d = document.getElementById("selectedDate").value;
-        const res = await callGet(`${SCRIPT_URL}?action=login&userId=${encodeURIComponent(id)}&password=${encodeURIComponent(pass)}&date=${encodeURIComponent(d)}`);
-        if (res.status !== "success") return showAlert(res.message || "بيانات غير صحيحة", "err");
+        const res = await postJson({ action: "login", userId: id, password: pass, date: d });
+        if (res.status !== "success") return showAlert(res.message || "الرقم المؤسسي أو كلمة المرور غير صحيحة", "err");
         const prevSaved = getSavedAccounts().find(x => x.id === res.user.id);
         activeUser = { ...res.user, avatar: res.user.avatar || prevSaved?.avatar || "" };
         activePassword = pass;
+        if (res.user.location) {
+          currentLocation = { ...res.user.location, prompted: true };
+          localStorage.setItem(KEYS.LOC, JSON.stringify(currentLocation));
+          await loadPrayerTimes();
+        } else if (!currentLocation.prompted) {
+          openLocationModal();
+        }
         setSavedAccounts([{id:activeUser.id,name:activeUser.name,role:activeUser.role,avatar:activeUser.avatar||""}, ...getSavedAccounts().filter(x=>x.id!==activeUser.id)]);
         localStorage.setItem(KEYS.CACHE + activeUser.id, JSON.stringify(res));
         document.getElementById("loginView").classList.add("hidden");
         document.getElementById("appView").classList.remove("hidden");
         document.getElementById("supervisorTabBtn").classList.toggle("hidden", !(activeUser.role && !activeUser.role.includes("طالب")));
+        setAuthVisible(true);
         setHeaderAvatar(); applyUserData(res); updateSyncUI(); switchTab("today");
-      } catch(e){ showAlert("خطأ اتصال: "+e.message, "err"); }
+      } catch(e){ showAlert("تعذر الاتصال بالسيرفر، حاول مرة أخرى.", "err"); }
       finally { btn.disabled = false; btn.textContent = "دخول إلى الحساب"; }
     }
-    function logoutCurrent(){ activeUser=null; activePassword=""; setHeaderAvatar(); document.getElementById("appView").classList.add("hidden"); document.getElementById("loginView").classList.remove("hidden"); renderSavedAccountsLogin(); }
+    function logoutCurrent(){ activeUser=null; activePassword=""; setAuthVisible(false); setHeaderAvatar(); document.getElementById("appView").classList.add("hidden"); document.getElementById("loginView").classList.remove("hidden"); renderSavedAccountsLogin(); }
 
+    function onAvatarPick(e){ const f = e.target.files[0]; document.getElementById("avatarFileName").textContent = f ? f.name : "لم يتم اختيار ملف"; }
     async function uploadNewAvatar(){
-      const f = document.getElementById("avatarFile").files[0]; if (!f) return showAlert("اختر صورة.", "warn");
+      const f = document.getElementById("avatarFile").files[0]; if (!f) return showAlert("اختر صورة أولاً.", "warn");
       const r = new FileReader();
       r.onload = async () => {
-        const base64 = r.result.split(",")[1];
-        const mime = f.type || "image/jpeg";
-        await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"updateAvatar",userId:activeUser.id,password:activePassword,fileBase64:base64,mimeType:mime})});
-        const preview = URL.createObjectURL(f);
-        activeUser.avatar = preview;
-        const accs = getSavedAccounts().map(a => a.id === activeUser.id ? {...a, avatar: preview} : a);
-        setSavedAccounts(accs);
-        setHeaderAvatar(); document.getElementById("modalAvatarImg").src = preview;
-        showAlert("تم تحديث الصورة.", "ok");
-        setTimeout(refreshRemoteData, 1800);
+        try {
+          const res = await postJson({ action:"updateAvatar", userId:activeUser.id, password:activePassword, fileBase64:r.result.split(",")[1], mimeType:f.type||"image/jpeg" });
+          if (res.status !== "success") return showAlert(res.message || "تعذر تحديث الصورة.", "err");
+          const url = res.avatar || URL.createObjectURL(f);
+          activeUser.avatar = url;
+          setSavedAccounts(getSavedAccounts().map(a => a.id === activeUser.id ? {...a, avatar: url} : a));
+          setHeaderAvatar(); document.getElementById("modalAvatarImg").src = url;
+          showAlert("تم تحديث الصورة الشخصية.", "ok");
+        } catch(_) { showAlert("تعذر رفع الصورة.", "err"); }
       };
       r.readAsDataURL(f);
     }
     async function changeMyPassword(){
       const c = document.getElementById("curPass").value.trim(), n = document.getElementById("newPass").value.trim();
-      if (!c || !n) return showAlert("أدخل الباسورد الحالي والجديد.", "warn");
-      await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"changePassword",userId:activeUser.id,currentPassword:c,newPassword:n})});
-      activePassword = n; document.getElementById("curPass").value=""; document.getElementById("newPass").value=""; showAlert("تم إرسال تغيير الباسورد.", "ok");
+      if (!c || !n) return showAlert("أدخل كلمة المرور الحالية والجديدة.", "warn");
+      try {
+        const res = await postJson({ action:"changePassword", userId:activeUser.id, currentPassword:c, newPassword:n });
+        if (res.status !== "success") return showAlert(res.message || "لم يتم تغيير كلمة المرور.", "err");
+        activePassword = n; document.getElementById("curPass").value=""; document.getElementById("newPass").value="";
+        showAlert("تم تغيير كلمة المرور بنجاح.", "ok");
+      } catch(_) { showAlert("تعذر الاتصال بالسيرفر؛ لم يتم تغيير كلمة المرور.", "err"); }
     }
 
     function getQueue(){ try{return JSON.parse(localStorage.getItem(KEYS.QUEUE)||"[]");}catch(_){return [];} }
     function setQueue(q){ localStorage.setItem(KEYS.QUEUE, JSON.stringify(q)); updateSyncUI(); }
     function updateSyncUI(){
+      if (!activeUser) return;
       const q = getQueue(), on = navigator.onLine;
       const net = document.getElementById("netIndicator");
       net.className = on ? "net-pill net-on" : "net-pill net-off";
@@ -574,9 +697,9 @@
       if (!navigator.onLine) return showAlert("أنت أوفلاين — لا يمكن المزامنة الآن.", "warn");
       if (!q.length){ await refreshRemoteData(); return showAlert("كل البيانات متزامنة بالفعل.", "ok"); }
       const rem = [];
-      for (const p of q){ try{ await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}); }catch(_){ rem.push(p); } }
+      for (const p of q){ try{ const r = await postJson(p); if (r.status !== "success") rem.push(p); }catch(_){ rem.push(p); } }
       setQueue(rem); showAlert("تمت مزامنة البيانات المعلقة.", "ok");
-      setTimeout(refreshRemoteData, 1200);
+      setTimeout(refreshRemoteData, 1000);
     }
     window.addEventListener("online", ()=>{ updateSyncUI(); if (getQueue().length) syncPendingQueue(); });
     window.addEventListener("offline", updateSyncUI);
@@ -585,14 +708,20 @@
       const opts = optionsFor(document.getElementById("genderSelect").value);
       document.getElementById("prayersContainer").innerHTML = PRAYERS.map(p => `
         <div class="prayer-card">
-          <div class="prayer-top"><span class="prayer-name">صلاة ${p.label}</span><span class="pill-pts" id="pts-${p.key}">0 نقطة</span></div>
-          <select id="sel-${p.key}" onchange="recalc()">${opts.map((o,i)=>`<option value="${o.pts}" data-lbl="${o.label}" ${i===opts.length-1?"selected":""}>${o.label}</option>`).join("")}</select>
+          <div class="prayer-top"><span class="prayer-name">صلاة ${p.label}</span><span class="pill-pts" id="pts-${p.key}">غير محدد</span></div>
+          <select id="sel-${p.key}" onchange="recalc()">
+            <option value="" disabled selected>اختر حالة الصلاة...</option>
+            ${opts.map(o=>`<option value="${o.pts}" data-lbl="${o.label}">${o.label}</option>`).join("")}
+          </select>
           <div class="ev-row">
-            <input type="file" id="file-${p.key}" accept="image/*,audio/*" onchange="onPickFile(event,'${p.key}')" style="max-width:195px;" />
+            <div class="file-wrap">
+              <input type="file" id="file-${p.key}" class="file-input-hidden" accept="image/*,audio/*" onchange="onPickFile(event,'${p.key}')" />
+              <button type="button" class="btn btn-soft" onclick="document.getElementById('file-${p.key}').click()">اختيار إثبات</button>
+              <span id="evlbl-${p.key}" class="file-name-txt">لم يتم اختيار ملف</span>
+            </div>
             <button type="button" class="btn-rec" id="rec-${p.key}" onclick="toggleRec('${p.key}')">🎙️ فويس</button>
             <button type="button" class="btn btn-soft" onclick="savePrayer('${p.key}')">حفظ ${p.label}</button>
             <audio id="aud-${p.key}" controls style="display:none;"></audio>
-            <span id="evlbl-${p.key}" class="hint"></span>
           </div>
         </div>`).join("");
       document.getElementById("sunnahContainer").innerHTML = SUNNAHS.map(s => `<label class="sunnah-item"><span><input type="checkbox" class="scb" value="${s.id}" data-pts="${s.pts}" onchange="recalc()" />${s.label}</span><span class="pill-pts">+${s.pts}</span></label>`).join("");
@@ -600,11 +729,25 @@
     }
     function syncPrayerOptions(){
       const opts = optionsFor(document.getElementById("genderSelect").value);
-      PRAYERS.forEach(p => { const s = document.getElementById(`sel-${p.key}`), cur = Number(s.value||0); s.innerHTML = opts.map((o,i)=>`<option value="${o.pts}" data-lbl="${o.label}" ${o.pts===cur||(cur===0&&i===opts.length-1)?"selected":""}>${o.label}</option>`).join(""); });
+      PRAYERS.forEach(p => {
+        const s = document.getElementById(`sel-${p.key}`);
+        const cur = s.value;
+        s.innerHTML = `<option value="" ${cur===""?"selected":""} disabled>اختر حالة الصلاة...</option>` +
+          opts.map(o=>`<option value="${o.pts}" data-lbl="${o.label}" ${cur!==""&&Number(cur)===o.pts?"selected":""}>${o.label}</option>`).join("");
+      });
       recalc();
     }
     function recalc(){
-      let sum = 0; PRAYERS.forEach(p => { const v = Number(document.getElementById(`sel-${p.key}`)?.value||0); sum+=v; document.getElementById(`pts-${p.key}`).textContent = `${v} نقطة`; });
+      let sum = 0;
+      PRAYERS.forEach(p => {
+        const v = document.getElementById(`sel-${p.key}`)?.value;
+        if (v === "" || v === undefined) {
+          document.getElementById(`pts-${p.key}`).textContent = "غير محدد";
+        } else {
+          const num = Number(v); sum += num;
+          document.getElementById(`pts-${p.key}`).textContent = `${num} نقطة`;
+        }
+      });
       let sSum = 0; document.querySelectorAll(".scb:checked").forEach(c => sSum += Number(c.dataset.pts||0));
       document.getElementById("kpiPray").textContent = sum; document.getElementById("kpiSunnah").textContent = sSum; document.getElementById("kpiInitial").textContent = sum + sSum;
     }
@@ -612,15 +755,19 @@
     function applyUserData(data){
       if (data.user?.avatar){
         activeUser.avatar = data.user.avatar;
-        const accs = getSavedAccounts().map(a => a.id === activeUser.id ? {...a, avatar: data.user.avatar} : a);
-        setSavedAccounts(accs);
+        setSavedAccounts(getSavedAccounts().map(a => a.id === activeUser.id ? {...a, avatar: data.user.avatar} : a));
         setHeaderAvatar();
       }
       const rec = data.currentRecord; evState = {fajr:{},dhuhr:{},asr:{},maghrib:{},isha:{}};
       document.querySelectorAll(".scb").forEach(c=>c.checked=false); document.getElementById("kpiApproved").textContent = "0";
+      PRAYERS.forEach(p => { document.getElementById(`sel-${p.key}`).value = ""; document.getElementById(`evlbl-${p.key}`).textContent = "لم يتم اختيار ملف"; });
       if (rec){
         if (rec.gender){ document.getElementById("genderSelect").value = rec.gender; syncPrayerOptions(); }
-        PRAYERS.forEach(p => { const it = rec[p.key]; if (!it) return; document.getElementById(`sel-${p.key}`).value = String(it.points??0); if (it.evidence){ evState[p.key].existingUrl=it.evidence; document.getElementById(`evlbl-${p.key}`).innerHTML=`<a href="${it.evidence}" target="_blank">إثبات</a>`; } });
+        PRAYERS.forEach(p => {
+          const it = rec[p.key]; if (!it) return;
+          if (it.points !== null && it.points !== undefined && it.status) document.getElementById(`sel-${p.key}`).value = String(it.points);
+          if (it.evidence){ evState[p.key].existingUrl=it.evidence; document.getElementById(`evlbl-${p.key}`).innerHTML=`<a href="${it.evidence}" target="_blank">إثبات مرفق</a>`; }
+        });
         document.querySelectorAll(".scb").forEach(c=>c.checked=(rec.sunnahs||[]).includes(c.value));
         document.getElementById("kpiApproved").textContent = rec.approvedPoints || 0;
       }
@@ -638,16 +785,16 @@
       document.getElementById("histInitSum").textContent = rows.reduce((a,b)=>a+Number(b.initialPoints||0),0);
       document.getElementById("histAppSum").textContent = rows.reduce((a,b)=>a+Number(b.approvedPoints||0),0);
       document.getElementById("historyCards").innerHTML = rows.length ? rows.map(r => {
-        const pills = PRAYERS.map(p => `<span class="hist-pill">${p.label}: ${r[p.key]?.points ?? 0}</span>`).join("");
+        const pills = PRAYERS.map(p => `<span class="hist-pill">${p.label}: ${r[p.key]?.points ?? "-"}</span>`).join("");
         return `<div class="hist-day-card">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong>${r.date}</strong>
+            <strong>${formatArDate(r.date)}</strong>
             <span class="pill-pts">${r.reviewStatus} • معتمد: ${r.approvedPoints} / مبدئي: ${r.initialPoints}</span>
           </div>
           <div class="hist-pills">${pills}<span class="hist-pill">سنن: ${r.sunnahPoints||0}</span></div>
           ${r.supervisorNotes ? `<div class="hint" style="margin-top:6px;">ملاحظة المشرف: ${r.supervisorNotes}</div>` : ""}
         </div>`;
-      }).join("") : `<div class="hint">لا توجد سجلات في هذه الفترة.</div>`;
+      }).join("") : `<div class="hint">لا توجد بيانات بعد.</div>`;
     }
 
     function onLbRangeChange(){
@@ -658,6 +805,11 @@
       fetchLeaderboard();
     }
     function renderLeaderboard(list){
+      if (!list || !list.length) {
+        document.getElementById("podiumTriangle").innerHTML = "";
+        document.getElementById("leaderboardCards").innerHTML = `<div class="hint">لا توجد بيانات بعد.</div>`;
+        return;
+      }
       const top = list.slice(0,3);
       const medals = { 0:"🥇 الأول", 1:"🥈 الثاني", 2:"🥉 الثالث" };
       const slotCls = { 0:"slot-1", 1:"slot-2", 2:"slot-3" };
@@ -685,22 +837,22 @@
       const range = document.getElementById("lbRange")?.value || "all";
       const now = new Date();
       let from = "", to = "";
-      if (range === "week") { const d = new Date(now); d.setDate(d.getDate()-7); from = d.toISOString().split("T")[0]; to = now.toISOString().split("T")[0]; }
-      else if (range === "month") { const d = new Date(now); d.setDate(d.getDate()-30); from = d.toISOString().split("T")[0]; to = now.toISOString().split("T")[0]; }
+      if (range === "week") { const d = new Date(now); d.setDate(d.getDate()-7); from = getLocalDateStr(d); to = getLocalDateStr(now); }
+      else if (range === "month") { const d = new Date(now); d.setDate(d.getDate()-30); from = getLocalDateStr(d); to = getLocalDateStr(now); }
       else if (range === "custom") { from = document.getElementById("lbFrom").value; to = document.getElementById("lbTo").value; }
       try {
-        const d = await callGet(`${SCRIPT_URL}?action=getLeaderboard&from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`);
+        const d = await getJson(`${SCRIPT_URL}?action=getLeaderboard&from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`);
         if (d.status === "success") renderLeaderboard(d.leaderboard || []);
-      } catch(_){ showAlert("تعذر تحديث لوحة الشرف.", "warn"); }
+      } catch(_){ renderLeaderboard([]); }
     }
 
     async function fetchSupervisorQueue(){
       try {
-        const d = await callGet(`${SCRIPT_URL}?action=getSupervisorQueue&userId=${encodeURIComponent(activeUser.id)}&password=${encodeURIComponent(activePassword)}`);
+        const d = await postJson({ action:"getSupervisorQueue", userId:activeUser.id, password:activePassword });
         if (d.status !== "success") return showAlert(d.message || "تعذر جلب المراجعة", "err");
         supervisorQueueData = (d.queue || []).map((r, i) => ({ ...r, _uid: `${r.userId}_${r.date}_${r.rowIndex || i}` }));
         renderSupervisorQueue();
-      } catch(e){ showAlert("خطأ في جلب الطلبات: " + e.message, "err"); }
+      } catch(e){ showAlert("خطأ في جلب الطلبات.", "err"); }
     }
     function getFilteredSupervisor(){
       const q = (document.getElementById("supSearch")?.value||"").trim().toLowerCase(), st = document.getElementById("supFilterStatus")?.value||"الكل";
@@ -713,7 +865,7 @@
           <div class="sup-head">
             <div>
               <strong>${r.name}</strong> <span class="hint">(${r.role} • ${r.userId})</span>
-              <div class="hint">التاريخ: ${r.date} • المبدئي: <strong>${r.initialPoints}</strong> • الحالة: <strong>${r.reviewStatus}</strong></div>
+              <div class="hint">التاريخ: ${formatArDate(r.date)} • المبدئي: <strong>${r.initialPoints}</strong> • الحالة: <strong>${r.reviewStatus}</strong></div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" class="btn btn-soft" onclick="openDayReviewModalByUid('${r._uid}')">📋 عرض اليوم كامل</button>
@@ -721,17 +873,12 @@
             </div>
           </div>
         </div>
-      `).join("") : `<div class="hint">لا توجد سجلات مطابقة.</div>`;
+      `).join("") : `<div class="hint">لا توجد بيانات بعد.</div>`;
     }
-
     function buildPrayersDetailFallback(r){
       if (Array.isArray(r.prayersDetail) && r.prayersDetail.length) return r.prayersDetail;
-      return PRAYERS.map(p => ({
-        key: p.key, label: p.label,
-        status: r[p.key]?.status || "-", points: Number(r[p.key]?.points || 0), evidence: r[p.key]?.evidence || ""
-      }));
+      return PRAYERS.map(p => ({ key:p.key, label:p.label, status:r[p.key]?.status||"-", points:Number(r[p.key]?.points||0), evidence:r[p.key]?.evidence||"" }));
     }
-
     function updateReviewSummary(){
       const praySum = Object.values(modalPrayerPts).reduce((a,b)=>a+Number(b||0),0);
       const sunSum = Number(modalRecord?.sunnahPoints||0);
@@ -741,36 +888,22 @@
       document.getElementById("revTotalSum").textContent = total;
       document.getElementById("modalApprovedPts").value = total;
     }
-
     function openDayReviewModalByUid(uid){
-      const r = supervisorQueueData.find(x => x._uid === uid);
-      if (!r) return showAlert("تعذر العثور على السجل.", "warn");
+      const r = supervisorQueueData.find(x => x._uid === uid); if (!r) return;
       modalRecord = r;
       const details = buildPrayersDetailFallback(r);
       modalPrayerPts = {};
       details.forEach(p => modalPrayerPts[p.key] = r.reviewStatus === "مرفوض" ? 0 : Number(p.points || 0));
-
-      document.getElementById("dayReviewTitle").textContent = `${r.name} — سجل ${r.date}`;
+      document.getElementById("dayReviewTitle").textContent = `${r.name} — سجل ${formatArDate(r.date)}`;
       document.getElementById("dayReviewMeta").textContent = `الحالة الحالية: ${r.reviewStatus} • السنن: ${r.sunnahPoints || 0} نقطة • المبدئي: ${r.initialPoints}`;
       document.getElementById("dayReviewPrayers").innerHTML = details.map(p => {
         const ev = String(p.evidence || "").trim();
         const evHtml = ev ? `<a href="${ev}" target="_blank" rel="noopener">فتح الإثبات</a>` : `<span>بدون إثبات</span>`;
-        const initPts = Number(p.points || 0);
-        const curPts = modalPrayerPts[p.key];
-        const cls = curPts > 0 ? "is-approved" : "is-rejected";
-        return `
-          <div class="prayer-review-item ${cls}" id="rev-item-${p.key}">
-            <div>
-              <strong>${p.label}</strong>: ${p.status || "-"}
-              <span class="pill-pts" id="rev-pts-${p.key}">${curPts} نقطة</span>
-              <div class="hint">${evHtml}</div>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-soft" onclick="setPrayerDecision('${p.key}',${initPts})">اعتماد (${initPts})</button>
-              <button type="button" class="btn btn-danger" onclick="setPrayerDecision('${p.key}',0)">رفض / خصم</button>
-            </div>
-          </div>
-        `;
+        const initPts = Number(p.points || 0), curPts = modalPrayerPts[p.key];
+        return `<div class="prayer-review-item ${curPts>0?"is-approved":"is-rejected"}" id="rev-item-${p.key}">
+          <div><strong>${p.label}</strong>: ${p.status||"-"} <span class="pill-pts" id="rev-pts-${p.key}">${curPts} نقطة</span><div class="hint">${evHtml}</div></div>
+          <div style="display:flex;gap:6px;"><button type="button" class="btn btn-soft" onclick="setPrayerDecision('${p.key}',${initPts})">اعتماد (${initPts})</button><button type="button" class="btn btn-danger" onclick="setPrayerDecision('${p.key}',0)">رفض / خصم</button></div>
+        </div>`;
       }).join("");
       document.getElementById("modalNotes").value = r.supervisorNotes || "";
       updateReviewSummary();
@@ -778,51 +911,66 @@
     }
     function setPrayerDecision(key, pts){
       modalPrayerPts[key] = Number(pts || 0);
-      const el = document.getElementById(`rev-pts-${key}`);
-      const row = document.getElementById(`rev-item-${key}`);
+      const el = document.getElementById(`rev-pts-${key}`), row = document.getElementById(`rev-item-${key}`);
       if (el) el.textContent = `${modalPrayerPts[key]} نقطة`;
-      if (row) {
-        row.classList.toggle("is-approved", modalPrayerPts[key] > 0);
-        row.classList.toggle("is-rejected", modalPrayerPts[key] === 0);
-      }
+      if (row){ row.classList.toggle("is-approved", modalPrayerPts[key]>0); row.classList.toggle("is-rejected", modalPrayerPts[key]===0); }
       updateReviewSummary();
     }
     function closeDayReviewModal(){ document.getElementById("dayReviewModal").classList.add("hidden"); }
-    async function saveModalDecision(status){
-      if (!modalRecord) return;
-      await sendApproval(modalRecord, status, Number(document.getElementById("modalApprovedPts").value||0), document.getElementById("modalNotes").value.trim());
-      closeDayReviewModal();
-    }
-    async function quickApproveByUid(uid, status, pts, note){
-      const r = supervisorQueueData.find(x => x._uid === uid);
-      if (r) await sendApproval(r, status, pts, note);
-    }
+    async function saveModalDecision(status){ if (!modalRecord) return; await sendApproval(modalRecord, status, Number(document.getElementById("modalApprovedPts").value||0), document.getElementById("modalNotes").value.trim()); closeDayReviewModal(); }
+    async function quickApproveByUid(uid, status, pts, note){ const r = supervisorQueueData.find(x => x._uid === uid); if (r) await sendApproval(r, status, pts, note); }
     async function sendApproval(r, reviewStatus, approvedPoints, supervisorNotes){
       try {
-        await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"approvePrayerRecord",userId:activeUser.id,password:activePassword,rowIndex:r.rowIndex,targetDate:r.date,targetUserId:r.userId,reviewStatus,approvedPoints,supervisorNotes})});
+        const res = await postJson({ action:"approvePrayerRecord", userId:activeUser.id, password:activePassword, rowIndex:r.rowIndex, targetDate:r.date, targetUserId:r.userId, reviewStatus, approvedPoints, supervisorNotes });
+        if (res.status !== "success") return showAlert(res.message || "تعذر الحفظ", "err");
         r.reviewStatus = reviewStatus; r.approvedPoints = approvedPoints; r.supervisorNotes = supervisorNotes;
         showAlert(`تم تحديث حالة ${r.name} إلى: ${reviewStatus}`, "ok");
         renderSupervisorQueue();
-      } catch(e){ showAlert("تعذر الحفظ: "+e.message, "err"); }
+      } catch(_){ showAlert("تعذر الحفظ.", "err"); }
     }
 
-    function loadLocalAndRemoteDay(){ const c = JSON.parse(localStorage.getItem(KEYS.CACHE+activeUser?.id)||"null"), d = document.getElementById("selectedDate").value; if (c) applyUserData({...c, currentRecord:(c.history||[]).find(x=>x.date===d)||null}); if (navigator.onLine) refreshRemoteData(); }
-    async function refreshRemoteData(){ if (!activeUser) return; try{ const d = document.getElementById("selectedDate").value; const res = await callGet(`${SCRIPT_URL}?action=login&userId=${encodeURIComponent(activeUser.id)}&password=${encodeURIComponent(activePassword)}&date=${encodeURIComponent(d)}`); if (res.status==="success"){ localStorage.setItem(KEYS.CACHE+activeUser.id,JSON.stringify(res)); applyUserData(res); } }catch(_){} }
-    function onPickFile(e,k){ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ evState[k]={...(evState[k]||{}),fileBase64:r.result.split(",")[1],fileName:f.name,mimeType:f.type||"application/octet-stream"}; document.getElementById(`evlbl-${k}`).textContent=`جاهز: ${f.name}`; const aud=document.getElementById(`aud-${k}`); if((f.type||"").startsWith("audio/")){aud.src=URL.createObjectURL(f);aud.style.display="inline-block";} }; r.readAsDataURL(f); }
-    async function toggleRec(k){ const b=document.getElementById(`rec-${k}`); if(recKey===k&&recorder?.state==="recording"){recorder.stop();b.classList.remove("on");b.textContent="🎙️ فويس";return;} if(recKey)return showAlert("أنهِ التسجيل الحالي أولاً.","warn"); try{ const s=await navigator.mediaDevices.getUserMedia({audio:true}); recChunks=[]; recorder=new MediaRecorder(s); recKey=k; recorder.ondataavailable=e=>e.data.size&&recChunks.push(e.data); recorder.onstop=()=>{ const blob=new Blob(recChunks,{type:"audio/webm"}); const r=new FileReader(); r.onload=()=>{ evState[k]={...(evState[k]||{}),fileBase64:r.result.split(",")[1],fileName:`voice_${k}.webm`,mimeType:"audio/webm"}; document.getElementById(`evlbl-${k}`).textContent=`جاهز: voice_${k}.webm`; const aud=document.getElementById(`aud-${k}`); aud.src=URL.createObjectURL(blob); aud.style.display="inline-block"; }; r.readAsDataURL(blob); s.getTracks().forEach(t=>t.stop()); recKey=null; }; recorder.start(); b.classList.add("on"); b.textContent="⏹️ إيقاف"; }catch(_){ showAlert("تعذر الوصول للميكروفون.","err"); } }
+    function loadLocalAndRemoteDay(){
+      const iso = document.getElementById("selectedDate").value;
+      document.getElementById("selectedDateAr").textContent = formatArDate(iso);
+      const c = JSON.parse(localStorage.getItem(KEYS.CACHE+activeUser?.id)||"null");
+      if (c) applyUserData({...c, currentRecord:(c.history||[]).find(x=>x.date===iso)||null});
+      if (navigator.onLine) refreshRemoteData();
+    }
+    async function refreshRemoteData(){
+      if (!activeUser) return;
+      try {
+        const d = document.getElementById("selectedDate").value;
+        const res = await postJson({ action:"login", userId:activeUser.id, password:activePassword, date:d });
+        if (res.status==="success"){ localStorage.setItem(KEYS.CACHE+activeUser.id,JSON.stringify(res)); applyUserData(res); }
+      } catch(_){}
+    }
+    function onPickFile(e,k){ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ evState[k]={...(evState[k]||{}),fileBase64:r.result.split(",")[1],fileName:f.name,mimeType:f.type||"application/octet-stream"}; document.getElementById(`evlbl-${k}`).textContent=f.name; const aud=document.getElementById(`aud-${k}`); if((f.type||"").startsWith("audio/")){aud.src=URL.createObjectURL(f);aud.style.display="inline-block";} }; r.readAsDataURL(f); }
+    async function toggleRec(k){ const b=document.getElementById(`rec-${k}`); if(recKey===k&&recorder?.state==="recording"){recorder.stop();b.classList.remove("on");b.textContent="🎙️ فويس";return;} if(recKey)return showAlert("أنهِ التسجيل الحالي أولاً.","warn"); try{ const s=await navigator.mediaDevices.getUserMedia({audio:true}); recChunks=[]; recorder=new MediaRecorder(s); recKey=k; recorder.ondataavailable=e=>e.data.size&&recChunks.push(e.data); recorder.onstop=()=>{ const blob=new Blob(recChunks,{type:"audio/webm"}); const r=new FileReader(); r.onload=()=>{ evState[k]={...(evState[k]||{}),fileBase64:r.result.split(",")[1],fileName:`voice_${k}.webm`,mimeType:"audio/webm"}; document.getElementById(`evlbl-${k}`).textContent=`voice_${k}.webm`; const aud=document.getElementById(`aud-${k}`); aud.src=URL.createObjectURL(blob); aud.style.display="inline-block"; }; r.readAsDataURL(blob); s.getTracks().forEach(t=>t.stop()); recKey=null; }; recorder.start(); b.classList.add("on"); b.textContent="⏹️ إيقاف"; }catch(_){ showAlert("تعذر الوصول للميكروفون.","err"); } }
     async function savePrayer(singleKey){
       const prayersPayload = {}; let sum = 0;
-      PRAYERS.forEach(p=>{ const s=document.getElementById(`sel-${p.key}`), pts=Number(s.value||0); sum+=pts; prayersPayload[p.key]={status:s.options[s.selectedIndex]?.dataset?.lbl||"",points:pts,fileBase64:evState[p.key]?.fileBase64||"",fileName:evState[p.key]?.fileName||"",mimeType:evState[p.key]?.mimeType||"",existingEvidence:evState[p.key]?.existingUrl||""}; });
+      for (const p of PRAYERS){
+        const s=document.getElementById(`sel-${p.key}`);
+        if (singleKey === p.key && s.value === "") return showAlert(`اختر حالة صلاة ${p.label} أولاً.`, "warn");
+        const pts = s.value === "" ? "" : Number(s.value);
+        if (pts !== "") sum += pts;
+        prayersPayload[p.key]={status:s.value===""?"":(s.options[s.selectedIndex]?.dataset?.lbl||""),points:pts,fileBase64:evState[p.key]?.fileBase64||"",fileName:evState[p.key]?.fileName||"",mimeType:evState[p.key]?.mimeType||"",existingEvidence:evState[p.key]?.existingUrl||""};
+      }
       const sunnahs=[]; let sSum=0; document.querySelectorAll(".scb:checked").forEach(c=>{sunnahs.push(c.value);sSum+=Number(c.dataset.pts||0);});
       const payload = {action:"submitPrayers",singlePrayer:singleKey||null,userId:activeUser.id,password:activePassword,date:document.getElementById("selectedDate").value,gender:document.getElementById("genderSelect").value,prayers:prayersPayload,sunnahs,sunnahPoints:sSum,totalInitialPoints:sum+sSum};
       if (!navigator.onLine){ setQueue([...getQueue(),payload]); return showAlert("حُفظ محلياً للمزامنة.","warn"); }
-      try{ await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}); showAlert(singleKey?"تم حفظ الصلاة بنجاح.":"تم حفظ التقرير اليومي.","ok"); setTimeout(refreshRemoteData,1200); }
+      try{ const res = await postJson(payload); if (res.status!=="success"){ setQueue([...getQueue(),payload]); return showAlert("أُضيفت للمزامنة المعلقة.","warn"); } showAlert(singleKey?"تم حفظ الصلاة بنجاح.":"تم حفظ التقرير اليومي.","ok"); setTimeout(refreshRemoteData,1000); }
       catch(_){ setQueue([...getQueue(),payload]); showAlert("أُضيفت للبيانات المعلقة.","warn"); }
     }
     function switchTab(n){ document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===n)); document.querySelectorAll(".tab-pane").forEach(p=>p.classList.add("hidden")); document.getElementById(`tab-${n}`).classList.remove("hidden"); if(n==="leaderboard"&&navigator.onLine)fetchLeaderboard(); if(n==="supervisor"&&navigator.onLine)fetchSupervisorQueue(); }
 
-    document.getElementById("selectedDate").value = new Date().toISOString().split("T")[0];
-    startClock(); loadPrayerTimes(); buildUI(); renderSavedAccountsLogin(); updateSyncUI();
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+    }
+
+    const todayIso = getLocalDateStr();
+    document.getElementById("selectedDate").value = todayIso;
+    document.getElementById("selectedDateAr").textContent = formatArDate(todayIso);
+    startClock(); loadPrayerTimes(); buildUI(); renderSavedAccountsLogin();
   </script>
 </body>
 </html>
