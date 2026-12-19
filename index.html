@@ -181,6 +181,11 @@
     .rev-summary strong { display: block; font-size: 1.15rem; color: var(--brand); }
     .rev-summary span { font-size: 0.75rem; color: var(--muted); }
 
+    .geo-box {
+      margin-bottom: 12px; padding: 12px; border-radius: 14px;
+      background: #f4f9f5; border: 1px solid #bfd7c8;
+    }
+
     .hidden { display: none !important; }
     .hint { font-size: 0.79rem; color: var(--muted); }
   </style>
@@ -194,7 +199,7 @@
         <div class="brand-title">🕌 مؤسسة إتقان</div>
       </div>
       <div class="clock-pill" id="liveClock">--:--:--</div>
-      <div class="topbar-left" id="authStatusGroup" class="hidden">
+      <div class="topbar-left hidden" id="authStatusGroup">
         <div id="netIndicator" class="net-pill net-on">● أونلاين</div>
         <button type="button" class="top-sync-btn" onclick="syncPendingQueue()">🔄 مزامنة</button>
         <div id="syncBadge" class="sync-badge sync-ok" onclick="syncPendingQueue()">🟢 متزامن</div>
@@ -357,6 +362,14 @@
       <div style="margin-bottom:10px;">
         <button type="button" class="btn btn-gold" style="width:100%" onclick="detectLocationAuto()">📍 حدد موقعي تلقائيًا</button>
       </div>
+      <div id="geoConfirmBox" class="geo-box hidden">
+        <div style="font-weight:800;color:var(--brand);margin-bottom:4px;">هل هذا موقعك الصحيح؟</div>
+        <div id="geoDetectedText" style="font-size:0.92rem;font-weight:700;margin-bottom:10px;">جاري تحديد اسم المكان...</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-brand" style="flex:1" onclick="confirmDetectedLocation()">✅ نعم، هذا موقعي</button>
+          <button type="button" class="btn btn-soft" onclick="rejectDetectedLocation()">تعديل يدويًا</button>
+        </div>
+      </div>
       <div class="grid-2" style="margin-bottom:12px;">
         <div>
           <label for="locCountry">الدولة</label>
@@ -460,8 +473,9 @@
     let activeUser = null, activePassword = "", evState = { fajr:{}, dhuhr:{}, asr:{}, maghrib:{}, isha:{} };
     let recorder = null, recChunks = [], recKey = null;
     let supervisorQueueData = [], historyCache = [], modalRecord = null, modalPrayerPts = {};
+    let pendingGeoLocation = null;
     let currentLocation = JSON.parse(localStorage.getItem(KEYS.LOC) || "null") || {
-      mode: "manual", countryCode: "EG", countryName: "مصر", city: "القاهرة", method: 5, prompted: false
+      mode: "manual", countryCode: "EG", countryName: "مصر", governorate: "", city: "القاهرة", method: 5, prompted: false
     };
 
     function getLocalDateStr(d = new Date()) {
@@ -474,6 +488,14 @@
       if (!iso || !iso.includes("-")) return "";
       const [y, m, d] = iso.split("-");
       return `${d}/${m}/${y}`;
+    }
+    function formatLocationLabel(loc) {
+      if (!loc) return "مصر — القاهرة";
+      const country = (loc.countryName || "").trim();
+      const gov = (loc.governorate || "").trim();
+      const city = (loc.city || "").trim();
+      const parts = [country, gov, city].filter((v, i, a) => v && a.indexOf(v) === i);
+      return parts.length ? parts.join(" — ") : "مصر — القاهرة";
     }
     function startClock() {
       const f = () => document.getElementById("liveClock").textContent = new Date().toLocaleTimeString("ar-EG", { hour:"2-digit", minute:"2-digit", second:"2-digit" });
@@ -496,66 +518,135 @@
       citySel.innerHTML = c.cities.map(ct => `<option value="${ct}">${ct}</option>`).join("");
       if (presetCity && c.cities.includes(presetCity)) citySel.value = presetCity;
     }
-    function openLocationModal() { initLocationSelectors(); document.getElementById("locationModal").classList.remove("hidden"); }
-    function closeLocationModal() { document.getElementById("locationModal").classList.add("hidden"); }
+    function openLocationModal() {
+      pendingGeoLocation = null;
+      document.getElementById("geoConfirmBox").classList.add("hidden");
+      initLocationSelectors();
+      document.getElementById("locationModal").classList.remove("hidden");
+    }
+    function closeLocationModal() {
+      pendingGeoLocation = null;
+      document.getElementById("geoConfirmBox").classList.add("hidden");
+      document.getElementById("locationModal").classList.add("hidden");
+    }
 
     async function persistLocation(loc) {
       currentLocation = { ...loc, prompted: true };
       localStorage.setItem(KEYS.LOC, JSON.stringify(currentLocation));
       await loadPrayerTimes();
-      if (activeUser && navigator.onLine) {
-        try {
-          await fetch(SCRIPT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "saveLocation", userId: activeUser.id, password: activePassword, location: currentLocation })
-          });
-        } catch (_) {}
-      }
     }
     async function saveManualLocation() {
       const code = document.getElementById("locCountry").value;
       const c = COUNTRIES.find(x => x.code === code) || COUNTRIES[0];
       const city = document.getElementById("locCity").value || c.cities[0];
-      await persistLocation({ mode: "manual", countryCode: c.code, countryName: c.name, city, method: c.method, lat: null, lng: null });
+      const loc = { mode: "manual", countryCode: c.code, countryName: c.name, governorate: "", city, method: c.method, lat: null, lng: null };
+      await persistLocation(loc);
       closeLocationModal();
-      showAlert(`تم حفظ المدينة: ${city}`, "ok");
+      showAlert(`تم حفظ الموقع: ${formatLocationLabel(loc)}`, "ok");
     }
+
+    async function reverseGeocode(lat, lng) {
+      try {
+        const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&accept-language=ar`;
+        const res = await fetch(url, { headers: { "Accept": "application/json" } });
+        const data = await res.json();
+        const addr = data?.address || {};
+        const country = (addr.country || currentLocation.countryName || "مصر").trim();
+        const governorate = (addr.state || addr.province || addr.region || "").trim();
+        const city = (addr.city || addr.town || addr.village || addr.county || addr.suburb || governorate || "القاهرة").trim();
+        const countryCode = (addr.country_code || currentLocation.countryCode || "EG").toUpperCase();
+        const matchedCountry = COUNTRIES.find(c => c.code === countryCode);
+        const method = matchedCountry ? matchedCountry.method : (currentLocation.method || 5);
+        return { country, governorate, city, countryCode, method };
+      } catch (_) {
+        return null;
+      }
+    }
+
     function detectLocationAuto() {
       if (!navigator.geolocation) {
         showAlert("المتصفح لا يدعم تحديد الموقع، اختر مدينتك يدويًا.", "warn");
         return;
       }
+      const box = document.getElementById("geoConfirmBox");
+      const txt = document.getElementById("geoDetectedText");
+      box.classList.remove("hidden");
+      txt.textContent = "جاري قراءة الإحداثيات واسم الدولة والمدينة...";
+
       navigator.geolocation.getCurrentPosition(
         async (pos) => {
-          const lat = pos.coords.latitude, lng = pos.coords.longitude;
-          await persistLocation({ mode: "auto", countryCode: currentLocation.countryCode || "EG", countryName: currentLocation.countryName || "مصر", city: "موقعي الحالي", method: currentLocation.method || 5, lat, lng });
-          closeLocationModal();
-          showAlert("تم تحديد موقعك تلقائيًا.", "ok");
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const geo = await reverseGeocode(lat, lng);
+
+          if (geo) {
+            pendingGeoLocation = {
+              mode: "auto",
+              countryCode: geo.countryCode,
+              countryName: geo.country,
+              governorate: geo.governorate,
+              city: geo.city,
+              method: geo.method,
+              lat,
+              lng
+            };
+            txt.textContent = formatLocationLabel(pendingGeoLocation);
+          } else {
+            pendingGeoLocation = {
+              mode: "auto",
+              countryCode: currentLocation.countryCode || "EG",
+              countryName: currentLocation.countryName || "مصر",
+              governorate: currentLocation.governorate || "",
+              city: currentLocation.city || "القاهرة",
+              method: currentLocation.method || 5,
+              lat,
+              lng
+            };
+            txt.textContent = `${formatLocationLabel(pendingGeoLocation)} (تقريبي)`;
+          }
         },
         async () => {
+          pendingGeoLocation = null;
+          box.classList.add("hidden");
           await persistLocation({ ...currentLocation, mode: "manual", lat: null, lng: null });
-          showAlert("تعذر الحصول على الإذن؛ يمكنك اختيار مدينتك يدويًا.", "warn");
+          showAlert("تعذر الحصول على الإذن؛ يمكنك اختيار الدولة والمدينة يدويًا.", "warn");
         },
         { timeout: 10000 }
       );
     }
 
+    async function confirmDetectedLocation() {
+      if (!pendingGeoLocation) return;
+      const loc = pendingGeoLocation;
+      pendingGeoLocation = null;
+      document.getElementById("geoConfirmBox").classList.add("hidden");
+      await persistLocation(loc);
+      closeLocationModal();
+      showAlert(`تم تأكيد الموقع: ${formatLocationLabel(loc)}`, "ok");
+    }
+
+    function rejectDetectedLocation() {
+      pendingGeoLocation = null;
+      document.getElementById("geoConfirmBox").classList.add("hidden");
+      initLocationSelectors();
+      showAlert("اختر الدولة والمدينة يدويًا ثم اضغط حفظ.", "warn");
+    }
+
     async function loadPrayerTimes() {
-      const loc = currentLocation || { city: "القاهرة", countryName: "مصر", method: 5 };
-      const labelCity = loc.city || "القاهرة";
+      const loc = currentLocation || { countryName: "مصر", governorate: "", city: "القاهرة", method: 5 };
+      const labelLocation = formatLocationLabel(loc);
       try {
         const url = (loc.mode === "auto" && loc.lat != null && loc.lng != null)
           ? `https://api.aladhan.com/v1/timings?latitude=${loc.lat}&longitude=${loc.lng}&method=${loc.method || 5}`
-          : `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(labelCity)}&country=${encodeURIComponent(loc.countryName || "Egypt")}&method=${loc.method || 5}`;
+          : `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(loc.city || "القاهرة")}&country=${encodeURIComponent(loc.countryName || "Egypt")}&method=${loc.method || 5}`;
         const res = await fetch(url);
         const t = (await res.json())?.data?.timings;
         if (!t) return;
         document.getElementById("prayerTimesStrip").innerHTML =
-          `<button type="button" class="pt-loc-btn" onclick="openLocationModal()">📍 ${labelCity}</button>` +
+          `<button type="button" class="pt-loc-btn" onclick="openLocationModal()">📍 ${labelLocation}</button>` +
           `<span class="pt-chip">الفجر ${t.Fajr}</span><span class="pt-chip">الظهر ${t.Dhuhr}</span><span class="pt-chip">العصر ${t.Asr}</span><span class="pt-chip">المغرب ${t.Maghrib}</span><span class="pt-chip">العشاء ${t.Isha}</span>`;
       } catch (_) {
-        document.getElementById("prayerTimesStrip").innerHTML = `<button type="button" class="pt-loc-btn" onclick="openLocationModal()">📍 ${labelCity} (تغيير)</button>`;
+        document.getElementById("prayerTimesStrip").innerHTML = `<button type="button" class="pt-loc-btn" onclick="openLocationModal()">📍 ${labelLocation} (تغيير)</button>`;
       }
     }
 
@@ -632,11 +723,7 @@
         const prevSaved = getSavedAccounts().find(x => x.id === res.user.id);
         activeUser = { ...res.user, avatar: res.user.avatar || prevSaved?.avatar || "" };
         activePassword = pass;
-        if (res.user.location) {
-          currentLocation = { ...res.user.location, prompted: true };
-          localStorage.setItem(KEYS.LOC, JSON.stringify(currentLocation));
-          await loadPrayerTimes();
-        } else if (!currentLocation.prompted) {
+        if (!currentLocation.prompted) {
           openLocationModal();
         }
         setSavedAccounts([{id:activeUser.id,name:activeUser.name,role:activeUser.role,avatar:activeUser.avatar||""}, ...getSavedAccounts().filter(x=>x.id!==activeUser.id)]);
