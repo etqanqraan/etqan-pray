@@ -260,7 +260,7 @@
   </header>
 
   <div id="accountToast" class="account-toast hidden">
-    <span id="accountToastText">👤 تم الدخول إلى الحساب</span>
+    <span id="accountToastText">👤 هذا حساب: -</span>
     <button type="button" onclick="switchFromToast()">تبديل الحساب</button>
   </div>
 
@@ -1008,6 +1008,18 @@
       setSavedAccounts(getSavedAccounts().map(a => a.id === id ? { ...a, pass: "" } : a));
       if (localStorage.getItem(KEYS.LAST_ACC) === id) localStorage.removeItem(KEYS.LAST_ACC);
     }
+    function isAuthRejectedMessage(msg) {
+      const m = String(msg || "").toLowerCase();
+      return (
+        m.includes("كلمة المرور") ||
+        m.includes("غير صحيحة") ||
+        m.includes("غير صحيح") ||
+        m.includes("password") ||
+        m.includes("invalid") ||
+        m.includes("غير نشط") ||
+        m.includes("غير موجود")
+      );
+    }
     function renderSavedAccountsLogin(){
       const accs = getSavedAccounts(); const wrap = document.getElementById("savedAccountsContainer");
       if (!accs.length) return wrap.classList.add("hidden");
@@ -1044,6 +1056,21 @@
     function closeProfileModal(){ document.getElementById("profileModal").classList.add("hidden"); }
     function setAuthVisible(loggedIn) { document.getElementById("authStatusGroup").classList.toggle("hidden", !loggedIn); }
 
+    function activateSessionFromData(res, pass) {
+      const prevSaved = getSavedAccounts().find(x => x.id === res.user.id);
+      activeUser = { ...res.user, avatar: res.user.avatar || prevSaved?.avatar || "" };
+      activePassword = pass;
+      const isStaff = Boolean(activeUser.role && !activeUser.role.includes("طالب"));
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      document.getElementById("supervisorTabBtn").classList.toggle("hidden", !isStaff);
+      document.getElementById("homeSupCard").classList.toggle("hidden", !isStaff);
+      document.getElementById("addRaqaeqToggleBtn").classList.toggle("hidden", !isStaff);
+      setAuthVisible(true); setHeaderAvatar(); applyUserData(res); updateSyncUI();
+      switchTab("home");
+      showAccountToast(activeUser.name);
+    }
+
     async function doLogin(isAuto = false){
       const id = document.getElementById("loginId").value.trim(), pass = document.getElementById("loginPass").value.trim();
       if (!id || !pass) return showAlert("الرقم المؤسسي أو كلمة المرور غير صحيحة.", "err");
@@ -1051,32 +1078,41 @@
       try {
         const res = await postJson({ action:"login", userId:id, password:pass, date:document.getElementById("selectedDate").value });
         if (res.status !== "success") {
-          removeAccountPass(id);
-          logoutCurrent(false);
-          document.getElementById("loginId").value = id;
-          document.getElementById("loginPass").value = "";
-          return showAlert(isAuto ? "تم تغيير كلمة المرور؛ يرجى إدخال كلمة المرور الجديدة." : (res.message || "الرقم المؤسسي أو كلمة المرور غير صحيحة"), "err");
+          if (isAuthRejectedMessage(res.message)) {
+            removeAccountPass(id);
+            logoutCurrent(false);
+            document.getElementById("loginId").value = id;
+            document.getElementById("loginPass").value = "";
+            return showAlert("تم تغيير كلمة المرور؛ يرجى إدخال كلمة المرور الجديدة.", "err");
+          }
+          if (isAuto) {
+            const cached = JSON.parse(localStorage.getItem(KEYS.CACHE + id) || "null");
+            if (cached?.user) {
+              activateSessionFromData(cached, pass);
+              return;
+            }
+          }
+          return showAlert(res.message || "الرقم المؤسسي أو كلمة المرور غير صحيحة", "err");
         }
-        const prevSaved = getSavedAccounts().find(x => x.id === res.user.id);
-        activeUser = { ...res.user, avatar: res.user.avatar || prevSaved?.avatar || "" };
-        activePassword = pass;
         if (!currentLocation.prompted) openLocationModal();
         setSavedAccounts([
-          { id:activeUser.id, name:activeUser.name, role:activeUser.role, avatar:activeUser.avatar||"", pass:pass },
-          ...getSavedAccounts().filter(x => x.id !== activeUser.id)
+          { id:res.user.id, name:res.user.name, role:res.user.role, avatar:res.user.avatar||"", pass:pass },
+          ...getSavedAccounts().filter(x => x.id !== res.user.id)
         ]);
-        localStorage.setItem(KEYS.LAST_ACC, activeUser.id);
-        localStorage.setItem(KEYS.CACHE + activeUser.id, JSON.stringify(res));
-        const isStaff = Boolean(activeUser.role && !activeUser.role.includes("طالب"));
-        document.getElementById("loginView").classList.add("hidden");
-        document.getElementById("appView").classList.remove("hidden");
-        document.getElementById("supervisorTabBtn").classList.toggle("hidden", !isStaff);
-        document.getElementById("homeSupCard").classList.toggle("hidden", !isStaff);
-        document.getElementById("addRaqaeqToggleBtn").classList.toggle("hidden", !isStaff);
-        setAuthVisible(true); setHeaderAvatar(); applyUserData(res); updateSyncUI();
-        loadRaqaeqRemote(); switchTab("home");
-        showAccountToast(activeUser.name);
-      } catch(_){ showAlert("تعذر الاتصال بالسيرفر، حاول مرة أخرى.", "err"); }
+        localStorage.setItem(KEYS.LAST_ACC, res.user.id);
+        localStorage.setItem(KEYS.CACHE + res.user.id, JSON.stringify(res));
+        activateSessionFromData(res, pass);
+        loadRaqaeqRemote();
+      } catch(_){
+        if (isAuto) {
+          const cached = JSON.parse(localStorage.getItem(KEYS.CACHE + id) || "null");
+          if (cached?.user) {
+            activateSessionFromData(cached, pass);
+            return;
+          }
+        }
+        showAlert("تعذر الاتصال بالسيرفر، حاول مرة أخرى.", "err");
+      }
       finally { btn.disabled = false; btn.textContent = "🚀 دخول إلى الحساب"; }
     }
     function logoutCurrent(clearSavedPass = true){
@@ -1090,13 +1126,14 @@
       renderSavedAccountsLogin();
     }
     function tryAutoLoginOnBoot(){
+      if (activeUser) return;
       const lastId = localStorage.getItem(KEYS.LAST_ACC);
       if (!lastId) return;
       const acc = getSavedAccounts().find(x => x.id === lastId);
       if (!acc || !acc.pass) return;
       document.getElementById("loginId").value = acc.id;
       document.getElementById("loginPass").value = acc.pass;
-      if (navigator.onLine) doLogin(true);
+      doLogin(true);
     }
 
     function onAvatarPick(e){ const f = e.target.files[0]; document.getElementById("avatarFileName").textContent = f ? f.name : "لم يتم اختيار ملف"; }
@@ -1150,7 +1187,7 @@
         try{
           const r = await postJson(p);
           if (r.status !== "success") {
-            if (String(r.message || "").includes("كلمة المرور") || String(r.message || "").includes("الهوية")) {
+            if (isAuthRejectedMessage(r.message)) {
               removeAccountPass(p.userId);
               logoutCurrent(false);
               return showAlert("تم تغيير كلمة المرور؛ يرجى تسجيل الدخول من جديد.", "err");
@@ -1161,7 +1198,11 @@
       }
       setQueue(rem); showAlert("تمت مزامنة البيانات المعلقة.", "ok"); setTimeout(refreshRemoteData, 1000);
     }
-    window.addEventListener("online", ()=>{ updateSyncUI(); if (getQueue().length) syncPendingQueue(); });
+    window.addEventListener("online", ()=>{
+      updateSyncUI();
+      if (!activeUser) tryAutoLoginOnBoot();
+      if (getQueue().length) syncPendingQueue();
+    });
     window.addEventListener("offline", updateSyncUI);
 
     function buildUI(){
@@ -1211,7 +1252,7 @@
     }
 
     function applyUserData(data){
-      if (data.user?.avatar){
+      if (data.user?.avatar && activeUser){
         activeUser.avatar = data.user.avatar;
         setSavedAccounts(getSavedAccounts().map(a => a.id === activeUser.id ? {...a, avatar: data.user.avatar} : a));
         setHeaderAvatar();
@@ -1292,7 +1333,7 @@
       try {
         const res = await postJson({ action:"login", userId:activeUser.id, password:activePassword, date:document.getElementById("selectedDate").value });
         if (res.status === "success"){ localStorage.setItem(KEYS.CACHE+activeUser.id,JSON.stringify(res)); applyUserData(res); }
-        else if (String(res.message || "").includes("كلمة المرور") || String(res.message || "").includes("غير نشط")) {
+        else if (isAuthRejectedMessage(res.message)) {
           removeAccountPass(activeUser.id);
           logoutCurrent(false);
           showAlert("تم تغيير كلمة المرور؛ يرجى تسجيل الدخول من جديد.", "err");
