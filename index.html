@@ -69,6 +69,19 @@
     .alert.warn { background: var(--warn-bg); color: var(--warn); border-color: #fcd34d; }
     .alert.err { background: var(--err-bg); color: var(--err); border-color: #fca5a5; }
 
+    /* 5s account toast */
+    .account-toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #0e3b27; color: #fff; border: 2px solid var(--gold);
+      border-radius: 999px; padding: 9px 16px; z-index: 120;
+      display: flex; align-items: center; gap: 10px; box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+      font-size: 0.86rem; font-weight: 800; max-width: 94vw;
+    }
+    .account-toast button {
+      background: var(--gold); color: #0e3b27; border: none; border-radius: 999px;
+      padding: 4px 11px; font-size: 0.78rem; font-weight: 900; cursor: pointer;
+    }
+
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px; margin-bottom: 13px; box-shadow: var(--shadow); }
     .card h2 { margin: 0 0 12px; font-size: 1.06rem; color: var(--brand); font-weight: 900; }
 
@@ -245,6 +258,11 @@
       <span class="pt-chip">⏳ جاري جلب مواقيت الصلاة...</span>
     </div>
   </header>
+
+  <div id="accountToast" class="account-toast hidden">
+    <span id="accountToastText">👤 تم الدخول إلى الحساب</span>
+    <button type="button" onclick="switchFromToast()">تبديل الحساب</button>
+  </div>
 
   <main class="container">
     <div id="globalAlert" class="alert"></div>
@@ -633,7 +651,15 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-cxzzPtjt47VKymAGWHUdfyKzGktbPhUco8DUkAesL-1RcGyJJuJxsDi0IyysyMBufw/exec";
-    const KEYS = { ACCOUNTS: "etqan_acc_v5", QUEUE: "etqan_q_v5", CACHE: "etqan_cache_v5_", LOC: "etqan_loc_v5", RQ: "etqan_rq_v2", ADHKAR: "etqan_adhkar_v1_" };
+    const KEYS = {
+      ACCOUNTS: "etqan_acc_v5",
+      LAST_ACC: "etqan_last_acc_v5",
+      QUEUE: "etqan_q_v5",
+      CACHE: "etqan_cache_v5_",
+      LOC: "etqan_loc_v5",
+      RQ: "etqan_rq_v2",
+      ADHKAR: "etqan_adhkar_v1_"
+    };
     const PRAYERS = [
       { key: "fajr", label: "الفجر", ico: "🌄" },
       { key: "dhuhr", label: "الظهر", ico: "☀️" },
@@ -688,7 +714,7 @@
     let activeUser = null, activePassword = "", evState = { fajr:{}, dhuhr:{}, asr:{}, maghrib:{}, isha:{} };
     let recorder = null, recChunks = [], recKey = null;
     let supervisorQueueData = [], historyCache = [], modalRecord = null, modalPrayerPts = {};
-    let pendingGeoLocation = null, currentAdhkarCat = "morning";
+    let pendingGeoLocation = null, currentAdhkarCat = "morning", toastTimer = null;
     let raqaeqList = [...FALLBACK_RAQAEQ], raqaeqIndex = 0;
     let currentLocation = JSON.parse(localStorage.getItem(KEYS.LOC) || "null") || {
       mode: "manual", countryCode: "EG", countryName: "مصر", governorate: "", city: "القاهرة", method: 5, prompted: false
@@ -709,6 +735,22 @@
       f(); setInterval(f, 1000);
     }
     window.addEventListener("scroll", () => { document.getElementById("mainTopbar").classList.toggle("scrolled", window.scrollY > 24); });
+
+    function showAccountToast(name) {
+      const el = document.getElementById("accountToast");
+      document.getElementById("accountToastText").textContent = `👤 هذا حساب: ${name}`;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 5000);
+    }
+    function hideAccountToast() {
+      clearTimeout(toastTimer);
+      document.getElementById("accountToast").classList.add("hidden");
+    }
+    function switchFromToast() {
+      hideAccountToast();
+      logoutCurrent(false);
+    }
 
     /* الأذكار التفاعلية في الرئيسية */
     function getAdhkarCounts() {
@@ -962,14 +1004,24 @@
 
     function getSavedAccounts(){ try{return JSON.parse(localStorage.getItem(KEYS.ACCOUNTS)||"[]");}catch(_){return [];} }
     function setSavedAccounts(a){ localStorage.setItem(KEYS.ACCOUNTS, JSON.stringify(a.slice(0,5))); }
+    function removeAccountPass(id){
+      setSavedAccounts(getSavedAccounts().map(a => a.id === id ? { ...a, pass: "" } : a));
+      if (localStorage.getItem(KEYS.LAST_ACC) === id) localStorage.removeItem(KEYS.LAST_ACC);
+    }
     function renderSavedAccountsLogin(){
       const accs = getSavedAccounts(); const wrap = document.getElementById("savedAccountsContainer");
       if (!accs.length) return wrap.classList.add("hidden");
       wrap.classList.remove("hidden");
       document.getElementById("savedAccountsList").innerHTML = accs.map(a => `<div class="acc-card" onclick="pickAccount('${a.id}')"><div><strong>${a.name}</strong><div class="hint">${a.role} • ${a.id}</div></div><span>دخول</span></div>`).join("");
     }
-    function pickAccount(id){ document.getElementById("loginId").value=id; document.getElementById("loginPass").value=""; document.getElementById("loginPass").focus(); }
-    function openAddAccount(){ if (getSavedAccounts().length >= 5) return showAlert("الحد الأقصى 5 حسابات.", "warn"); closeProfileModal(); logoutCurrent(); }
+    function pickAccount(id){
+      const acc = getSavedAccounts().find(x => x.id === id);
+      document.getElementById("loginId").value = id;
+      document.getElementById("loginPass").value = acc?.pass || "";
+      if (acc?.pass) doLogin(true);
+      else document.getElementById("loginPass").focus();
+    }
+    function openAddAccount(){ if (getSavedAccounts().length >= 5) return showAlert("الحد الأقصى 5 حسابات.", "warn"); closeProfileModal(); logoutCurrent(false); }
 
     function setHeaderAvatar(){
       const btn = document.getElementById("headerAvatarBtn");
@@ -986,24 +1038,34 @@
       document.getElementById("modalUserName").textContent = activeUser.name;
       document.getElementById("modalUserMeta").textContent = `${activeUser.role} • ${activeUser.id}`;
       document.getElementById("modalAvatarImg").src = activeUser.avatar || saved?.avatar || "";
-      document.getElementById("modalAccountsList").innerHTML = getSavedAccounts().map(a => `<div class="acc-card" onclick="closeProfileModal();logoutCurrent();pickAccount('${a.id}')"><div><strong>${a.name}</strong><div class="hint">${a.id}</div></div><span>تبديل</span></div>`).join("");
+      document.getElementById("modalAccountsList").innerHTML = getSavedAccounts().map(a => `<div class="acc-card" onclick="closeProfileModal();logoutCurrent(false);pickAccount('${a.id}')"><div><strong>${a.name}</strong><div class="hint">${a.id}</div></div><span>تبديل</span></div>`).join("");
       document.getElementById("profileModal").classList.remove("hidden");
     }
     function closeProfileModal(){ document.getElementById("profileModal").classList.add("hidden"); }
     function setAuthVisible(loggedIn) { document.getElementById("authStatusGroup").classList.toggle("hidden", !loggedIn); }
 
-    async function doLogin(){
+    async function doLogin(isAuto = false){
       const id = document.getElementById("loginId").value.trim(), pass = document.getElementById("loginPass").value.trim();
       if (!id || !pass) return showAlert("الرقم المؤسسي أو كلمة المرور غير صحيحة.", "err");
       const btn = document.getElementById("loginBtn"); btn.disabled = true; btn.textContent = "جاري التحقق...";
       try {
         const res = await postJson({ action:"login", userId:id, password:pass, date:document.getElementById("selectedDate").value });
-        if (res.status !== "success") return showAlert(res.message || "الرقم المؤسسي أو كلمة المرور غير صحيحة", "err");
+        if (res.status !== "success") {
+          removeAccountPass(id);
+          logoutCurrent(false);
+          document.getElementById("loginId").value = id;
+          document.getElementById("loginPass").value = "";
+          return showAlert(isAuto ? "تم تغيير كلمة المرور؛ يرجى إدخال كلمة المرور الجديدة." : (res.message || "الرقم المؤسسي أو كلمة المرور غير صحيحة"), "err");
+        }
         const prevSaved = getSavedAccounts().find(x => x.id === res.user.id);
         activeUser = { ...res.user, avatar: res.user.avatar || prevSaved?.avatar || "" };
         activePassword = pass;
         if (!currentLocation.prompted) openLocationModal();
-        setSavedAccounts([{id:activeUser.id,name:activeUser.name,role:activeUser.role,avatar:activeUser.avatar||""}, ...getSavedAccounts().filter(x=>x.id!==activeUser.id)]);
+        setSavedAccounts([
+          { id:activeUser.id, name:activeUser.name, role:activeUser.role, avatar:activeUser.avatar||"", pass:pass },
+          ...getSavedAccounts().filter(x => x.id !== activeUser.id)
+        ]);
+        localStorage.setItem(KEYS.LAST_ACC, activeUser.id);
         localStorage.setItem(KEYS.CACHE + activeUser.id, JSON.stringify(res));
         const isStaff = Boolean(activeUser.role && !activeUser.role.includes("طالب"));
         document.getElementById("loginView").classList.add("hidden");
@@ -1013,10 +1075,29 @@
         document.getElementById("addRaqaeqToggleBtn").classList.toggle("hidden", !isStaff);
         setAuthVisible(true); setHeaderAvatar(); applyUserData(res); updateSyncUI();
         loadRaqaeqRemote(); switchTab("home");
+        showAccountToast(activeUser.name);
       } catch(_){ showAlert("تعذر الاتصال بالسيرفر، حاول مرة أخرى.", "err"); }
       finally { btn.disabled = false; btn.textContent = "🚀 دخول إلى الحساب"; }
     }
-    function logoutCurrent(){ activeUser=null; activePassword=""; setAuthVisible(false); setHeaderAvatar(); document.getElementById("appView").classList.add("hidden"); document.getElementById("loginView").classList.remove("hidden"); renderSavedAccountsLogin(); }
+    function logoutCurrent(clearSavedPass = true){
+      hideAccountToast();
+      if (clearSavedPass && activeUser?.id) removeAccountPass(activeUser.id);
+      localStorage.removeItem(KEYS.LAST_ACC);
+      activeUser = null; activePassword = "";
+      setAuthVisible(false); setHeaderAvatar();
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+      renderSavedAccountsLogin();
+    }
+    function tryAutoLoginOnBoot(){
+      const lastId = localStorage.getItem(KEYS.LAST_ACC);
+      if (!lastId) return;
+      const acc = getSavedAccounts().find(x => x.id === lastId);
+      if (!acc || !acc.pass) return;
+      document.getElementById("loginId").value = acc.id;
+      document.getElementById("loginPass").value = acc.pass;
+      if (navigator.onLine) doLogin(true);
+    }
 
     function onAvatarPick(e){ const f = e.target.files[0]; document.getElementById("avatarFileName").textContent = f ? f.name : "لم يتم اختيار ملف"; }
     async function uploadNewAvatar(){
@@ -1041,7 +1122,9 @@
       try {
         const res = await postJson({ action:"changePassword", userId:activeUser.id, currentPassword:c, newPassword:n });
         if (res.status !== "success") return showAlert(res.message || "لم يتم تغيير كلمة المرور.", "err");
-        activePassword = n; document.getElementById("curPass").value=""; document.getElementById("newPass").value="";
+        activePassword = n;
+        setSavedAccounts(getSavedAccounts().map(a => a.id === activeUser.id ? {...a, pass: n} : a));
+        document.getElementById("curPass").value=""; document.getElementById("newPass").value="";
         showAlert("تم تغيير كلمة المرور بنجاح.", "ok");
       } catch(_) { showAlert("تعذر الاتصال بالسيرفر؛ لم يتم تغيير كلمة المرور.", "err"); }
     }
@@ -1063,7 +1146,19 @@
       if (!navigator.onLine) return showAlert("أنت أوفلاين — لا يمكن المزامنة الآن.", "warn");
       if (!q.length){ await refreshRemoteData(); return showAlert("كل البيانات متزامنة بالفعل.", "ok"); }
       const rem = [];
-      for (const p of q){ try{ const r = await postJson(p); if (r.status !== "success") rem.push(p); }catch(_){ rem.push(p); } }
+      for (const p of q){
+        try{
+          const r = await postJson(p);
+          if (r.status !== "success") {
+            if (String(r.message || "").includes("كلمة المرور") || String(r.message || "").includes("الهوية")) {
+              removeAccountPass(p.userId);
+              logoutCurrent(false);
+              return showAlert("تم تغيير كلمة المرور؛ يرجى تسجيل الدخول من جديد.", "err");
+            }
+            rem.push(p);
+          }
+        }catch(_){ rem.push(p); }
+      }
       setQueue(rem); showAlert("تمت مزامنة البيانات المعلقة.", "ok"); setTimeout(refreshRemoteData, 1000);
     }
     window.addEventListener("online", ()=>{ updateSyncUI(); if (getQueue().length) syncPendingQueue(); });
@@ -1192,7 +1287,18 @@
     async function sendApproval(r, reviewStatus, approvedPoints, supervisorNotes){ try { const res = await postJson({ action:"approvePrayerRecord", userId:activeUser.id, password:activePassword, rowIndex:r.rowIndex, targetDate:r.date, targetUserId:r.userId, reviewStatus, approvedPoints, supervisorNotes }); if (res.status !== "success") return showAlert(res.message || "تعذر الحفظ", "err"); r.reviewStatus = reviewStatus; r.approvedPoints = approvedPoints; r.supervisorNotes = supervisorNotes; showAlert(`تم تحديث حالة ${r.name} إلى: ${reviewStatus}`, "ok"); renderSupervisorQueue(); } catch(_){ showAlert("تعذر الحفظ.", "err"); } }
 
     function loadLocalAndRemoteDay(){ const iso = document.getElementById("selectedDate").value; document.getElementById("selectedDateAr").textContent = formatArDate(iso); const c = JSON.parse(localStorage.getItem(KEYS.CACHE+activeUser?.id)||"null"); if (c) applyUserData({...c, currentRecord:(c.history||[]).find(x=>x.date===iso)||null}); if (navigator.onLine) refreshRemoteData(); }
-    async function refreshRemoteData(){ if (!activeUser) return; try { const res = await postJson({ action:"login", userId:activeUser.id, password:activePassword, date:document.getElementById("selectedDate").value }); if (res.status==="success"){ localStorage.setItem(KEYS.CACHE+activeUser.id,JSON.stringify(res)); applyUserData(res); } } catch(_){} }
+    async function refreshRemoteData(){
+      if (!activeUser) return;
+      try {
+        const res = await postJson({ action:"login", userId:activeUser.id, password:activePassword, date:document.getElementById("selectedDate").value });
+        if (res.status === "success"){ localStorage.setItem(KEYS.CACHE+activeUser.id,JSON.stringify(res)); applyUserData(res); }
+        else if (String(res.message || "").includes("كلمة المرور") || String(res.message || "").includes("غير نشط")) {
+          removeAccountPass(activeUser.id);
+          logoutCurrent(false);
+          showAlert("تم تغيير كلمة المرور؛ يرجى تسجيل الدخول من جديد.", "err");
+        }
+      } catch(_){}
+    }
     function onPickFile(e,k){ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ evState[k]={...(evState[k]||{}),fileBase64:r.result.split(",")[1],fileName:f.name,mimeType:f.type||"application/octet-stream"}; document.getElementById(`evlbl-${k}`).textContent=f.name; const aud=document.getElementById(`aud-${k}`); if((f.type||"").startsWith("audio/")){aud.src=URL.createObjectURL(f);aud.style.display="inline-block";} }; r.readAsDataURL(f); }
     async function toggleRec(k){ const b=document.getElementById(`rec-${k}`); if(recKey===k&&recorder?.state==="recording"){recorder.stop();b.classList.remove("on");b.textContent="🎙️ فويس";return;} if(recKey)return showAlert("أنهِ التسجيل الحالي أولاً.","warn"); try{ const s=await navigator.mediaDevices.getUserMedia({audio:true}); recChunks=[]; recorder=new MediaRecorder(s); recKey=k; recorder.ondataavailable=e=>e.data.size&&recChunks.push(e.data); recorder.onstop=()=>{ const blob=new Blob(recChunks,{type:"audio/webm"}); const r=new FileReader(); r.onload=()=>{ evState[k]={...(evState[k]||{}),fileBase64:r.result.split(",")[1],fileName:`voice_${k}.webm`,mimeType:"audio/webm"}; document.getElementById(`evlbl-${k}`).textContent=`voice_${k}.webm`; const aud=document.getElementById(`aud-${k}`); aud.src=URL.createObjectURL(blob); aud.style.display="inline-block"; }; r.readAsDataURL(blob); s.getTracks().forEach(t=>t.stop()); recKey=null; }; recorder.start(); b.classList.add("on"); b.textContent="⏹️ إيقاف"; }catch(_){ showAlert("تعذر الوصول للميكروفون.","err"); } }
 
@@ -1222,7 +1328,7 @@
     const todayIso = getLocalDateStr();
     document.getElementById("selectedDate").value = todayIso;
     document.getElementById("selectedDateAr").textContent = formatArDate(todayIso);
-    initCalendarWidgets(); renderAdhkarList(); renderRaqaeq(); startClock(); loadPrayerTimes(); buildUI(); renderSavedAccountsLogin();
+    initCalendarWidgets(); renderAdhkarList(); renderRaqaeq(); startClock(); loadPrayerTimes(); buildUI(); renderSavedAccountsLogin(); tryAutoLoginOnBoot();
   </script>
 </body>
 </html>
