@@ -32,7 +32,7 @@
       box-shadow: 0 8px 24px rgba(7, 30, 20, 0.28); border-bottom: 2px solid rgba(198,156,71,0.45);
       transition: padding .2s ease;
     }
-    .topbar.scrolled { padding: 5px 12px; }
+    .topbar.scrolled { padding: 4px 12px; }
     .topbar-inner {
       max-width: 1140px; margin: 0 auto; display: flex; flex-wrap: wrap;
       align-items: center; justify-content: space-between; gap: 8px;
@@ -56,6 +56,11 @@
     .sync-pending { background: #b45309; color: #fef3c7; }
     .sync-off { background: #991b1b; color: #fee2e2; }
     .top-sync-btn { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(198,156,71,0.55); border-radius: 999px; padding: 3px 10px; font-size: 0.73rem; font-weight: 800; cursor: pointer; }
+    .topbar.scrolled .net-pill,
+    .topbar.scrolled .sync-badge { display: none; }
+    .topbar.scrolled .menu-btn,
+    .topbar.scrolled .avatar-btn { width: 32px; height: 32px; }
+    .topbar.scrolled .brand-title { font-size: 0.9rem; }
     .avatar-btn { width: 34px; height: 34px; border-radius: 50%; padding: 0; border: 2px solid var(--gold); background: var(--soft); color: var(--brand); font-weight: 900; cursor: pointer; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; }
     .avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -64,7 +69,7 @@
       gap: 5px; justify-content: center; align-items: center; font-size: 0.71rem;
       transition: max-height .2s ease, opacity .2s ease, margin .2s ease;
     }
-    .topbar.scrolled .ptimes-strip { max-height: 0; opacity: 0; margin: 0; overflow: hidden; }
+    .topbar.scrolled .ptimes-strip { display: none; }
     .pt-chip { background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 8px; }
     .pt-loc-btn { background: rgba(198,156,71,0.22); color: #ffe8a3; border: 1px solid rgba(198,156,71,0.5); border-radius: 8px; padding: 1px 8px; font-size: 0.7rem; font-weight: 800; cursor: pointer; }
 
@@ -74,7 +79,7 @@
       display: flex; justify-content: flex-start;
     }
     .drawer-panel {
-      width: min(310px, 86vw); height: 100%; background: #fff; border-left: 3px solid var(--gold);
+      width: min(320px, 88vw); height: 100%; background: #fff; border-left: 3px solid var(--gold);
       padding: 18px 14px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto;
       box-shadow: 12px 0 36px rgba(0,0,0,0.25);
     }
@@ -89,6 +94,11 @@
     }
     .drawer-item.active { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; border-color: var(--brand); }
     .drawer-sep { height: 1px; background: var(--line); margin: 6px 0; }
+    .drawer-prayers-box {
+      background: #f6faf7; border: 1px solid var(--line); border-radius: 15px; padding: 11px;
+      margin-top: 2px;
+    }
+    .drawer-prayers-title { font-size: 0.84rem; font-weight: 900; color: var(--brand); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
 
     .container { max-width: 1140px; margin: 14px auto; padding: 0 12px; }
     .alert { display: none; padding: 11px 15px; border-radius: 13px; margin-bottom: 12px; font-weight: 800; font-size: 0.9rem; border: 1px solid transparent; }
@@ -141,7 +151,9 @@
 
     /* Home widgets */
     .home-widgets { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 13px; }
-    .widget-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 13px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .ramadan-next-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .ramadan-next-row { grid-template-columns: 1fr; } }
+    .widget-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow); position: relative; overflow: hidden; min-height: 92px; }
     .ramadan-card {
       background: linear-gradient(135deg, #0e3b27 0%, #175438 65%, #236b49 100%);
       color: #fff; border-color: rgba(198,156,71,0.7);
@@ -149,28 +161,36 @@
     .ramadan-card .hint { color: #ffe8a3; }
     .ramadan-card strong { color: #fff !important; }
     .ramadan-ring {
-      --pct: 0%; width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0;
+      --pct: 0%; width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
       background: conic-gradient(#ffd670 var(--pct), rgba(255,255,255,0.22) 0);
       display: flex; align-items: center; justify-content: center; position: relative;
     }
-    .ramadan-ring::after { content: ""; width: 50px; height: 50px; border-radius: 50%; background: #0e3b27; position: absolute; }
-    .ramadan-ring span { position: relative; z-index: 1; font-weight: 900; font-size: 0.95rem; color: #ffe8a3; }
+    .ramadan-ring::after { content: ""; width: 40px; height: 40px; border-radius: 50%; background: #0e3b27; position: absolute; }
+    .ramadan-ring span { position: relative; z-index: 1; font-weight: 900; font-size: 0.85rem; color: #ffe8a3; }
+    .next-prayer-card {
+      background: linear-gradient(135deg, #fdf6e4 0%, #fffdf7 100%);
+      border-color: #e2be72;
+    }
+    .next-prayer-badge {
+      width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.45rem; flex-shrink: 0; background: var(--brand); color: #ffe8a3;
+    }
     .moon-badge, .date-badge { width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; flex-shrink: 0; }
     .moon-badge { background: var(--gold-soft); border: 1px solid #ecd59b; }
     .date-badge { background: var(--soft); border: 1px solid #bfd7c8; }
 
-    /* Home prayer & sunrise box */
-    .prayers-box-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 8px; }
+    /* Drawer prayers grid */
+    .prayers-box-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
     .prayer-time-tile {
-      background: #f6faf7; border: 1px solid var(--line); border-radius: 14px; padding: 9px 7px;
-      text-align: center; display: flex; flex-direction: column; gap: 2px;
+      background: #ffffff; border: 1px solid var(--line); border-radius: 12px; padding: 7px 6px;
+      text-align: center; display: flex; flex-direction: column; gap: 1px;
     }
     .prayer-time-tile.sunrise-tile { background: var(--gold-soft); border-color: #e7cb8a; }
-    .prayer-time-tile .ico { font-size: 1.15rem; }
-    .prayer-time-tile .p-lbl { font-size: 0.76rem; font-weight: 800; color: var(--brand); }
-    .prayer-time-tile .p-val { font-size: 0.9rem; font-weight: 900; color: var(--ink); }
+    .prayer-time-tile .ico { font-size: 1.05rem; }
+    .prayer-time-tile .p-lbl { font-size: 0.72rem; font-weight: 800; color: var(--brand); }
+    .prayer-time-tile .p-val { font-size: 0.84rem; font-weight: 900; color: var(--ink); }
 
-    /* Adhkar Home Section */
+    /* Adhkar (Modal / Temporary) */
     .adhkar-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .adhkar-cat-btn {
       background: var(--soft); color: var(--brand); border: 1px solid #bfd7c8;
@@ -253,7 +273,7 @@
     .hist-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .hist-pill { background: var(--soft); color: var(--brand); padding: 3px 9px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(6, 20, 14, 0.55); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(6, 20, 14, 0.55); z-index: 150; display: flex; align-items: center; justify-content: center; padding: 14px; }
     .modal-box { background: #fff; border-radius: 20px; width: 100%; max-width: 720px; max-height: 89vh; overflow-y: auto; padding: 20px; border: 1px solid var(--line); }
     .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
     .prayer-review-item { border: 1px solid var(--line); border-radius: 13px; padding: 12px 14px; margin-bottom: 9px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: #fbfdfb; }
@@ -301,6 +321,18 @@
       <button type="button" class="drawer-item" data-tab="history" onclick="switchTab('history');toggleDrawer(false);">📅 السجل التراكمي<span>›</span></button>
       <button type="button" class="drawer-item" data-tab="leaderboard" onclick="switchTab('leaderboard');toggleDrawer(false);">🏆 لوحة الشرف<span>›</span></button>
       <button type="button" class="drawer-item hidden" id="supervisorTabBtn" data-tab="supervisor" onclick="switchTab('supervisor');toggleDrawer(false);">🛡️ مراجعة المشرف<span>›</span></button>
+      <button type="button" class="drawer-item" onclick="toggleDrawer(false);openAdhkarModal();">📿 أذكار اليوم (مؤقت)<span>›</span></button>
+
+      <div class="drawer-prayers-box">
+        <div class="drawer-prayers-title">
+          <span>🕌 مواقيت الصلاة الكاملة</span>
+          <button type="button" class="btn btn-soft" style="padding:2px 8px;font-size:0.7rem;" onclick="toggleDrawer(false);openLocationModal();">📍 <span id="drawerLocBtnText">المدينة</span></button>
+        </div>
+        <div class="prayers-box-grid" id="drawerPrayersBox">
+          <div class="hint">⏳ جاري التحميل...</div>
+        </div>
+      </div>
+
       <div class="drawer-sep"></div>
       <button type="button" class="drawer-item" onclick="toggleDrawer(false);openProfileModal();">👤 البروفايل والحساب<span>›</span></button>
       <button type="button" class="drawer-item" onclick="toggleDrawer(false);openLocationModal();">📍 مدينة مواقيت الصلاة<span>›</span></button>
@@ -344,9 +376,10 @@
           <div>
             <!-- صندوق نشر بوست -->
             <div class="card">
-              <h2>✍️ شارك خاطرة أو فائدة إسلامية</h2>
+              <h2>✍️ شارك منشورًا أو فائدة إسلامية</h2>
               <div class="composer-top">
                 <select id="postCategory" style="max-width:165px;">
+                  <option value="منشور">📝 منشور</option>
                   <option value="خاطرة">💭 خاطرة</option>
                   <option value="تذكير">⏰ تذكير</option>
                   <option value="فائدة">💡 فائدة</option>
@@ -371,76 +404,26 @@
             <div id="postsFeedList">
               <div class="card"><div class="hint">⏳ جاري تحميل المنشورات...</div></div>
             </div>
-          </div>
 
-          <!-- العمود الجانبي في الرئيسية -->
-          <div>
-            <div class="home-widgets">
-              <div class="widget-card">
-                <div class="date-badge">🗓️</div>
-                <div>
-                  <div class="hint">📅 التاريخ اليوم</div>
-                  <strong id="homeGregDate" style="color:var(--brand);display:block;font-size:0.9rem;">-</strong>
-                  <div id="homeHijriDate" style="font-weight:800;font-size:0.84rem;color:var(--brand-2);">🌙 جاري الحساب...</div>
+            <!-- رقائق اليوم كمنشور أسفل المنشورات -->
+            <div class="post-card" id="raqaeqPostCard">
+              <div class="post-head">
+                <div class="post-author-wrap">
+                  <div class="post-avatar">✨</div>
+                  <div>
+                    <strong style="color:var(--brand);display:block;font-size:0.93rem;">رقائق اليوم</strong>
+                    <div class="hint" id="raqaeqSource">مؤسسة إتقان</div>
+                  </div>
                 </div>
-              </div>
-
-              <div class="widget-card ramadan-card">
-                <div class="ramadan-ring" id="ramadanRing"><span id="ramadanDaysLeft">--</span></div>
-                <div>
-                  <div class="hint">🌙 العد التنازلي لرمضان</div>
-                  <strong id="ramadanStatusText" style="display:block;font-size:0.9rem;">--</strong>
-                  <div class="hint" id="ramadanYearLabel"></div>
-                </div>
-              </div>
-
-              <div class="widget-card">
-                <div class="moon-badge" id="moonIcon">🌕</div>
-                <div>
-                  <div class="hint">🔭 طور القمر اليوم</div>
-                  <strong id="moonPhaseName" style="color:var(--brand);display:block;font-size:0.9rem;">--</strong>
-                  <div class="hint" id="moonIllumHint">--</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:9px;">
-                <h2 style="margin:0;font-size:0.98rem;">🕌 مواقيت الصلاة والشروق</h2>
-                <button type="button" class="btn btn-soft" style="padding:5px 9px;font-size:0.75rem;" onclick="openLocationModal()">📍 <span id="homeLocBtnText">المدينة</span></button>
-              </div>
-              <div class="prayers-box-grid" id="homePrayersBox"></div>
-            </div>
-
-            <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
-                <h2 style="margin:0;font-size:0.98rem;">📿 أذكار اليوم</h2>
-                <button type="button" class="btn btn-soft" style="padding:5px 9px;font-size:0.75rem;" onclick="resetAdhkarCounters()">🔄 تصفير</button>
-              </div>
-              <div class="adhkar-cats" id="adhkarCats">
-                <button type="button" class="adhkar-cat-btn active" data-cat="morning" onclick="selectAdhkarCat('morning')">☀️ الصباح</button>
-                <button type="button" class="adhkar-cat-btn" data-cat="evening" onclick="selectAdhkarCat('evening')">🌙 المساء</button>
-                <button type="button" class="adhkar-cat-btn" data-cat="prayer" onclick="selectAdhkarCat('prayer')">🕌 الصلاة</button>
-                <button type="button" class="adhkar-cat-btn" data-cat="tasbih" onclick="selectAdhkarCat('tasbih')">✨ تسبيح</button>
-              </div>
-              <div class="adhkar-list" id="adhkarList"></div>
-            </div>
-
-            <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
-                <h2 style="margin:0;font-size:0.98rem;">✨ رقائق اليوم</h2>
-                <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                  <button type="button" class="btn btn-soft" style="padding:5px 9px;font-size:0.75rem;" onclick="cycleRaqaeq()">🔀 تغيير</button>
-                  <button type="button" class="btn btn-gold hidden" style="padding:5px 9px;font-size:0.75rem;" id="addRaqaeqToggleBtn" onclick="toggleAddRaqaeqForm()">➕ إضافة</button>
-                </div>
-              </div>
-              <div class="raqaeq-box">
-                <div class="raqaeq-meta">
+                <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
                   <span class="raqaeq-tag" id="raqaeqType">💫 حديث</span>
                   <span class="raqaeq-sched" id="raqaeqSched">🔁 دائم</span>
                 </div>
-                <p class="raqaeq-text" id="raqaeqText">جاري تحميل رقائق اليوم...</p>
-                <div class="hint" id="raqaeqSource" style="margin-top:6px;"></div>
+              </div>
+              <p class="post-text" id="raqaeqText">جاري تحميل رقائق اليوم...</p>
+              <div class="post-actions">
+                <button type="button" class="btn btn-soft" style="padding:5px 11px;font-size:0.78rem;" onclick="cycleRaqaeq()">🔀 تغيير</button>
+                <button type="button" class="btn btn-gold hidden" style="padding:5px 11px;font-size:0.78rem;" id="addRaqaeqToggleBtn" onclick="toggleAddRaqaeqForm()">➕ إضافة</button>
               </div>
 
               <div id="addRaqaeqForm" class="hidden" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);">
@@ -482,6 +465,49 @@
                 </div>
                 <textarea id="rqText" rows="2" placeholder="نص الرقيقة..." style="margin-bottom:8px;"></textarea>
                 <button type="button" class="btn btn-brand" onclick="submitNewRaqaeq()">💾 حفظ</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- العمود الجانبي في الرئيسية -->
+          <div>
+            <div class="home-widgets">
+              <div class="widget-card">
+                <div class="date-badge">🗓️</div>
+                <div>
+                  <div class="hint">📅 التاريخ اليوم</div>
+                  <strong id="homeGregDate" style="color:var(--brand);display:block;font-size:0.9rem;">-</strong>
+                  <div id="homeHijriDate" style="font-weight:800;font-size:0.84rem;color:var(--brand-2);">🌙 جاري الحساب...</div>
+                </div>
+              </div>
+
+              <div class="ramadan-next-row">
+                <div class="widget-card ramadan-card">
+                  <div class="ramadan-ring" id="ramadanRing"><span id="ramadanDaysLeft">--</span></div>
+                  <div>
+                    <div class="hint">🌙 رمضان</div>
+                    <strong id="ramadanStatusText" style="display:block;font-size:0.82rem;">--</strong>
+                    <div class="hint" id="ramadanYearLabel"></div>
+                  </div>
+                </div>
+
+                <div class="widget-card next-prayer-card">
+                  <div class="next-prayer-badge" id="nextPrayerIcon">🕌</div>
+                  <div>
+                    <div class="hint">⏳ الصلاة القادمة</div>
+                    <strong id="nextPrayerName" style="color:var(--brand);display:block;font-size:0.88rem;">--</strong>
+                    <div class="hint" id="nextPrayerCountdown">--</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="widget-card">
+                <div class="moon-badge" id="moonIcon">🌕</div>
+                <div>
+                  <div class="hint">🔭 طور القمر اليوم</div>
+                  <strong id="moonPhaseName" style="color:var(--brand);display:block;font-size:0.9rem;">--</strong>
+                  <div class="hint" id="moonIllumHint">--</div>
+                </div>
               </div>
             </div>
           </div>
@@ -610,6 +636,26 @@
     </section>
   </main>
 
+  <!-- مودال الأذكار المؤقت (من القائمة الجانبية) -->
+  <div id="adhkarModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeAdhkarModal()">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-top">
+        <strong style="color:var(--brand);font-size:1.05rem;">📿 أذكار اليوم (مؤقت)</strong>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-soft" style="padding:5px 9px;font-size:0.76rem;" onclick="resetAdhkarCounters()">🔄 تصفير</button>
+          <button type="button" class="btn btn-soft" onclick="closeAdhkarModal()">✕</button>
+        </div>
+      </div>
+      <div class="adhkar-cats" id="adhkarCats">
+        <button type="button" class="adhkar-cat-btn active" data-cat="morning" onclick="selectAdhkarCat('morning')">☀️ الصباح</button>
+        <button type="button" class="adhkar-cat-btn" data-cat="evening" onclick="selectAdhkarCat('evening')">🌙 المساء</button>
+        <button type="button" class="adhkar-cat-btn" data-cat="prayer" onclick="selectAdhkarCat('prayer')">🕌 الصلاة</button>
+        <button type="button" class="adhkar-cat-btn" data-cat="tasbih" onclick="selectAdhkarCat('tasbih')">✨ تسبيح</button>
+      </div>
+      <div class="adhkar-list" id="adhkarList"></div>
+    </div>
+  </div>
+
   <!-- مودال تحديد الموقع -->
   <div id="locationModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeLocationModal()">
     <div class="modal-box" style="max-width:480px;">
@@ -700,6 +746,7 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-cxzzPtjt47VKymAGWHUdfyKzGktbPhUco8DUkAesL-1RcGyJJuJxsDi0IyysyMBufw/exec";
+    const CLIENT_VERSION = "1.0.7";
     const KEYS = {
       ACCOUNTS: "etqan_acc_v5",
       LAST_ACC: "etqan_last_acc_v5",
@@ -711,7 +758,7 @@
       ADHKAR: "etqan_adhkar_v1_",
       LAST_AUTO_UPDATE: "etqan_last_auto_update_ts"
     };
-    const AUTO_UPDATE_HOURS = 12; // غيّرها إلى 24 لو حابب التحديث التلقائي كل يوم
+    const AUTO_UPDATE_HOURS = 12;
     const PRAYERS = [
       { key: "fajr", label: "الفجر", ico: "🌄" },
       { key: "dhuhr", label: "الظهر", ico: "☀️" },
@@ -768,7 +815,7 @@
     let supervisorQueueData = [], historyCache = [], modalRecord = null, modalPrayerPts = {};
     let pendingGeoLocation = null, currentAdhkarCat = "morning", toastTimer = null;
     let raqaeqList = [...FALLBACK_RAQAEQ], raqaeqIndex = 0;
-    let postsList = [], postImagePayload = null;
+    let postsList = [], postImagePayload = null, latestPrayerTimings = null;
     let currentLocation = JSON.parse(localStorage.getItem(KEYS.LOC) || "null") || {
       mode: "manual", countryCode: "EG", countryName: "مصر", governorate: "", city: "القاهرة", method: 5, prompted: false
     };
@@ -840,6 +887,18 @@
       location.replace(location.pathname + "?v=" + Date.now());
     }
 
+    async function checkRemoteVersion() {
+      if (!navigator.onLine) return false;
+      try {
+        const res = await fetch(`version.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return false;
+        const data = await res.json();
+        return Boolean(data?.version && data.version !== CLIENT_VERSION);
+      } catch (_) {
+        return false;
+      }
+    }
+
     async function autoUpdateIfExpired() {
       if (!navigator.onLine) return;
       const now = Date.now();
@@ -849,7 +908,8 @@
         localStorage.setItem(KEYS.LAST_AUTO_UPDATE, String(now));
         return;
       }
-      if (now - last < intervalMs) return;
+      const hasNewVersion = await checkRemoteVersion();
+      if (!hasNewVersion && (now - last < intervalMs)) return;
       await forceHardAppUpdate();
     }
 
@@ -905,7 +965,7 @@
     function renderPostsFeed() {
       const wrap = document.getElementById("postsFeedList");
       if (!postsList.length) {
-        wrap.innerHTML = `<div class="card"><div class="hint">لا توجد منشورات بعد. كن أول من يشارك خاطرة أو فائدة إسلامية!</div></div>`;
+        wrap.innerHTML = `<div class="card"><div class="hint">لا توجد منشورات بعد. كن أول من يشارك منشورًا أو فائدة إسلامية!</div></div>`;
         return;
       }
       const isStaff = Boolean(activeUser?.role && !activeUser.role.includes("طالب"));
@@ -925,7 +985,7 @@
                   <div class="hint">${escapeHtml(p.author_role || "")} • ${formatPostTime(p.created_at)}</div>
                 </div>
               </div>
-              <span class="post-cat-badge">${escapeHtml(p.category || "خاطرة")}</span>
+              <span class="post-cat-badge">${escapeHtml(p.category || "منشور")}</span>
             </div>
             ${p.text ? `<p class="post-text">${escapeHtml(p.text)}</p>` : ""}
             ${p.image_url ? `<img class="post-img" src="${escapeHtml(p.image_url)}" loading="lazy" alt="صورة المنشور" />` : ""}
@@ -1021,7 +1081,9 @@
       } catch (_) { showAlert("تعذر الاتصال بالسيرفر.", "err"); }
     }
 
-    /* الأذكار التفاعلية */
+    /* الأذكار التفاعلية (مودال مؤقت من القائمة الجانبية) */
+    function openAdhkarModal() { renderAdhkarList(); document.getElementById("adhkarModal").classList.remove("hidden"); }
+    function closeAdhkarModal() { document.getElementById("adhkarModal").classList.add("hidden"); }
     function getAdhkarCounts() { try { return JSON.parse(localStorage.getItem(KEYS.ADHKAR + getLocalDateStr()) || "{}"); } catch (_) { return {}; } }
     function setAdhkarCounts(obj) { localStorage.setItem(KEYS.ADHKAR + getLocalDateStr(), JSON.stringify(obj)); }
     function selectAdhkarCat(cat) { currentAdhkarCat = cat; document.querySelectorAll(".adhkar-cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === cat)); renderAdhkarList(); }
@@ -1087,7 +1149,7 @@
       document.getElementById("raqaeqType").textContent = `${typeIcon(item.type)} ${item.type || "رقائق"}`;
       document.getElementById("raqaeqSched").textContent = scheduleLabel(item);
       document.getElementById("raqaeqText").textContent = item.text || "";
-      document.getElementById("raqaeqSource").textContent = item.source ? `📖 ${item.source}` : "";
+      document.getElementById("raqaeqSource").textContent = item.source ? `📖 ${item.source}` : "مؤسسة إتقان";
     }
     function cycleRaqaeq() { raqaeqIndex = (raqaeqIndex + 1) % raqaeqList.length; renderRaqaeq(); }
     async function loadRaqaeqRemote() {
@@ -1121,7 +1183,7 @@
       } catch (_) { showAlert("تعذر الاتصال بالسيرفر.", "err"); }
     }
 
-    /* الموقع ومواقيت الصلاة */
+    /* الموقع ومواقيت الصلاة + الصلاة القادمة */
     function initLocationSelectors() {
       const cSel = document.getElementById("locCountry");
       cSel.innerHTML = COUNTRIES.map(c => `<option value="${c.code}">${c.name}</option>`).join("");
@@ -1163,8 +1225,38 @@
     async function confirmDetectedLocation() { if (!pendingGeoLocation) return; const loc = pendingGeoLocation; pendingGeoLocation = null; document.getElementById("geoConfirmBox").classList.add("hidden"); await persistLocation(loc); closeLocationModal(); showAlert(`تم تأكيد الموقع: ${formatLocationLabel(loc)}`, "ok"); }
     function rejectDetectedLocation() { pendingGeoLocation = null; document.getElementById("geoConfirmBox").classList.add("hidden"); initLocationSelectors(); }
 
-    function renderHomePrayerBox(t) {
-      document.getElementById("homePrayersBox").innerHTML = `
+    function parseTimeToMinutes(raw) {
+      const m = String(raw || "").match(/(\d{1,2}):(\d{2})/);
+      if (!m) return null;
+      return Number(m[1]) * 60 + Number(m[2]);
+    }
+    function updateNextPrayerWidget() {
+      const nameEl = document.getElementById("nextPrayerName");
+      const cdEl = document.getElementById("nextPrayerCountdown");
+      const icoEl = document.getElementById("nextPrayerIcon");
+      if (!latestPrayerTimings) { nameEl.textContent = "--"; cdEl.textContent = "جاري الحساب"; return; }
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const items = [
+        { label: "الفجر", ico: "🌄", min: parseTimeToMinutes(latestPrayerTimings.Fajr) },
+        { label: "الظهر", ico: "☀️", min: parseTimeToMinutes(latestPrayerTimings.Dhuhr) },
+        { label: "العصر", ico: "🌤️", min: parseTimeToMinutes(latestPrayerTimings.Asr) },
+        { label: "المغرب", ico: "🌇", min: parseTimeToMinutes(latestPrayerTimings.Maghrib) },
+        { label: "العشاء", ico: "🌃", min: parseTimeToMinutes(latestPrayerTimings.Isha) }
+      ].filter(x => x.min !== null);
+      if (!items.length) return;
+      let next = items.find(x => x.min > nowMin);
+      let diffMin = 0;
+      if (next) { diffMin = next.min - nowMin; }
+      else { next = items[0]; diffMin = (24 * 60 - nowMin) + next.min; }
+      const h = Math.floor(diffMin / 60), m = diffMin % 60;
+      icoEl.textContent = next.ico;
+      nameEl.textContent = next.label;
+      cdEl.textContent = h > 0 ? `باقي ${h} س و ${m} د` : `باقي ${m} دقيقة`;
+    }
+
+    function renderDrawerPrayerBox(t) {
+      document.getElementById("drawerPrayersBox").innerHTML = `
         <div class="prayer-time-tile"><span class="ico">🌄</span><span class="p-lbl">الفجر</span><span class="p-val">${t.Fajr}</span></div>
         <div class="prayer-time-tile sunrise-tile"><span class="ico">🌅</span><span class="p-lbl">الشروق</span><span class="p-val">${t.Sunrise}</span></div>
         <div class="prayer-time-tile"><span class="ico">☀️</span><span class="p-lbl">الظهر</span><span class="p-val">${t.Dhuhr}</span></div>
@@ -1175,17 +1267,19 @@
     async function loadPrayerTimes() {
       const loc = currentLocation || { countryName:"مصر", governorate:"", city:"القاهرة", method:5 };
       const labelLocation = formatLocationLabel(loc);
-      document.getElementById("homeLocBtnText").textContent = loc.city || "المدينة";
+      document.getElementById("drawerLocBtnText").textContent = loc.city || "المدينة";
       try {
         const url = (loc.mode === "auto" && loc.lat != null && loc.lng != null)
           ? `https://api.aladhan.com/v1/timings?latitude=${loc.lat}&longitude=${loc.lng}&method=${loc.method || 5}`
           : `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(loc.city || "القاهرة")}&country=${encodeURIComponent(loc.countryName || "Egypt")}&method=${loc.method || 5}`;
         const t = (await (await fetch(url)).json())?.data?.timings;
         if (!t) return;
+        latestPrayerTimings = t;
         document.getElementById("prayerTimesStrip").innerHTML =
           `<button type="button" class="pt-loc-btn" onclick="openLocationModal()">📍 ${labelLocation}</button>` +
           `<span class="pt-chip">🌄 الفجر ${t.Fajr}</span><span class="pt-chip">🌅 الشروق ${t.Sunrise}</span><span class="pt-chip">☀️ الظهر ${t.Dhuhr}</span><span class="pt-chip">🌤️ العصر ${t.Asr}</span><span class="pt-chip">🌇 المغرب ${t.Maghrib}</span><span class="pt-chip">🌃 العشاء ${t.Isha}</span>`;
-        renderHomePrayerBox(t);
+        renderDrawerPrayerBox(t);
+        updateNextPrayerWidget();
       } catch (_) {}
     }
 
@@ -1487,6 +1581,7 @@
     document.getElementById("selectedDate").value = todayIso;
     document.getElementById("selectedDateAr").textContent = formatArDate(todayIso);
     initCalendarWidgets(); renderAdhkarList(); renderRaqaeq(); renderPostsFeed(); startClock(); loadPrayerTimes(); buildUI(); renderSavedAccountsLogin(); tryAutoLoginOnBoot();
+    setInterval(updateNextPrayerWidget, 60 * 1000);
     autoUpdateIfExpired();
     setInterval(autoUpdateIfExpired, 60 * 60 * 1000);
   </script>
