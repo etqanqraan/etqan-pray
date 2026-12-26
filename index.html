@@ -773,6 +773,31 @@
     function escapeHtml(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
+    function parsePostDate(raw) {
+      if (!raw) return null;
+      if (raw instanceof Date) return isNaN(raw.getTime()) ? null : raw;
+      const s = String(raw).trim();
+      const isoCandidate = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(s)
+        ? s.replace(" ", "T") + ":00"
+        : s;
+      const d = new Date(isoCandidate);
+      return isNaN(d.getTime()) ? null : d;
+    }
+    function formatPostTime(raw) {
+      const d = parsePostDate(raw);
+      if (!d) return escapeHtml(raw || "");
+      const diffSec = Math.floor((Date.now() - d.getTime()) / 1000);
+      if (diffSec < 60 && diffSec >= -60) return "الآن";
+      if (diffSec > 0 && diffSec < 3600) {
+        const m = Math.floor(diffSec / 60);
+        return m === 1 ? "منذ دقيقة" : m === 2 ? "منذ دقيقتين" : `منذ ${m} دقائق`;
+      }
+      if (diffSec >= 3600 && diffSec < 86400) {
+        const h = Math.floor(diffSec / 3600);
+        return h === 1 ? "منذ ساعة" : h === 2 ? "منذ ساعتين" : `منذ ${h} ساعات`;
+      }
+      return d.toLocaleString("ar-EG", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
+    }
     function getLocalDateStr(d = new Date()) {
       const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, "0"), day = String(d.getDate()).padStart(2, "0");
       return `${y}-${m}-${day}`;
@@ -821,11 +846,7 @@
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             const dataUrl = canvas.toDataURL("image/jpeg", quality);
-            resolve({
-              base64: dataUrl.split(",")[1],
-              mimeType: "image/jpeg",
-              previewUrl: dataUrl
-            });
+            resolve({ base64: dataUrl.split(",")[1], mimeType: "image/jpeg", previewUrl: dataUrl });
           };
           img.onerror = reject;
           img.src = reader.result;
@@ -870,7 +891,7 @@
                 ${avatarHtml}
                 <div>
                   <strong style="color:var(--brand);display:block;font-size:0.93rem;">${escapeHtml(p.author_name)}</strong>
-                  <div class="hint">${escapeHtml(p.author_role || "")} • ${escapeHtml(p.created_at || "")}</div>
+                  <div class="hint">${escapeHtml(p.author_role || "")} • ${formatPostTime(p.created_at)}</div>
                 </div>
               </div>
               <span class="post-cat-badge">${escapeHtml(p.category || "خاطرة")}</span>
@@ -890,10 +911,7 @@
     async function loadPostsRemote(showErrToast = false) {
       try {
         const cached = JSON.parse(localStorage.getItem(KEYS.POSTS) || "null");
-        if (Array.isArray(cached) && cached.length) {
-          postsList = cached;
-          renderPostsFeed();
-        }
+        if (Array.isArray(cached) && cached.length) { postsList = cached; renderPostsFeed(); }
         if (!navigator.onLine) return;
         const uid = activeUser?.id ? `&userId=${encodeURIComponent(activeUser.id)}` : "";
         const res = await getJson(`${SCRIPT_URL}?action=getPosts${uid}`);
@@ -916,13 +934,8 @@
       btn.disabled = true; btn.textContent = "⏳ جاري النشر...";
       try {
         const res = await postJson({
-          action: "addPost",
-          userId: activeUser.id,
-          password: activePassword,
-          category,
-          text,
-          fileBase64: postImagePayload?.base64 || "",
-          mimeType: postImagePayload?.mimeType || ""
+          action: "addPost", userId: activeUser.id, password: activePassword,
+          category, text, fileBase64: postImagePayload?.base64 || "", mimeType: postImagePayload?.mimeType || ""
         });
         if (res.status !== "success") return showAlert(res.message || "تعذر نشر البوست.", "err");
         document.getElementById("postText").value = "";
@@ -948,8 +961,7 @@
       if (!activeUser) return;
       const post = postsList.find(x => x.post_id === postId);
       if (!post) return;
-      const prevLiked = Boolean(post.liked_by_me);
-      const prevCount = Number(post.likes_count || 0);
+      const prevLiked = Boolean(post.liked_by_me), prevCount = Number(post.likes_count || 0);
       post.liked_by_me = !prevLiked;
       post.likes_count = Math.max(0, prevCount + (post.liked_by_me ? 1 : -1));
       renderPostsFeed();
@@ -962,9 +974,7 @@
           renderPostsFeed();
         }
       } catch (_) {
-        post.liked_by_me = prevLiked;
-        post.likes_count = prevCount;
-        renderPostsFeed();
+        post.liked_by_me = prevLiked; post.likes_count = prevCount; renderPostsFeed();
       }
     }
 
@@ -977,42 +987,21 @@
         localStorage.setItem(KEYS.POSTS, JSON.stringify(postsList));
         renderPostsFeed();
         showAlert("تم حذف المنشور.", "ok");
-      } catch (_) {
-        showAlert("تعذر الاتصال بالسيرفر.", "err");
-      }
+      } catch (_) { showAlert("تعذر الاتصال بالسيرفر.", "err"); }
     }
 
     /* الأذكار التفاعلية */
-    function getAdhkarCounts() {
-      try { return JSON.parse(localStorage.getItem(KEYS.ADHKAR + getLocalDateStr()) || "{}"); } catch (_) { return {}; }
-    }
+    function getAdhkarCounts() { try { return JSON.parse(localStorage.getItem(KEYS.ADHKAR + getLocalDateStr()) || "{}"); } catch (_) { return {}; } }
     function setAdhkarCounts(obj) { localStorage.setItem(KEYS.ADHKAR + getLocalDateStr(), JSON.stringify(obj)); }
-    function selectAdhkarCat(cat) {
-      currentAdhkarCat = cat;
-      document.querySelectorAll(".adhkar-cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
-      renderAdhkarList();
-    }
+    function selectAdhkarCat(cat) { currentAdhkarCat = cat; document.querySelectorAll(".adhkar-cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === cat)); renderAdhkarList(); }
     function renderAdhkarList() {
-      const list = ADHKAR_BANK[currentAdhkarCat] || [];
-      const counts = getAdhkarCounts();
+      const list = ADHKAR_BANK[currentAdhkarCat] || [], counts = getAdhkarCounts();
       document.getElementById("adhkarList").innerHTML = list.map(item => {
-        const cur = Number(counts[item.id] || 0);
-        const done = cur >= item.target;
-        return `
-          <div class="dhikr-card ${done ? "done" : ""}">
-            <p class="dhikr-text">${item.text}</p>
-            <div class="dhikr-foot">
-              <span class="pill-pts">${done ? "✅ مكتمل" : `${cur} / ${item.target}`}</span>
-              <button type="button" class="dhikr-counter-btn" onclick="tapDhikr('${item.id}', ${item.target})">📿 سبّح (${cur})</button>
-            </div>
-          </div>`;
+        const cur = Number(counts[item.id] || 0), done = cur >= item.target;
+        return `<div class="dhikr-card ${done ? "done" : ""}"><p class="dhikr-text">${item.text}</p><div class="dhikr-foot"><span class="pill-pts">${done ? "✅ مكتمل" : `${cur} / ${item.target}`}</span><button type="button" class="dhikr-counter-btn" onclick="tapDhikr('${item.id}', ${item.target})">📿 سبّح (${cur})</button></div></div>`;
       }).join("");
     }
-    function tapDhikr(id, target) {
-      const counts = getAdhkarCounts();
-      counts[id] = Math.min(target, Number(counts[id] || 0) + 1);
-      setAdhkarCounts(counts); renderAdhkarList();
-    }
+    function tapDhikr(id, target) { const counts = getAdhkarCounts(); counts[id] = Math.min(target, Number(counts[id] || 0) + 1); setAdhkarCounts(counts); renderAdhkarList(); }
     function resetAdhkarCounters() { setAdhkarCounts({}); renderAdhkarList(); showAlert("تم تصفير عدّاد أذكار اليوم.", "ok"); }
 
     /* الهجري + رمضان + طور القمر */
@@ -1032,10 +1021,7 @@
       const avgMonth = 29.530588, curPos = (hMonth - 1) * avgMonth + hDay, ramPos = 8 * avgMonth + 1;
       let daysLeft = 0, statusTxt = "🌙 رمضان مبارك";
       if (hMonth === 9) { daysLeft = 0; statusTxt = `🌙 رمضان (اليوم ${hDay})`; }
-      else {
-        const diff = ramPos >= curPos ? (ramPos - curPos) : (12 * avgMonth - curPos + ramPos);
-        daysLeft = Math.max(1, Math.round(diff)); statusTxt = `متبقي ${daysLeft} يوم`;
-      }
+      else { const diff = ramPos >= curPos ? (ramPos - curPos) : (12 * avgMonth - curPos + ramPos); daysLeft = Math.max(1, Math.round(diff)); statusTxt = `متبقي ${daysLeft} يوم`; }
       const pct = Math.max(6, Math.min(100, Math.round(((365 - daysLeft) / 365) * 100)));
       document.getElementById("ramadanRing").style.setProperty("--pct", pct + "%");
       document.getElementById("ramadanDaysLeft").textContent = daysLeft;
@@ -1060,10 +1046,7 @@
     function scheduleLabel(item) {
       const t = (item?.scheduleType || "always").toLowerCase();
       if (t === "once") return `📌 ${item.startDate || ""}`;
-      if (t === "weekly") {
-        const names = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-        return `🔁 ${(item.scheduleDays || []).map(d => names[d]).filter(Boolean).join(" و ")}`;
-      }
+      if (t === "weekly") { const names = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]; return `🔁 ${(item.scheduleDays || []).map(d => names[d]).filter(Boolean).join(" و ")}`; }
       if (t === "daily") return "☀️ يومي";
       return "✨ دائم";
     }
@@ -1133,12 +1116,7 @@
         const addr = (await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&accept-language=ar`)).json())?.address || {};
         const countryCode = (addr.country_code || currentLocation.countryCode || "EG").toUpperCase();
         const matched = COUNTRIES.find(c => c.code === countryCode);
-        return {
-          country:(addr.country||currentLocation.countryName||"مصر").trim(),
-          governorate:(addr.state||addr.province||addr.region||"").trim(),
-          city:(addr.city||addr.town||addr.village||addr.county||addr.suburb||"القاهرة").trim(),
-          countryCode, method:matched?matched.method:(currentLocation.method||5)
-        };
+        return { country:(addr.country||currentLocation.countryName||"مصر").trim(), governorate:(addr.state||addr.province||addr.region||"").trim(), city:(addr.city||addr.town||addr.village||addr.county||addr.suburb||"القاهرة").trim(), countryCode, method:matched?matched.method:(currentLocation.method||5) };
       } catch (_) { return null; }
     }
     function detectLocationAuto() {
@@ -1203,8 +1181,7 @@
     function openAddAccount(){ if (getSavedAccounts().length >= 5) return showAlert("الحد الأقصى 5 حسابات.", "warn"); closeProfileModal(); logoutCurrent(false); }
 
     function setHeaderAvatar(){
-      const btn = document.getElementById("headerAvatarBtn");
-      const menuBtn = document.getElementById("drawerToggleBtn");
+      const btn = document.getElementById("headerAvatarBtn"), menuBtn = document.getElementById("drawerToggleBtn");
       if (!activeUser) { btn.classList.add("hidden"); menuBtn.classList.add("hidden"); return; }
       btn.classList.remove("hidden"); menuBtn.classList.remove("hidden");
       const saved = getSavedAccounts().find(a => a.id === activeUser.id);
