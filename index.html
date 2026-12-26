@@ -304,6 +304,7 @@
       <div class="drawer-sep"></div>
       <button type="button" class="drawer-item" onclick="toggleDrawer(false);openProfileModal();">👤 البروفايل والحساب<span>›</span></button>
       <button type="button" class="drawer-item" onclick="toggleDrawer(false);openLocationModal();">📍 مدينة مواقيت الصلاة<span>›</span></button>
+      <button type="button" class="drawer-item" onclick="toggleDrawer(false);forceHardAppUpdate();">🔄 تحديث التطبيق إجباريًا<span>›</span></button>
       <button type="button" class="drawer-item" style="color:var(--err);" onclick="toggleDrawer(false);logoutCurrent();">🚪 تسجيل الخروج<span>›</span></button>
     </div>
   </aside>
@@ -707,8 +708,10 @@
       LOC: "etqan_loc_v5",
       RQ: "etqan_rq_v2",
       POSTS: "etqan_posts_v1",
-      ADHKAR: "etqan_adhkar_v1_"
+      ADHKAR: "etqan_adhkar_v1_",
+      LAST_AUTO_UPDATE: "etqan_last_auto_update_ts"
     };
+    const AUTO_UPDATE_HOURS = 12; // غيّرها إلى 24 لو حابب التحديث التلقائي كل يوم
     const PRAYERS = [
       { key: "fajr", label: "الفجر", ico: "🌄" },
       { key: "dhuhr", label: "الظهر", ico: "☀️" },
@@ -820,6 +823,34 @@
         document.getElementById("drawerUserName").textContent = activeUser.name || "مؤسسة إتقان";
         document.getElementById("drawerUserMeta").textContent = `${activeUser.role || ""} • ${activeUser.id || ""}`;
       }
+    }
+
+    async function forceHardAppUpdate() {
+      try {
+        if ("caches" in window) {
+          const names = await caches.keys();
+          await Promise.all(names.map(n => caches.delete(n)));
+        }
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.unregister()));
+        }
+      } catch (_) {}
+      localStorage.setItem(KEYS.LAST_AUTO_UPDATE, String(Date.now()));
+      location.replace(location.pathname + "?v=" + Date.now());
+    }
+
+    async function autoUpdateIfExpired() {
+      if (!navigator.onLine) return;
+      const now = Date.now();
+      const intervalMs = AUTO_UPDATE_HOURS * 60 * 60 * 1000;
+      const last = Number(localStorage.getItem(KEYS.LAST_AUTO_UPDATE) || 0);
+      if (!last) {
+        localStorage.setItem(KEYS.LAST_AUTO_UPDATE, String(now));
+        return;
+      }
+      if (now - last < intervalMs) return;
+      await forceHardAppUpdate();
     }
 
     function showAccountToast(name) {
@@ -1316,7 +1347,7 @@
       for (const p of q){ try{ const r = await postJson(p); if (r.status !== "success") rem.push(p); }catch(_){ rem.push(p); } }
       setQueue(rem); showAlert("تمت مزامنة البيانات المعلقة.", "ok"); setTimeout(refreshRemoteData, 1000);
     }
-    window.addEventListener("online", ()=>{ updateSyncUI(); if (!activeUser) tryAutoLoginOnBoot(); if (getQueue().length) syncPendingQueue(); });
+    window.addEventListener("online", ()=>{ updateSyncUI(); if (!activeUser) tryAutoLoginOnBoot(); if (getQueue().length) syncPendingQueue(); autoUpdateIfExpired(); });
     window.addEventListener("offline", updateSyncUI);
 
     function buildUI(){
@@ -1456,6 +1487,8 @@
     document.getElementById("selectedDate").value = todayIso;
     document.getElementById("selectedDateAr").textContent = formatArDate(todayIso);
     initCalendarWidgets(); renderAdhkarList(); renderRaqaeq(); renderPostsFeed(); startClock(); loadPrayerTimes(); buildUI(); renderSavedAccountsLogin(); tryAutoLoginOnBoot();
+    autoUpdateIfExpired();
+    setInterval(autoUpdateIfExpired, 60 * 60 * 1000);
   </script>
 </body>
 </html>
