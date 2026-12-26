@@ -1,4 +1,4 @@
-const CACHE_NAME = "etqan-v7";
+const CACHE_NAME = "etqan-v8";
 const CORE_ASSETS = [
   "./",
   "./index.html",
