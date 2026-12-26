@@ -38,6 +38,11 @@
       align-items: center; justify-content: space-between; gap: 8px;
     }
     .topbar-right, .topbar-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .menu-btn {
+      width: 36px; height: 36px; border-radius: 11px; border: 1px solid rgba(198,156,71,0.6);
+      background: rgba(255,255,255,0.12); color: #ffe8a3; font-size: 1.15rem; font-weight: 900;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
     .brand-title { font-weight: 900; font-size: 0.98rem; }
     .clock-pill {
       background: rgba(255,255,255,0.12); border: 1px solid rgba(198,156,71,0.65);
@@ -62,6 +67,28 @@
     .topbar.scrolled .ptimes-strip { max-height: 0; opacity: 0; margin: 0; overflow: hidden; }
     .pt-chip { background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 8px; }
     .pt-loc-btn { background: rgba(198,156,71,0.22); color: #ffe8a3; border: 1px solid rgba(198,156,71,0.5); border-radius: 8px; padding: 1px 8px; font-size: 0.7rem; font-weight: 800; cursor: pointer; }
+
+    /* Side Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(5, 18, 12, 0.55); z-index: 140;
+      display: flex; justify-content: flex-start;
+    }
+    .drawer-panel {
+      width: min(310px, 86vw); height: 100%; background: #fff; border-left: 3px solid var(--gold);
+      padding: 18px 14px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto;
+      box-shadow: 12px 0 36px rgba(0,0,0,0.25);
+    }
+    .drawer-head {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff;
+      border-radius: 16px; padding: 14px; margin-bottom: 6px;
+    }
+    .drawer-item {
+      width: 100%; text-align: right; background: #f6faf7; border: 1px solid var(--line);
+      color: var(--ink); padding: 11px 14px; border-radius: 13px; font-weight: 800; font-size: 0.9rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    }
+    .drawer-item.active { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; border-color: var(--brand); }
+    .drawer-sep { height: 1px; background: var(--line); margin: 6px 0; }
 
     .container { max-width: 1140px; margin: 14px auto; padding: 0 12px; }
     .alert { display: none; padding: 11px 15px; border-radius: 13px; margin-bottom: 12px; font-weight: 800; font-size: 0.9rem; border: 1px solid transparent; }
@@ -90,80 +117,85 @@
       width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fbfdfb; font-size: 0.92rem;
     }
 
+    /* Islamic Feed (Posts) */
+    .feed-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(270px, 1fr); gap: 14px; align-items: start; }
+    @media (max-width: 880px) { .feed-layout { grid-template-columns: 1fr; } }
+    .composer-top { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+    .composer-preview { width: 100%; max-height: 280px; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); margin-top: 8px; }
+    .post-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .post-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 9px; }
+    .post-author-wrap { display: flex; align-items: center; gap: 10px; }
+    .post-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: var(--soft); display: flex; align-items: center; justify-content: center; font-weight: 900; color: var(--brand); flex-shrink: 0; }
+    .post-cat-badge { background: var(--gold-soft); color: var(--warn); border: 1px solid #e7cb8a; border-radius: 999px; padding: 2px 10px; font-size: 0.74rem; font-weight: 800; }
+    .post-text { margin: 0 0 10px; font-size: 0.96rem; line-height: 1.8; white-space: pre-line; }
+    .post-img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); margin-bottom: 10px; }
+    .post-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 9px; border-top: 1px dashed var(--line); }
+    .like-btn {
+      background: var(--soft); color: var(--brand); border: 1px solid #bfd7c8;
+      border-radius: 999px; padding: 6px 14px; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+    }
+    .like-btn.liked { background: #dcfce7; color: #14532d; border-color: #86efac; }
+
     /* Home widgets */
-    .home-widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 13px; }
-    .widget-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .home-widgets { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 13px; }
+    .widget-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 13px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
     .ramadan-card {
       background: linear-gradient(135deg, #0e3b27 0%, #175438 65%, #236b49 100%);
       color: #fff; border-color: rgba(198,156,71,0.7);
     }
     .ramadan-card .hint { color: #ffe8a3; }
     .ramadan-card strong { color: #fff !important; }
-    .ramadan-decor {
-      position: absolute; top: 6px; left: 10px; font-size: 1.05rem; opacity: 0.92;
-      display: flex; gap: 4px; pointer-events: none;
-    }
     .ramadan-ring {
-      --pct: 0%;
-      width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0;
+      --pct: 0%; width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0;
       background: conic-gradient(#ffd670 var(--pct), rgba(255,255,255,0.22) 0);
       display: flex; align-items: center; justify-content: center; position: relative;
     }
-    .ramadan-ring::after {
-      content: ""; width: 56px; height: 56px; border-radius: 50%; background: #0e3b27; position: absolute;
-    }
-    .ramadan-ring span { position: relative; z-index: 1; font-weight: 900; font-size: 1rem; color: #ffe8a3; }
-    .moon-badge { width: 60px; height: 60px; border-radius: 18px; background: var(--gold-soft); border: 1px solid #ecd59b; display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0; }
-    .date-badge { width: 60px; height: 60px; border-radius: 18px; background: var(--soft); border: 1px solid #bfd7c8; display: flex; align-items: center; justify-content: center; font-size: 1.85rem; flex-shrink: 0; }
+    .ramadan-ring::after { content: ""; width: 50px; height: 50px; border-radius: 50%; background: #0e3b27; position: absolute; }
+    .ramadan-ring span { position: relative; z-index: 1; font-weight: 900; font-size: 0.95rem; color: #ffe8a3; }
+    .moon-badge, .date-badge { width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; flex-shrink: 0; }
+    .moon-badge { background: var(--gold-soft); border: 1px solid #ecd59b; }
+    .date-badge { background: var(--soft); border: 1px solid #bfd7c8; }
 
     /* Home prayer & sunrise box */
-    .prayers-box-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 9px; }
+    .prayers-box-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 8px; }
     .prayer-time-tile {
-      background: #f6faf7; border: 1px solid var(--line); border-radius: 15px; padding: 11px 10px;
-      text-align: center; display: flex; flex-direction: column; gap: 3px;
+      background: #f6faf7; border: 1px solid var(--line); border-radius: 14px; padding: 9px 7px;
+      text-align: center; display: flex; flex-direction: column; gap: 2px;
     }
     .prayer-time-tile.sunrise-tile { background: var(--gold-soft); border-color: #e7cb8a; }
-    .prayer-time-tile .ico { font-size: 1.35rem; }
-    .prayer-time-tile .p-lbl { font-size: 0.82rem; font-weight: 800; color: var(--brand); }
-    .prayer-time-tile .p-val { font-size: 1rem; font-weight: 900; color: var(--ink); }
+    .prayer-time-tile .ico { font-size: 1.15rem; }
+    .prayer-time-tile .p-lbl { font-size: 0.76rem; font-weight: 800; color: var(--brand); }
+    .prayer-time-tile .p-val { font-size: 0.9rem; font-weight: 900; color: var(--ink); }
 
     /* Adhkar Home Section */
-    .adhkar-cats { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .adhkar-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .adhkar-cat-btn {
       background: var(--soft); color: var(--brand); border: 1px solid #bfd7c8;
-      border-radius: 999px; padding: 6px 13px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+      border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
     }
     .adhkar-cat-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
-    .adhkar-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    .adhkar-list { display: grid; grid-template-columns: 1fr; gap: 9px; }
     .dhikr-card {
-      background: #f9fcfa; border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      background: #f9fcfa; border: 1px solid var(--line); border-radius: 15px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
     }
     .dhikr-card.done { background: #eef9f2; border-color: #86efac; }
-    .dhikr-text { font-size: 0.96rem; font-weight: 800; color: var(--ink); line-height: 1.75; margin: 0; }
-    .dhikr-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dhikr-text { font-size: 0.9rem; font-weight: 800; color: var(--ink); line-height: 1.7; margin: 0; }
+    .dhikr-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .dhikr-counter-btn {
       background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff;
-      border: none; border-radius: 12px; padding: 7px 14px; font-size: 0.85rem; font-weight: 900; cursor: pointer;
+      border: none; border-radius: 11px; padding: 6px 12px; font-size: 0.82rem; font-weight: 900; cursor: pointer;
     }
     .dhikr-card.done .dhikr-counter-btn { background: var(--ok); }
-
-    /* Nav cards */
-    .nav-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
-    .nav-card {
-      background: linear-gradient(180deg, #f8fbf9, #fff); border: 1px solid var(--line); border-radius: 18px;
-      padding: 15px; text-align: right; cursor: pointer; transition: transform .15s ease, border-color .15s ease;
-    }
-    .nav-card:hover { transform: translateY(-2px); border-color: var(--brand-2); }
-    .nav-card .nav-ico { font-size: 1.7rem; display: block; }
-    .nav-card strong { display: block; color: var(--brand); font-size: 1rem; margin-top: 4px; }
-    .nav-card span { font-size: 0.78rem; color: var(--muted); }
 
     .raqaeq-box { background: linear-gradient(135deg, #f5fbf7, var(--gold-soft)); border: 1px solid #d5e2d8; border-radius: 16px; padding: 14px 16px; }
     .raqaeq-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
     .raqaeq-tag { display: inline-block; background: var(--brand); color: #fff; font-size: 0.74rem; font-weight: 800; padding: 2px 10px; border-radius: 999px; }
     .raqaeq-sched { display: inline-block; background: #fff; color: var(--brand); border: 1px solid #bfd7c8; font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
-    .raqaeq-text { font-size: 1rem; font-weight: 800; color: var(--ink); line-height: 1.7; margin: 0; }
+    .raqaeq-text { font-size: 0.96rem; font-weight: 800; color: var(--ink); line-height: 1.7; margin: 0; }
 
     .file-wrap { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .file-input-hidden { display: none; }
@@ -181,9 +213,6 @@
     .login-wrap { max-width: 470px; margin: 24px auto; }
     .acc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
     .acc-card { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: #fbfdfb; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 13px; }
-    .tab-btn { background: var(--surface); border: 1px solid var(--line); color: var(--ink); padding: 8px 15px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; cursor: pointer; white-space: nowrap; }
-    .tab-btn.active { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; border-color: var(--brand); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
@@ -244,6 +273,7 @@
   <header class="topbar" id="mainTopbar">
     <div class="topbar-inner">
       <div class="topbar-right">
+        <button type="button" id="drawerToggleBtn" class="menu-btn hidden" title="القائمة" onclick="toggleDrawer(true)">☰</button>
         <button type="button" id="headerAvatarBtn" class="avatar-btn hidden" title="إعدادات الحساب والبروفايل" onclick="openProfileModal()">إ</button>
         <div class="brand-title">🕌 مؤسسة إتقان</div>
       </div>
@@ -258,6 +288,25 @@
       <span class="pt-chip">⏳ جاري جلب مواقيت الصلاة...</span>
     </div>
   </header>
+
+  <!-- قائمة الثلاث شرط الجانبية (Drawer) -->
+  <aside id="navDrawer" class="drawer-backdrop hidden" onclick="if(event.target===this)toggleDrawer(false)">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div style="font-weight:900;font-size:1.02rem;" id="drawerUserName">مؤسسة إتقان</div>
+        <div style="font-size:0.78rem;color:#ffe8a3;" id="drawerUserMeta">القائمة الرئيسية</div>
+      </div>
+      <button type="button" class="drawer-item active" data-tab="home" onclick="switchTab('home');toggleDrawer(false);">🏠 الرئيسية (البوستات)<span>›</span></button>
+      <button type="button" class="drawer-item" data-tab="today" onclick="switchTab('today');toggleDrawer(false);">🕌 تسجيل الصلوات<span>›</span></button>
+      <button type="button" class="drawer-item" data-tab="history" onclick="switchTab('history');toggleDrawer(false);">📅 السجل التراكمي<span>›</span></button>
+      <button type="button" class="drawer-item" data-tab="leaderboard" onclick="switchTab('leaderboard');toggleDrawer(false);">🏆 لوحة الشرف<span>›</span></button>
+      <button type="button" class="drawer-item hidden" id="supervisorTabBtn" data-tab="supervisor" onclick="switchTab('supervisor');toggleDrawer(false);">🛡️ مراجعة المشرف<span>›</span></button>
+      <div class="drawer-sep"></div>
+      <button type="button" class="drawer-item" onclick="toggleDrawer(false);openProfileModal();">👤 البروفايل والحساب<span>›</span></button>
+      <button type="button" class="drawer-item" onclick="toggleDrawer(false);openLocationModal();">📍 مدينة مواقيت الصلاة<span>›</span></button>
+      <button type="button" class="drawer-item" style="color:var(--err);" onclick="toggleDrawer(false);logoutCurrent();">🚪 تسجيل الخروج<span>›</span></button>
+    </div>
+  </aside>
 
   <div id="accountToast" class="account-toast hidden">
     <span id="accountToastText">👤 هذا حساب: -</span>
@@ -287,154 +336,153 @@
     </section>
 
     <section id="appView" class="hidden">
-      <nav class="tabs">
-        <button type="button" class="tab-btn active" data-tab="home" onclick="switchTab('home')">🏠 الرئيسية</button>
-        <button type="button" class="tab-btn" data-tab="today" onclick="switchTab('today')">🕌 تسجيل الصلوات</button>
-        <button type="button" class="tab-btn" data-tab="history" onclick="switchTab('history')">📅 السجل التراكمي</button>
-        <button type="button" class="tab-btn" data-tab="leaderboard" onclick="switchTab('leaderboard')">🏆 لوحة الشرف</button>
-        <button type="button" class="tab-btn hidden" id="supervisorTabBtn" data-tab="supervisor" onclick="switchTab('supervisor')">🛡️ مراجعة المشرف</button>
-      </nav>
 
-      <!-- الصفحة الرئيسية -->
+      <!-- الصفحة الرئيسية: مجتمع إتقان (بوستات) + ويدجتات جانبية -->
       <div id="tab-home" class="tab-pane">
-        <div class="home-widgets">
-          <div class="widget-card">
-            <div class="date-badge">🗓️</div>
-            <div>
-              <div class="hint">📅 التاريخ اليوم</div>
-              <strong id="homeGregDate" style="color:var(--brand);display:block;">-</strong>
-              <div id="homeHijriDate" style="font-weight:800;font-size:0.88rem;color:var(--brand-2);">🌙 جاري الحساب...</div>
-            </div>
-          </div>
-
-          <div class="widget-card ramadan-card">
-            <div class="ramadan-decor">🏮 ✨ 🌙 ✨ 🏮</div>
-            <div class="ramadan-ring" id="ramadanRing"><span id="ramadanDaysLeft">--</span></div>
-            <div>
-              <div class="hint">🌙 العد التنازلي لرمضان</div>
-              <strong id="ramadanStatusText" style="display:block;">--</strong>
-              <div class="hint" id="ramadanYearLabel"></div>
-            </div>
-          </div>
-
-          <div class="widget-card">
-            <div class="moon-badge" id="moonIcon">🌕</div>
-            <div>
-              <div class="hint">🔭 طور القمر اليوم</div>
-              <strong id="moonPhaseName" style="color:var(--brand);display:block;">--</strong>
-              <div class="hint" id="moonIllumHint">--</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- مربع مواقيت الصلاة والشروق -->
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <h2 style="margin:0;">🕌 مواقيت الصلاة والشروق</h2>
-            <button type="button" class="btn btn-soft" onclick="openLocationModal()">📍 <span id="homeLocBtnText">تغيير المدينة</span></button>
-          </div>
-          <div class="prayers-box-grid" id="homePrayersBox">
-            <div class="prayer-time-tile"><span class="ico">⏳</span><span class="p-lbl">الفجر</span><span class="p-val">--:--</span></div>
-            <div class="prayer-time-tile sunrise-tile"><span class="ico">🌅</span><span class="p-lbl">الشروق</span><span class="p-val">--:--</span></div>
-            <div class="prayer-time-tile"><span class="ico">☀️</span><span class="p-lbl">الظهر</span><span class="p-val">--:--</span></div>
-            <div class="prayer-time-tile"><span class="ico">🌤️</span><span class="p-lbl">العصر</span><span class="p-val">--:--</span></div>
-            <div class="prayer-time-tile"><span class="ico">🌇</span><span class="p-lbl">المغرب</span><span class="p-val">--:--</span></div>
-            <div class="prayer-time-tile"><span class="ico">🌃</span><span class="p-lbl">العشاء</span><span class="p-val">--:--</span></div>
-          </div>
-        </div>
-
-        <!-- قسم الأذكار في الرئيسية -->
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <h2 style="margin:0;">📿 أذكار اليوم (سبّح واكسب نقاط)</h2>
-            <button type="button" class="btn btn-soft" onclick="resetAdhkarCounters()">🔄 تصفير عدّاد اليوم</button>
-          </div>
-          <div class="adhkar-cats" id="adhkarCats">
-            <button type="button" class="adhkar-cat-btn active" data-cat="morning" onclick="selectAdhkarCat('morning')">☀️ أذكار الصباح</button>
-            <button type="button" class="adhkar-cat-btn" data-cat="evening" onclick="selectAdhkarCat('evening')">🌙 أذكار المساء</button>
-            <button type="button" class="adhkar-cat-btn" data-cat="prayer" onclick="selectAdhkarCat('prayer')">🕌 بعد الصلاة</button>
-            <button type="button" class="adhkar-cat-btn" data-cat="tasbih" onclick="selectAdhkarCat('tasbih')">✨ تسبيح واستغفار</button>
-          </div>
-          <div class="adhkar-list" id="adhkarList"></div>
-        </div>
-
-        <!-- رقائق اليوم -->
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <h2 style="margin:0;">✨ رقائق وتذكيرات اليوم</h2>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-soft" onclick="cycleRaqaeq()">🔀 تغيير الرقيقة</button>
-              <button type="button" class="btn btn-gold hidden" id="addRaqaeqToggleBtn" onclick="toggleAddRaqaeqForm()">➕ إضافة للمشرف</button>
-            </div>
-          </div>
-          <div class="raqaeq-box">
-            <div class="raqaeq-meta">
-              <span class="raqaeq-tag" id="raqaeqType">💫 حديث</span>
-              <span class="raqaeq-sched" id="raqaeqSched">🔁 دائم</span>
-            </div>
-            <p class="raqaeq-text" id="raqaeqText">جاري تحميل رقائق اليوم...</p>
-            <div class="hint" id="raqaeqSource" style="margin-top:6px;"></div>
-          </div>
-
-          <div id="addRaqaeqForm" class="hidden" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);">
-            <div class="grid-3" style="margin-bottom:8px;">
-              <div>
-                <label for="rqType">🏷️ النوع</label>
-                <select id="rqType">
-                  <option value="حديث">حديث</option>
-                  <option value="تذكير">تذكير</option>
-                  <option value="حكمة">حكمة</option>
-                  <option value="مثل">مثل</option>
-                  <option value="دعاء">دعاء</option>
-                  <option value="نصيحة">نصيحة</option>
+        <div class="feed-layout">
+          <div>
+            <!-- صندوق نشر بوست -->
+            <div class="card">
+              <h2>✍️ شارك خاطرة أو فائدة إسلامية</h2>
+              <div class="composer-top">
+                <select id="postCategory" style="max-width:165px;">
+                  <option value="خاطرة">💭 خاطرة</option>
+                  <option value="تذكير">⏰ تذكير</option>
+                  <option value="فائدة">💡 فائدة</option>
+                  <option value="دعاء">🤲 دعاء</option>
+                  <option value="قصة">📖 قصة</option>
                 </select>
+                <div class="file-wrap">
+                  <input type="file" id="postImageInput" class="file-input-hidden" accept="image/*" onchange="onPostImagePick(event)" />
+                  <button type="button" class="btn btn-soft" onclick="document.getElementById('postImageInput').click()">🖼️ إضافة صورة</button>
+                  <span id="postImageName" class="file-name-txt">اختياري</span>
+                </div>
               </div>
-              <div>
-                <label for="rqScheduleType">🔁 التكرار</label>
-                <select id="rqScheduleType" onchange="onRqScheduleChange()">
-                  <option value="always">دائم / تناوبي</option>
-                  <option value="once">مرة واحدة في تاريخ</option>
-                  <option value="weekly">أسبوعي (أيام محددة)</option>
-                  <option value="daily">يومي</option>
-                </select>
-              </div>
-              <div>
-                <label for="rqSource">📖 المصدر (اختياري)</label>
-                <input type="text" id="rqSource" placeholder="مثال: صحيح البخاري" />
+              <textarea id="postText" rows="3" placeholder="اكتب منشورك هنا... تذكير بالصلاة، آية، أو كلمة طيبة لإخوانك"></textarea>
+              <img id="postImagePreview" class="composer-preview hidden" alt="معاينة الصورة" />
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-soft" onclick="loadPostsRemote(true)">🔄 تحديث المنشورات</button>
+                <button type="button" id="publishPostBtn" class="btn btn-brand" onclick="submitNewPost()">📤 نشر البوست</button>
               </div>
             </div>
-            <div id="rqWeeklyWrap" class="hidden" style="margin-bottom:8px;">
-              <label>📆 أيام التكرار الأسبوعي</label>
-              <div class="days-check">
-                <label class="day-chip"><input type="checkbox" class="rq-day" value="0" /> الأحد</label>
-                <label class="day-chip"><input type="checkbox" class="rq-day" value="1" /> الاثنين</label>
-                <label class="day-chip"><input type="checkbox" class="rq-day" value="2" /> الثلاثاء</label>
-                <label class="day-chip"><input type="checkbox" class="rq-day" value="3" /> الأربعاء</label>
-                <label class="day-chip"><input type="checkbox" class="rq-day" value="4" /> الخميس</label>
-                <label class="day-chip"><input type="checkbox" class="rq-day" value="5" /> الجمعة</label>
-                <label class="day-chip"><input type="checkbox" class="rq-day" value="6" /> السبت</label>
-              </div>
-            </div>
-            <div class="grid-2" style="margin-bottom:8px;">
-              <div><label for="rqStartDate">🗓️ تاريخ البداية / التنفيذ</label><input type="date" id="rqStartDate" /></div>
-              <div><label for="rqEndDate">🗓️ تاريخ النهاية (اختياري)</label><input type="date" id="rqEndDate" /></div>
-            </div>
-            <div style="margin-bottom:8px;">
-              <label for="rqText">✍️ نص الرقيقة أو التذكير</label>
-              <textarea id="rqText" rows="2" placeholder="مثال: تذكير بصيام الاثنين أو قراءة سورة الكهف..."></textarea>
-            </div>
-            <button type="button" class="btn btn-brand" onclick="submitNewRaqaeq()">💾 حفظ في شيت الرقائق</button>
-          </div>
-        </div>
 
-        <!-- التنقل السريع -->
-        <div class="card">
-          <h2>🧭 التنقل السريع</h2>
-          <div class="nav-cards">
-            <button type="button" class="nav-card" onclick="switchTab('today')"><span class="nav-ico">🕌</span><strong>تسجيل الصلوات</strong><span>الفرائض، السنن، ونقاط الأذكار</span></button>
-            <button type="button" class="nav-card" onclick="switchTab('history')"><span class="nav-ico">📅</span><strong>السجل التراكمي</strong><span>مراجعة أيامك ونقاطك المعتمدة</span></button>
-            <button type="button" class="nav-card" onclick="switchTab('leaderboard')"><span class="nav-ico">🏆</span><strong>لوحة الشرف</strong><span>الترتيب العام والفترات</span></button>
-            <button type="button" class="nav-card hidden" id="homeSupCard" onclick="switchTab('supervisor')"><span class="nav-ico">🛡️</span><strong>مراجعة المشرف</strong><span>اعتماد تقارير الطلاب</span></button>
+            <!-- قائمة المنشورات -->
+            <div id="postsFeedList">
+              <div class="card"><div class="hint">⏳ جاري تحميل المنشورات...</div></div>
+            </div>
+          </div>
+
+          <!-- العمود الجانبي في الرئيسية -->
+          <div>
+            <div class="home-widgets">
+              <div class="widget-card">
+                <div class="date-badge">🗓️</div>
+                <div>
+                  <div class="hint">📅 التاريخ اليوم</div>
+                  <strong id="homeGregDate" style="color:var(--brand);display:block;font-size:0.9rem;">-</strong>
+                  <div id="homeHijriDate" style="font-weight:800;font-size:0.84rem;color:var(--brand-2);">🌙 جاري الحساب...</div>
+                </div>
+              </div>
+
+              <div class="widget-card ramadan-card">
+                <div class="ramadan-ring" id="ramadanRing"><span id="ramadanDaysLeft">--</span></div>
+                <div>
+                  <div class="hint">🌙 العد التنازلي لرمضان</div>
+                  <strong id="ramadanStatusText" style="display:block;font-size:0.9rem;">--</strong>
+                  <div class="hint" id="ramadanYearLabel"></div>
+                </div>
+              </div>
+
+              <div class="widget-card">
+                <div class="moon-badge" id="moonIcon">🌕</div>
+                <div>
+                  <div class="hint">🔭 طور القمر اليوم</div>
+                  <strong id="moonPhaseName" style="color:var(--brand);display:block;font-size:0.9rem;">--</strong>
+                  <div class="hint" id="moonIllumHint">--</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:9px;">
+                <h2 style="margin:0;font-size:0.98rem;">🕌 مواقيت الصلاة والشروق</h2>
+                <button type="button" class="btn btn-soft" style="padding:5px 9px;font-size:0.75rem;" onclick="openLocationModal()">📍 <span id="homeLocBtnText">المدينة</span></button>
+              </div>
+              <div class="prayers-box-grid" id="homePrayersBox"></div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                <h2 style="margin:0;font-size:0.98rem;">📿 أذكار اليوم</h2>
+                <button type="button" class="btn btn-soft" style="padding:5px 9px;font-size:0.75rem;" onclick="resetAdhkarCounters()">🔄 تصفير</button>
+              </div>
+              <div class="adhkar-cats" id="adhkarCats">
+                <button type="button" class="adhkar-cat-btn active" data-cat="morning" onclick="selectAdhkarCat('morning')">☀️ الصباح</button>
+                <button type="button" class="adhkar-cat-btn" data-cat="evening" onclick="selectAdhkarCat('evening')">🌙 المساء</button>
+                <button type="button" class="adhkar-cat-btn" data-cat="prayer" onclick="selectAdhkarCat('prayer')">🕌 الصلاة</button>
+                <button type="button" class="adhkar-cat-btn" data-cat="tasbih" onclick="selectAdhkarCat('tasbih')">✨ تسبيح</button>
+              </div>
+              <div class="adhkar-list" id="adhkarList"></div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                <h2 style="margin:0;font-size:0.98rem;">✨ رقائق اليوم</h2>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-soft" style="padding:5px 9px;font-size:0.75rem;" onclick="cycleRaqaeq()">🔀 تغيير</button>
+                  <button type="button" class="btn btn-gold hidden" style="padding:5px 9px;font-size:0.75rem;" id="addRaqaeqToggleBtn" onclick="toggleAddRaqaeqForm()">➕ إضافة</button>
+                </div>
+              </div>
+              <div class="raqaeq-box">
+                <div class="raqaeq-meta">
+                  <span class="raqaeq-tag" id="raqaeqType">💫 حديث</span>
+                  <span class="raqaeq-sched" id="raqaeqSched">🔁 دائم</span>
+                </div>
+                <p class="raqaeq-text" id="raqaeqText">جاري تحميل رقائق اليوم...</p>
+                <div class="hint" id="raqaeqSource" style="margin-top:6px;"></div>
+              </div>
+
+              <div id="addRaqaeqForm" class="hidden" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);">
+                <div class="grid-3" style="margin-bottom:8px;">
+                  <div>
+                    <label for="rqType">🏷️ النوع</label>
+                    <select id="rqType">
+                      <option value="حديث">حديث</option><option value="تذكير">تذكير</option>
+                      <option value="حكمة">حكمة</option><option value="مثل">مثل</option>
+                      <option value="دعاء">دعاء</option><option value="نصيحة">نصيحة</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="rqScheduleType">🔁 التكرار</label>
+                    <select id="rqScheduleType" onchange="onRqScheduleChange()">
+                      <option value="always">دائم</option><option value="once">مرة واحدة</option>
+                      <option value="weekly">أسبوعي</option><option value="daily">يومي</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="rqSource">📖 المصدر</label>
+                    <input type="text" id="rqSource" placeholder="اختياري" />
+                  </div>
+                </div>
+                <div id="rqWeeklyWrap" class="hidden" style="margin-bottom:8px;">
+                  <div class="days-check">
+                    <label class="day-chip"><input type="checkbox" class="rq-day" value="0" /> الأحد</label>
+                    <label class="day-chip"><input type="checkbox" class="rq-day" value="1" /> الاثنين</label>
+                    <label class="day-chip"><input type="checkbox" class="rq-day" value="2" /> الثلاثاء</label>
+                    <label class="day-chip"><input type="checkbox" class="rq-day" value="3" /> الأربعاء</label>
+                    <label class="day-chip"><input type="checkbox" class="rq-day" value="4" /> الخميس</label>
+                    <label class="day-chip"><input type="checkbox" class="rq-day" value="5" /> الجمعة</label>
+                    <label class="day-chip"><input type="checkbox" class="rq-day" value="6" /> السبت</label>
+                  </div>
+                </div>
+                <div class="grid-2" style="margin-bottom:8px;">
+                  <div><label for="rqStartDate">🗓️ البداية</label><input type="date" id="rqStartDate" /></div>
+                  <div><label for="rqEndDate">🗓️ النهاية</label><input type="date" id="rqEndDate" /></div>
+                </div>
+                <textarea id="rqText" rows="2" placeholder="نص الرقيقة..." style="margin-bottom:8px;"></textarea>
+                <button type="button" class="btn btn-brand" onclick="submitNewRaqaeq()">💾 حفظ</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -658,6 +706,7 @@
       CACHE: "etqan_cache_v5_",
       LOC: "etqan_loc_v5",
       RQ: "etqan_rq_v2",
+      POSTS: "etqan_posts_v1",
       ADHKAR: "etqan_adhkar_v1_"
     };
     const PRAYERS = [
@@ -716,10 +765,14 @@
     let supervisorQueueData = [], historyCache = [], modalRecord = null, modalPrayerPts = {};
     let pendingGeoLocation = null, currentAdhkarCat = "morning", toastTimer = null;
     let raqaeqList = [...FALLBACK_RAQAEQ], raqaeqIndex = 0;
+    let postsList = [], postImagePayload = null;
     let currentLocation = JSON.parse(localStorage.getItem(KEYS.LOC) || "null") || {
       mode: "manual", countryCode: "EG", countryName: "مصر", governorate: "", city: "القاهرة", method: 5, prompted: false
     };
 
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
     function getLocalDateStr(d = new Date()) {
       const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, "0"), day = String(d.getDate()).padStart(2, "0");
       return `${y}-${m}-${day}`;
@@ -736,6 +789,14 @@
     }
     window.addEventListener("scroll", () => { document.getElementById("mainTopbar").classList.toggle("scrolled", window.scrollY > 24); });
 
+    function toggleDrawer(open) {
+      document.getElementById("navDrawer").classList.toggle("hidden", !open);
+      if (open && activeUser) {
+        document.getElementById("drawerUserName").textContent = activeUser.name || "مؤسسة إتقان";
+        document.getElementById("drawerUserMeta").textContent = `${activeUser.role || ""} • ${activeUser.id || ""}`;
+      }
+    }
+
     function showAccountToast(name) {
       const el = document.getElementById("accountToast");
       document.getElementById("accountToastText").textContent = `👤 هذا حساب: ${name}`;
@@ -743,22 +804,189 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.add("hidden"), 5000);
     }
-    function hideAccountToast() {
-      clearTimeout(toastTimer);
-      document.getElementById("accountToast").classList.add("hidden");
-    }
-    function switchFromToast() {
-      hideAccountToast();
-      logoutCurrent(false);
+    function hideAccountToast() { clearTimeout(toastTimer); document.getElementById("accountToast").classList.add("hidden"); }
+    function switchFromToast() { hideAccountToast(); logoutCurrent(false); }
+
+    /* ===================== البوستات (Posts Feed) ===================== */
+    function compressImageFile(file, maxW = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / (img.width || maxW));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            resolve({
+              base64: dataUrl.split(",")[1],
+              mimeType: "image/jpeg",
+              previewUrl: dataUrl
+            });
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
 
-    /* الأذكار التفاعلية في الرئيسية */
+    async function onPostImagePick(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      try {
+        const comp = await compressImageFile(f);
+        postImagePayload = comp;
+        document.getElementById("postImageName").textContent = f.name;
+        const prev = document.getElementById("postImagePreview");
+        prev.src = comp.previewUrl;
+        prev.classList.remove("hidden");
+      } catch (_) {
+        showAlert("تعذر قراءة الصورة المختارة.", "err");
+      }
+    }
+
+    function renderPostsFeed() {
+      const wrap = document.getElementById("postsFeedList");
+      if (!postsList.length) {
+        wrap.innerHTML = `<div class="card"><div class="hint">لا توجد منشورات بعد. كن أول من يشارك خاطرة أو فائدة إسلامية!</div></div>`;
+        return;
+      }
+      const isStaff = Boolean(activeUser?.role && !activeUser.role.includes("طالب"));
+      wrap.innerHTML = postsList.map(p => {
+        const initial = escapeHtml((p.author_name || "إ").charAt(0));
+        const avatarHtml = p.author_avatar
+          ? `<img class="post-avatar" src="${escapeHtml(p.author_avatar)}" onerror="this.outerHTML='<div class=\\'post-avatar\\'>${initial}</div>'" />`
+          : `<div class="post-avatar">${initial}</div>`;
+        const canDel = activeUser && (activeUser.id === p.user_id || isStaff);
+        return `
+          <article class="post-card">
+            <div class="post-head">
+              <div class="post-author-wrap">
+                ${avatarHtml}
+                <div>
+                  <strong style="color:var(--brand);display:block;font-size:0.93rem;">${escapeHtml(p.author_name)}</strong>
+                  <div class="hint">${escapeHtml(p.author_role || "")} • ${escapeHtml(p.created_at || "")}</div>
+                </div>
+              </div>
+              <span class="post-cat-badge">${escapeHtml(p.category || "خاطرة")}</span>
+            </div>
+            ${p.text ? `<p class="post-text">${escapeHtml(p.text)}</p>` : ""}
+            ${p.image_url ? `<img class="post-img" src="${escapeHtml(p.image_url)}" loading="lazy" alt="صورة المنشور" />` : ""}
+            <div class="post-actions">
+              <button type="button" class="like-btn ${p.liked_by_me ? "liked" : ""}" onclick="togglePostLike('${escapeHtml(p.post_id)}')">
+                ${p.liked_by_me ? "💚 أعجبني" : "🤍 إعجاب"} (${Number(p.likes_count || 0)})
+              </button>
+              ${canDel ? `<button type="button" class="btn btn-danger" style="padding:5px 11px;font-size:0.78rem;" onclick="deletePost('${escapeHtml(p.post_id)}')">🗑️ حذف</button>` : ""}
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    async function loadPostsRemote(showErrToast = false) {
+      try {
+        const cached = JSON.parse(localStorage.getItem(KEYS.POSTS) || "null");
+        if (Array.isArray(cached) && cached.length) {
+          postsList = cached;
+          renderPostsFeed();
+        }
+        if (!navigator.onLine) return;
+        const uid = activeUser?.id ? `&userId=${encodeURIComponent(activeUser.id)}` : "";
+        const res = await getJson(`${SCRIPT_URL}?action=getPosts${uid}`);
+        if (res.status === "success" && Array.isArray(res.posts)) {
+          postsList = res.posts;
+          localStorage.setItem(KEYS.POSTS, JSON.stringify(postsList));
+          renderPostsFeed();
+        }
+      } catch (_) {
+        if (showErrToast) showAlert("تعذر تحديث المنشورات من السيرفر.", "warn");
+      }
+    }
+
+    async function submitNewPost() {
+      if (!activeUser) return;
+      const text = document.getElementById("postText").value.trim();
+      const category = document.getElementById("postCategory").value;
+      if (!text && !postImagePayload) return showAlert("اكتب نص المنشور أو أرفق صورة أولاً.", "warn");
+      const btn = document.getElementById("publishPostBtn");
+      btn.disabled = true; btn.textContent = "⏳ جاري النشر...";
+      try {
+        const res = await postJson({
+          action: "addPost",
+          userId: activeUser.id,
+          password: activePassword,
+          category,
+          text,
+          fileBase64: postImagePayload?.base64 || "",
+          mimeType: postImagePayload?.mimeType || ""
+        });
+        if (res.status !== "success") return showAlert(res.message || "تعذر نشر البوست.", "err");
+        document.getElementById("postText").value = "";
+        document.getElementById("postImageInput").value = "";
+        document.getElementById("postImageName").textContent = "اختياري";
+        document.getElementById("postImagePreview").classList.add("hidden");
+        postImagePayload = null;
+        if (res.post) {
+          res.post.liked_by_me = false;
+          postsList = [res.post, ...postsList];
+          localStorage.setItem(KEYS.POSTS, JSON.stringify(postsList));
+          renderPostsFeed();
+        }
+        showAlert("تم نشر البوست بنجاح.", "ok");
+      } catch (_) {
+        showAlert("تعذر الاتصال بالسيرفر أثناء النشر.", "err");
+      } finally {
+        btn.disabled = false; btn.textContent = "📤 نشر البوست";
+      }
+    }
+
+    async function togglePostLike(postId) {
+      if (!activeUser) return;
+      const post = postsList.find(x => x.post_id === postId);
+      if (!post) return;
+      const prevLiked = Boolean(post.liked_by_me);
+      const prevCount = Number(post.likes_count || 0);
+      post.liked_by_me = !prevLiked;
+      post.likes_count = Math.max(0, prevCount + (post.liked_by_me ? 1 : -1));
+      renderPostsFeed();
+      try {
+        const res = await postJson({ action:"togglePostLike", userId:activeUser.id, password:activePassword, postId });
+        if (res.status === "success") {
+          post.liked_by_me = Boolean(res.liked);
+          post.likes_count = Number(res.likes_count || 0);
+          localStorage.setItem(KEYS.POSTS, JSON.stringify(postsList));
+          renderPostsFeed();
+        }
+      } catch (_) {
+        post.liked_by_me = prevLiked;
+        post.likes_count = prevCount;
+        renderPostsFeed();
+      }
+    }
+
+    async function deletePost(postId) {
+      if (!activeUser) return;
+      try {
+        const res = await postJson({ action:"deletePost", userId:activeUser.id, password:activePassword, postId });
+        if (res.status !== "success") return showAlert(res.message || "تعذر حذف المنشور.", "err");
+        postsList = postsList.filter(x => x.post_id !== postId);
+        localStorage.setItem(KEYS.POSTS, JSON.stringify(postsList));
+        renderPostsFeed();
+        showAlert("تم حذف المنشور.", "ok");
+      } catch (_) {
+        showAlert("تعذر الاتصال بالسيرفر.", "err");
+      }
+    }
+
+    /* الأذكار التفاعلية */
     function getAdhkarCounts() {
       try { return JSON.parse(localStorage.getItem(KEYS.ADHKAR + getLocalDateStr()) || "{}"); } catch (_) { return {}; }
     }
-    function setAdhkarCounts(obj) {
-      localStorage.setItem(KEYS.ADHKAR + getLocalDateStr(), JSON.stringify(obj));
-    }
+    function setAdhkarCounts(obj) { localStorage.setItem(KEYS.ADHKAR + getLocalDateStr(), JSON.stringify(obj)); }
     function selectAdhkarCat(cat) {
       currentAdhkarCat = cat;
       document.querySelectorAll(".adhkar-cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
@@ -783,14 +1011,9 @@
     function tapDhikr(id, target) {
       const counts = getAdhkarCounts();
       counts[id] = Math.min(target, Number(counts[id] || 0) + 1);
-      setAdhkarCounts(counts);
-      renderAdhkarList();
+      setAdhkarCounts(counts); renderAdhkarList();
     }
-    function resetAdhkarCounters() {
-      setAdhkarCounts({});
-      renderAdhkarList();
-      showAlert("تم تصفير عدّاد أذكار اليوم.", "ok");
-    }
+    function resetAdhkarCounters() { setAdhkarCounts({}); renderAdhkarList(); showAlert("تم تصفير عدّاد أذكار اليوم.", "ok"); }
 
     /* الهجري + رمضان + طور القمر */
     function initCalendarWidgets() {
@@ -804,64 +1027,53 @@
         hDay = Number(parts.find(p => p.type === "day")?.value || 1);
         hMonth = Number(parts.find(p => p.type === "month")?.value || 1);
         hYear = Number(parts.find(p => p.type === "year")?.value || 1448);
-      } catch (_) {
-        document.getElementById("homeHijriDate").textContent = "🌙 تعذر حساب الهجري";
-      }
+      } catch (_) { document.getElementById("homeHijriDate").textContent = "🌙 تعذر حساب الهجري"; }
 
-      const avgMonth = 29.530588;
-      const curPos = (hMonth - 1) * avgMonth + hDay;
-      const ramPos = 8 * avgMonth + 1;
+      const avgMonth = 29.530588, curPos = (hMonth - 1) * avgMonth + hDay, ramPos = 8 * avgMonth + 1;
       let daysLeft = 0, statusTxt = "🌙 رمضان مبارك";
-      if (hMonth === 9) {
-        daysLeft = 0; statusTxt = `🌙 نحن في رمضان (اليوم ${hDay})`;
-      } else {
+      if (hMonth === 9) { daysLeft = 0; statusTxt = `🌙 رمضان (اليوم ${hDay})`; }
+      else {
         const diff = ramPos >= curPos ? (ramPos - curPos) : (12 * avgMonth - curPos + ramPos);
-        daysLeft = Math.max(1, Math.round(diff));
-        statusTxt = `متبقي ${daysLeft} يوم على رمضان`;
+        daysLeft = Math.max(1, Math.round(diff)); statusTxt = `متبقي ${daysLeft} يوم`;
       }
       const pct = Math.max(6, Math.min(100, Math.round(((365 - daysLeft) / 365) * 100)));
       document.getElementById("ramadanRing").style.setProperty("--pct", pct + "%");
       document.getElementById("ramadanDaysLeft").textContent = daysLeft;
       document.getElementById("ramadanStatusText").textContent = statusTxt;
-      document.getElementById("ramadanYearLabel").textContent = `العام الهجري ${hYear} هـ`;
+      document.getElementById("ramadanYearLabel").textContent = `${hYear} هـ`;
 
-      const phase = hDay;
       let icon = "🌕", name = "بدر كامل", hint = "ليالي البيض";
-      if (phase <= 2) { icon = "🌑"; name = "محاق / هلال جديد"; hint = "بداية الشهر"; }
-      else if (phase <= 6) { icon = "🌒"; name = "هلال متزايد"; hint = "الأسبوع الأول"; }
-      else if (phase <= 10) { icon = "🌓"; name = "تربيع أول"; hint = "اقتراب المنتصف"; }
-      else if (phase <= 13) { icon = "🌔"; name = "أحدب متزايد"; hint = "قبل البدر"; }
-      else if (phase <= 16) { icon = "🌕"; name = "بدر كامل"; hint = "ليالي البيض"; }
-      else if (phase <= 20) { icon = "🌖"; name = "أحدب متناقص"; hint = "بعد المنتصف"; }
-      else if (phase <= 24) { icon = "🌗"; name = "تربيع أخير"; hint = "الثلث الأخير"; }
+      if (hDay <= 2) { icon = "🌑"; name = "محاق"; hint = "بداية الشهر"; }
+      else if (hDay <= 6) { icon = "🌒"; name = "هلال متزايد"; hint = "الأسبوع الأول"; }
+      else if (hDay <= 10) { icon = "🌓"; name = "تربيع أول"; hint = "اقتراب المنتصف"; }
+      else if (hDay <= 13) { icon = "🌔"; name = "أحدب متزايد"; hint = "قبل البدر"; }
+      else if (hDay <= 16) { icon = "🌕"; name = "بدر كامل"; hint = "ليالي البيض"; }
+      else if (hDay <= 20) { icon = "🌖"; name = "أحدب متناقص"; hint = "بعد المنتصف"; }
+      else if (hDay <= 24) { icon = "🌗"; name = "تربيع أخير"; hint = "الثلث الأخير"; }
       else { icon = "🌘"; name = "هلال متناقص"; hint = "نهاية الشهر"; }
       document.getElementById("moonIcon").textContent = icon;
       document.getElementById("moonPhaseName").textContent = name;
       document.getElementById("moonIllumHint").textContent = hint;
     }
 
-    /* الرقائق والجدولة */
+    /* الرقائق */
     function scheduleLabel(item) {
       const t = (item?.scheduleType || "always").toLowerCase();
-      if (t === "once") return `📌 لمرة واحدة (${item.startDate || ""})`;
+      if (t === "once") return `📌 ${item.startDate || ""}`;
       if (t === "weekly") {
         const names = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-        const days = (item.scheduleDays || []).map(d => names[d]).filter(Boolean).join(" و ");
-        return `🔁 أسبوعي (${days || "محدد"})`;
+        return `🔁 ${(item.scheduleDays || []).map(d => names[d]).filter(Boolean).join(" و ")}`;
       }
       if (t === "daily") return "☀️ يومي";
       return "✨ دائم";
     }
-    function typeIcon(type) {
-      const map = { "حديث":"📜", "تذكير":"⏰", "حكمة":"💡", "مثل":"🏺", "دعاء":"🤲", "نصيحة":"🌱" };
-      return map[type] || "✨";
-    }
+    function typeIcon(type) { return ({ "حديث":"📜","تذكير":"⏰","حكمة":"💡","مثل":"🏺","دعاء":"🤲","نصيحة":"🌱" })[type] || "✨"; }
     function renderRaqaeq() {
       const item = raqaeqList[raqaeqIndex % raqaeqList.length] || FALLBACK_RAQAEQ[0];
       document.getElementById("raqaeqType").textContent = `${typeIcon(item.type)} ${item.type || "رقائق"}`;
       document.getElementById("raqaeqSched").textContent = scheduleLabel(item);
       document.getElementById("raqaeqText").textContent = item.text || "";
-      document.getElementById("raqaeqSource").textContent = item.source ? `📖 المصدر: ${item.source}` : "";
+      document.getElementById("raqaeqSource").textContent = item.source ? `📖 ${item.source}` : "";
     }
     function cycleRaqaeq() { raqaeqIndex = (raqaeqIndex + 1) % raqaeqList.length; renderRaqaeq(); }
     async function loadRaqaeqRemote() {
@@ -869,50 +1081,40 @@
         const cached = JSON.parse(localStorage.getItem(KEYS.RQ) || "null");
         if (Array.isArray(cached) && cached.length) { raqaeqList = cached; renderRaqaeq(); }
         if (!navigator.onLine) return;
-        const today = getLocalDateStr();
-        const d = await getJson(`${SCRIPT_URL}?action=getRaqaeq&date=${encodeURIComponent(today)}`);
+        const d = await getJson(`${SCRIPT_URL}?action=getRaqaeq&date=${encodeURIComponent(getLocalDateStr())}`);
         if (d.status === "success") {
           const pool = (Array.isArray(d.items) && d.items.length) ? d.items : (Array.isArray(d.allItems) && d.allItems.length ? d.allItems : FALLBACK_RAQAEQ);
-          raqaeqList = pool;
-          localStorage.setItem(KEYS.RQ, JSON.stringify(pool));
-          raqaeqIndex = 0;
-          renderRaqaeq();
+          raqaeqList = pool; localStorage.setItem(KEYS.RQ, JSON.stringify(pool)); raqaeqIndex = 0; renderRaqaeq();
         }
       } catch (_) {}
     }
     function toggleAddRaqaeqForm() { document.getElementById("addRaqaeqForm").classList.toggle("hidden"); }
-    function onRqScheduleChange() {
-      const v = document.getElementById("rqScheduleType").value;
-      document.getElementById("rqWeeklyWrap").classList.toggle("hidden", v !== "weekly");
-    }
+    function onRqScheduleChange() { document.getElementById("rqWeeklyWrap").classList.toggle("hidden", document.getElementById("rqScheduleType").value !== "weekly"); }
     async function submitNewRaqaeq() {
       const text = document.getElementById("rqText").value.trim();
-      const type = document.getElementById("rqType").value;
-      const source = document.getElementById("rqSource").value.trim();
-      const scheduleType = document.getElementById("rqScheduleType").value;
-      const startDate = document.getElementById("rqStartDate").value;
-      const endDate = document.getElementById("rqEndDate").value;
-      const scheduleDays = Array.from(document.querySelectorAll(".rq-day:checked")).map(el => Number(el.value)).join(",");
-      if (!text) return showAlert("اكتب نص الرقيقة أو التذكير أولاً.", "warn");
+      if (!text) return showAlert("اكتب نص الرقيقة أولاً.", "warn");
       try {
-        const res = await postJson({ action:"addRaqaeq", userId:activeUser.id, password:activePassword, type, text, source, scheduleType, scheduleDays, startDate, endDate });
+        const res = await postJson({
+          action:"addRaqaeq", userId:activeUser.id, password:activePassword,
+          type:document.getElementById("rqType").value, text, source:document.getElementById("rqSource").value.trim(),
+          scheduleType:document.getElementById("rqScheduleType").value,
+          scheduleDays:Array.from(document.querySelectorAll(".rq-day:checked")).map(el => Number(el.value)).join(","),
+          startDate:document.getElementById("rqStartDate").value, endDate:document.getElementById("rqEndDate").value
+        });
         if (res.status !== "success") return showAlert(res.message || "تعذر الحفظ", "err");
         document.getElementById("rqText").value = ""; document.getElementById("rqSource").value = "";
-        showAlert("تمت إضافة الرقيقة والجدولة بنجاح.", "ok");
-        await loadRaqaeqRemote();
+        showAlert("تمت إضافة الرقيقة بنجاح.", "ok"); await loadRaqaeqRemote();
       } catch (_) { showAlert("تعذر الاتصال بالسيرفر.", "err"); }
     }
 
-    /* الموقع ومواقيت الصلاة + الشروق */
+    /* الموقع ومواقيت الصلاة */
     function initLocationSelectors() {
       const cSel = document.getElementById("locCountry");
       cSel.innerHTML = COUNTRIES.map(c => `<option value="${c.code}">${c.name}</option>`).join("");
-      cSel.value = currentLocation.countryCode || "EG";
-      onCountryChange(currentLocation.city);
+      cSel.value = currentLocation.countryCode || "EG"; onCountryChange(currentLocation.city);
     }
     function onCountryChange(presetCity) {
-      const code = document.getElementById("locCountry").value;
-      const c = COUNTRIES.find(x => x.code === code) || COUNTRIES[0];
+      const c = COUNTRIES.find(x => x.code === document.getElementById("locCountry").value) || COUNTRIES[0];
       const citySel = document.getElementById("locCity");
       citySel.innerHTML = c.cities.map(ct => `<option value="${ct}">${ct}</option>`).join("");
       if (presetCity && c.cities.includes(presetCity)) citySel.value = presetCity;
@@ -921,47 +1123,35 @@
     function closeLocationModal() { pendingGeoLocation = null; document.getElementById("geoConfirmBox").classList.add("hidden"); document.getElementById("locationModal").classList.add("hidden"); }
     async function persistLocation(loc) { currentLocation = { ...loc, prompted: true }; localStorage.setItem(KEYS.LOC, JSON.stringify(currentLocation)); await loadPrayerTimes(); }
     async function saveManualLocation() {
-      const code = document.getElementById("locCountry").value;
-      const c = COUNTRIES.find(x => x.code === code) || COUNTRIES[0];
+      const c = COUNTRIES.find(x => x.code === document.getElementById("locCountry").value) || COUNTRIES[0];
       const city = document.getElementById("locCity").value || c.cities[0];
       const loc = { mode:"manual", countryCode:c.code, countryName:c.name, governorate:"", city, method:c.method, lat:null, lng:null };
       await persistLocation(loc); closeLocationModal(); showAlert(`تم حفظ الموقع: ${formatLocationLabel(loc)}`, "ok");
     }
     async function reverseGeocode(lat, lng) {
       try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&accept-language=ar`);
-        const addr = (await res.json())?.address || {};
-        const country = (addr.country || currentLocation.countryName || "مصر").trim();
-        const governorate = (addr.state || addr.province || addr.region || "").trim();
-        const city = (addr.city || addr.town || addr.village || addr.county || addr.suburb || governorate || "القاهرة").trim();
+        const addr = (await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&accept-language=ar`)).json())?.address || {};
         const countryCode = (addr.country_code || currentLocation.countryCode || "EG").toUpperCase();
         const matched = COUNTRIES.find(c => c.code === countryCode);
-        return { country, governorate, city, countryCode, method: matched ? matched.method : (currentLocation.method || 5) };
+        return {
+          country:(addr.country||currentLocation.countryName||"مصر").trim(),
+          governorate:(addr.state||addr.province||addr.region||"").trim(),
+          city:(addr.city||addr.town||addr.village||addr.county||addr.suburb||"القاهرة").trim(),
+          countryCode, method:matched?matched.method:(currentLocation.method||5)
+        };
       } catch (_) { return null; }
     }
     function detectLocationAuto() {
       if (!navigator.geolocation) return showAlert("المتصفح لا يدعم تحديد الموقع.", "warn");
       const box = document.getElementById("geoConfirmBox"), txt = document.getElementById("geoDetectedText");
-      box.classList.remove("hidden"); txt.textContent = "جاري قراءة الدولة والمحافظة والمدينة...";
+      box.classList.remove("hidden"); txt.textContent = "جاري قراءة الموقع...";
       navigator.geolocation.getCurrentPosition(async (pos) => {
-        const lat = pos.coords.latitude, lng = pos.coords.longitude;
-        const geo = await reverseGeocode(lat, lng);
-        pendingGeoLocation = geo
-          ? { mode:"auto", countryCode:geo.countryCode, countryName:geo.country, governorate:geo.governorate, city:geo.city, method:geo.method, lat, lng }
-          : { ...currentLocation, mode:"auto", lat, lng };
+        const geo = await reverseGeocode(pos.coords.latitude, pos.coords.longitude);
+        pendingGeoLocation = geo ? { mode:"auto", countryCode:geo.countryCode, countryName:geo.country, governorate:geo.governorate, city:geo.city, method:geo.method, lat:pos.coords.latitude, lng:pos.coords.longitude } : { ...currentLocation, mode:"auto", lat:pos.coords.latitude, lng:pos.coords.longitude };
         txt.textContent = formatLocationLabel(pendingGeoLocation);
-      }, async () => {
-        pendingGeoLocation = null; box.classList.add("hidden");
-        await persistLocation({ ...currentLocation, mode:"manual", lat:null, lng:null });
-        showAlert("تعذر الحصول على الإذن؛ يمكنك الاختيار يدويًا.", "warn");
-      }, { timeout: 10000 });
+      }, async () => { pendingGeoLocation = null; box.classList.add("hidden"); showAlert("تعذر الحصول على الإذن.", "warn"); }, { timeout: 10000 });
     }
-    async function confirmDetectedLocation() {
-      if (!pendingGeoLocation) return;
-      const loc = pendingGeoLocation; pendingGeoLocation = null;
-      document.getElementById("geoConfirmBox").classList.add("hidden");
-      await persistLocation(loc); closeLocationModal(); showAlert(`تم تأكيد الموقع: ${formatLocationLabel(loc)}`, "ok");
-    }
+    async function confirmDetectedLocation() { if (!pendingGeoLocation) return; const loc = pendingGeoLocation; pendingGeoLocation = null; document.getElementById("geoConfirmBox").classList.add("hidden"); await persistLocation(loc); closeLocationModal(); showAlert(`تم تأكيد الموقع: ${formatLocationLabel(loc)}`, "ok"); }
     function rejectDetectedLocation() { pendingGeoLocation = null; document.getElementById("geoConfirmBox").classList.add("hidden"); initLocationSelectors(); }
 
     function renderHomePrayerBox(t) {
@@ -971,13 +1161,12 @@
         <div class="prayer-time-tile"><span class="ico">☀️</span><span class="p-lbl">الظهر</span><span class="p-val">${t.Dhuhr}</span></div>
         <div class="prayer-time-tile"><span class="ico">🌤️</span><span class="p-lbl">العصر</span><span class="p-val">${t.Asr}</span></div>
         <div class="prayer-time-tile"><span class="ico">🌇</span><span class="p-lbl">المغرب</span><span class="p-val">${t.Maghrib}</span></div>
-        <div class="prayer-time-tile"><span class="ico">🌃</span><span class="p-lbl">العشاء</span><span class="p-val">${t.Isha}</span></div>
-      `;
+        <div class="prayer-time-tile"><span class="ico">🌃</span><span class="p-lbl">العشاء</span><span class="p-val">${t.Isha}</span></div>`;
     }
     async function loadPrayerTimes() {
       const loc = currentLocation || { countryName:"مصر", governorate:"", city:"القاهرة", method:5 };
       const labelLocation = formatLocationLabel(loc);
-      document.getElementById("homeLocBtnText").textContent = labelLocation;
+      document.getElementById("homeLocBtnText").textContent = loc.city || "المدينة";
       try {
         const url = (loc.mode === "auto" && loc.lat != null && loc.lng != null)
           ? `https://api.aladhan.com/v1/timings?latitude=${loc.lat}&longitude=${loc.lng}&method=${loc.method || 5}`
@@ -988,9 +1177,7 @@
           `<button type="button" class="pt-loc-btn" onclick="openLocationModal()">📍 ${labelLocation}</button>` +
           `<span class="pt-chip">🌄 الفجر ${t.Fajr}</span><span class="pt-chip">🌅 الشروق ${t.Sunrise}</span><span class="pt-chip">☀️ الظهر ${t.Dhuhr}</span><span class="pt-chip">🌤️ العصر ${t.Asr}</span><span class="pt-chip">🌇 المغرب ${t.Maghrib}</span><span class="pt-chip">🌃 العشاء ${t.Isha}</span>`;
         renderHomePrayerBox(t);
-      } catch (_) {
-        document.getElementById("prayerTimesStrip").innerHTML = `<button type="button" class="pt-loc-btn" onclick="openLocationModal()">📍 ${labelLocation} (تغيير)</button>`;
-      }
+      } catch (_) {}
     }
 
     function showAlert(msg, type="ok") { const el = document.getElementById("globalAlert"); el.className = `alert ${type}`; el.textContent = msg; el.style.display = "block"; setTimeout(() => { el.style.display = "none"; }, 5500); }
@@ -1004,41 +1191,22 @@
 
     function getSavedAccounts(){ try{return JSON.parse(localStorage.getItem(KEYS.ACCOUNTS)||"[]");}catch(_){return [];} }
     function setSavedAccounts(a){ localStorage.setItem(KEYS.ACCOUNTS, JSON.stringify(a.slice(0,5))); }
-    function removeAccountPass(id){
-      setSavedAccounts(getSavedAccounts().map(a => a.id === id ? { ...a, pass: "" } : a));
-      if (localStorage.getItem(KEYS.LAST_ACC) === id) localStorage.removeItem(KEYS.LAST_ACC);
-    }
-    function isAuthRejectedMessage(msg) {
-      const m = String(msg || "").toLowerCase();
-      return (
-        m.includes("كلمة المرور") ||
-        m.includes("غير صحيحة") ||
-        m.includes("غير صحيح") ||
-        m.includes("password") ||
-        m.includes("invalid") ||
-        m.includes("غير نشط") ||
-        m.includes("غير موجود")
-      );
-    }
+    function removeAccountPass(id){ setSavedAccounts(getSavedAccounts().map(a => a.id === id ? { ...a, pass: "" } : a)); if (localStorage.getItem(KEYS.LAST_ACC) === id) localStorage.removeItem(KEYS.LAST_ACC); }
+    function isAuthRejectedMessage(msg) { const m = String(msg || "").toLowerCase(); return m.includes("كلمة المرور") || m.includes("غير صحيحة") || m.includes("غير صحيح") || m.includes("password") || m.includes("invalid") || m.includes("غير نشط") || m.includes("غير موجود"); }
     function renderSavedAccountsLogin(){
       const accs = getSavedAccounts(); const wrap = document.getElementById("savedAccountsContainer");
       if (!accs.length) return wrap.classList.add("hidden");
       wrap.classList.remove("hidden");
       document.getElementById("savedAccountsList").innerHTML = accs.map(a => `<div class="acc-card" onclick="pickAccount('${a.id}')"><div><strong>${a.name}</strong><div class="hint">${a.role} • ${a.id}</div></div><span>دخول</span></div>`).join("");
     }
-    function pickAccount(id){
-      const acc = getSavedAccounts().find(x => x.id === id);
-      document.getElementById("loginId").value = id;
-      document.getElementById("loginPass").value = acc?.pass || "";
-      if (acc?.pass) doLogin(true, false);
-      else document.getElementById("loginPass").focus();
-    }
+    function pickAccount(id){ const acc = getSavedAccounts().find(x => x.id === id); document.getElementById("loginId").value = id; document.getElementById("loginPass").value = acc?.pass || ""; if (acc?.pass) doLogin(true, false); else document.getElementById("loginPass").focus(); }
     function openAddAccount(){ if (getSavedAccounts().length >= 5) return showAlert("الحد الأقصى 5 حسابات.", "warn"); closeProfileModal(); logoutCurrent(false); }
 
     function setHeaderAvatar(){
       const btn = document.getElementById("headerAvatarBtn");
-      if (!activeUser) return btn.classList.add("hidden");
-      btn.classList.remove("hidden");
+      const menuBtn = document.getElementById("drawerToggleBtn");
+      if (!activeUser) { btn.classList.add("hidden"); menuBtn.classList.add("hidden"); return; }
+      btn.classList.remove("hidden"); menuBtn.classList.remove("hidden");
       const saved = getSavedAccounts().find(a => a.id === activeUser.id);
       const avatarSrc = activeUser.avatar || saved?.avatar || "";
       const ch = (activeUser.name||"إ").charAt(0);
@@ -1065,7 +1233,6 @@
       document.getElementById("loginView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
       document.getElementById("supervisorTabBtn").classList.toggle("hidden", !isStaff);
-      document.getElementById("homeSupCard").classList.toggle("hidden", !isStaff);
       document.getElementById("addRaqaeqToggleBtn").classList.toggle("hidden", !isStaff);
       setAuthVisible(true); setHeaderAvatar(); applyUserData(res); updateSyncUI();
       if (resetTab) switchTab("home");
@@ -1074,62 +1241,39 @@
 
     async function doLogin(isAuto = false, isBackground = false){
       const id = document.getElementById("loginId").value.trim(), pass = document.getElementById("loginPass").value.trim();
-      if (!id || !pass) {
-        if (!isBackground) showAlert("الرقم المؤسسي أو كلمة المرور غير صحيحة.", "err");
-        return;
-      }
+      if (!id || !pass) { if (!isBackground) showAlert("الرقم المؤسسي أو كلمة المرور غير صحيحة.", "err"); return; }
       const btn = document.getElementById("loginBtn");
       if (!isBackground) { btn.disabled = true; btn.textContent = "جاري التحقق..."; }
       try {
         const res = await postJson({ action:"login", userId:id, password:pass, date:document.getElementById("selectedDate").value });
         if (res.status !== "success") {
           if (isAuthRejectedMessage(res.message)) {
-            removeAccountPass(id);
-            logoutCurrent(false);
-            document.getElementById("loginId").value = id;
-            document.getElementById("loginPass").value = "";
-            showAlert("تم تغيير كلمة المرور؛ يرجى إدخال كلمة المرور الجديدة.", "err");
-            return;
+            removeAccountPass(id); logoutCurrent(false);
+            document.getElementById("loginId").value = id; document.getElementById("loginPass").value = "";
+            showAlert("تم تغيير كلمة المرور؛ يرجى إدخال كلمة المرور الجديدة.", "err"); return;
           }
-          if (!isBackground) {
-            showAlert(res.message || "الرقم المؤسسي أو كلمة المرور غير صحيحة", "err");
-          } else {
-            showAlert("تعذر التحقق من الحساب في الخلفية: " + (res.message || "خطأ من السيرفر"), "warn");
-          }
+          showAlert(isBackground ? ("تعذر التحقق من الحساب في الخلفية: " + (res.message || "خطأ")) : (res.message || "بيانات الدخول غير صحيحة"), isBackground ? "warn" : "err");
           return;
         }
         if (!currentLocation.prompted && !isBackground) openLocationModal();
-        setSavedAccounts([
-          { id:res.user.id, name:res.user.name, role:res.user.role, avatar:res.user.avatar||"", pass:pass },
-          ...getSavedAccounts().filter(x => x.id !== res.user.id)
-        ]);
+        setSavedAccounts([{ id:res.user.id, name:res.user.name, role:res.user.role, avatar:res.user.avatar||"", pass:pass }, ...getSavedAccounts().filter(x => x.id !== res.user.id)]);
         localStorage.setItem(KEYS.LAST_ACC, res.user.id);
         localStorage.setItem(KEYS.CACHE + res.user.id, JSON.stringify(res));
         activateSessionFromData(res, pass, { resetTab: !isBackground, showToast: !isBackground });
-        if (!isBackground) loadRaqaeqRemote();
+        if (!isBackground) { loadRaqaeqRemote(); loadPostsRemote(); }
       } catch(_){
         if (!isBackground) {
           const cached = JSON.parse(localStorage.getItem(KEYS.CACHE + id) || "null");
-          if (cached?.user) {
-            activateSessionFromData(cached, pass, { resetTab: true, showToast: true });
-            showAlert("تعذر الاتصال بالسيرفر؛ تم فتح النسخة المحفوظة مؤقتًا.", "warn");
-            return;
-          }
+          if (cached?.user) { activateSessionFromData(cached, pass, { resetTab:true, showToast:true }); showAlert("تم فتح النسخة المحفوظة مؤقتًا.", "warn"); return; }
           showAlert("تعذر الاتصال بالسيرفر، حاول مرة أخرى.", "err");
-        } else {
-          showAlert("تعذر التحقق من السيرفر في الخلفية؛ البيانات المعروضة من الكاش.", "warn");
-        }
-      }
-      finally {
-        if (!isBackground) { btn.disabled = false; btn.textContent = "🚀 دخول إلى الحساب"; }
-      }
+        } else { showAlert("تعذر التحقق من السيرفر في الخلفية؛ البيانات المعروضة من الكاش.", "warn"); }
+      } finally { if (!isBackground) { btn.disabled = false; btn.textContent = "🚀 دخول إلى الحساب"; } }
     }
 
     function logoutCurrent(clearSavedPass = true){
-      hideAccountToast();
+      hideAccountToast(); toggleDrawer(false);
       if (clearSavedPass && activeUser?.id) removeAccountPass(activeUser.id);
-      localStorage.removeItem(KEYS.LAST_ACC);
-      activeUser = null; activePassword = "";
+      localStorage.removeItem(KEYS.LAST_ACC); activeUser = null; activePassword = "";
       setAuthVisible(false); setHeaderAvatar();
       document.getElementById("appView").classList.add("hidden");
       document.getElementById("loginView").classList.remove("hidden");
@@ -1142,35 +1286,26 @@
       if (!lastId) return;
       const acc = getSavedAccounts().find(x => x.id === lastId);
       if (!acc || !acc.pass) return;
-      document.getElementById("loginId").value = acc.id;
-      document.getElementById("loginPass").value = acc.pass;
-
+      document.getElementById("loginId").value = acc.id; document.getElementById("loginPass").value = acc.pass;
       const cached = JSON.parse(localStorage.getItem(KEYS.CACHE + acc.id) || "null");
       if (cached?.user) {
-        activateSessionFromData(cached, acc.pass, { resetTab: true, showToast: true });
-        loadRaqaeqRemote();
-        doLogin(true, true);
-      } else {
-        doLogin(true, false);
-      }
+        activateSessionFromData(cached, acc.pass, { resetTab:true, showToast:true });
+        loadRaqaeqRemote(); loadPostsRemote(); doLogin(true, true);
+      } else { doLogin(true, false); }
     }
 
     function onAvatarPick(e){ const f = e.target.files[0]; document.getElementById("avatarFileName").textContent = f ? f.name : "لم يتم اختيار ملف"; }
     async function uploadNewAvatar(){
       const f = document.getElementById("avatarFile").files[0]; if (!f) return showAlert("اختر صورة أولاً.", "warn");
-      const r = new FileReader();
-      r.onload = async () => {
-        try {
-          const res = await postJson({ action:"updateAvatar", userId:activeUser.id, password:activePassword, fileBase64:r.result.split(",")[1], mimeType:f.type||"image/jpeg" });
-          if (res.status !== "success") return showAlert(res.message || "تعذر تحديث الصورة.", "err");
-          const url = res.avatar || URL.createObjectURL(f);
-          activeUser.avatar = url;
-          setSavedAccounts(getSavedAccounts().map(a => a.id === activeUser.id ? {...a, avatar: url} : a));
-          setHeaderAvatar(); document.getElementById("modalAvatarImg").src = url;
-          showAlert("تم تحديث الصورة الشخصية.", "ok");
-        } catch(_) { showAlert("تعذر رفع الصورة.", "err"); }
-      };
-      r.readAsDataURL(f);
+      const comp = await compressImageFile(f, 400, 0.82);
+      try {
+        const res = await postJson({ action:"updateAvatar", userId:activeUser.id, password:activePassword, fileBase64:comp.base64, mimeType:comp.mimeType });
+        if (res.status !== "success") return showAlert(res.message || "تعذر تحديث الصورة.", "err");
+        activeUser.avatar = res.avatar || comp.previewUrl;
+        setSavedAccounts(getSavedAccounts().map(a => a.id === activeUser.id ? {...a, avatar: activeUser.avatar} : a));
+        setHeaderAvatar(); document.getElementById("modalAvatarImg").src = activeUser.avatar;
+        showAlert("تم تحديث الصورة الشخصية.", "ok");
+      } catch(_) { showAlert("تعذر رفع الصورة.", "err"); }
     }
     async function changeMyPassword(){
       const c = document.getElementById("curPass").value.trim(), n = document.getElementById("newPass").value.trim();
@@ -1178,11 +1313,10 @@
       try {
         const res = await postJson({ action:"changePassword", userId:activeUser.id, currentPassword:c, newPassword:n });
         if (res.status !== "success") return showAlert(res.message || "لم يتم تغيير كلمة المرور.", "err");
-        activePassword = n;
-        setSavedAccounts(getSavedAccounts().map(a => a.id === activeUser.id ? {...a, pass: n} : a));
+        activePassword = n; setSavedAccounts(getSavedAccounts().map(a => a.id === activeUser.id ? {...a, pass: n} : a));
         document.getElementById("curPass").value=""; document.getElementById("newPass").value="";
         showAlert("تم تغيير كلمة المرور بنجاح.", "ok");
-      } catch(_) { showAlert("تعذر الاتصال بالسيرفر؛ لم يتم تغيير كلمة المرور.", "err"); }
+      } catch(_) { showAlert("تعذر الاتصال بالسيرفر.", "err"); }
     }
 
     function getQueue(){ try{return JSON.parse(localStorage.getItem(KEYS.QUEUE)||"[]");}catch(_){return [];} }
@@ -1200,28 +1334,12 @@
     async function syncPendingQueue(){
       const q = getQueue();
       if (!navigator.onLine) return showAlert("أنت أوفلاين — لا يمكن المزامنة الآن.", "warn");
-      if (!q.length){ await refreshRemoteData(); return showAlert("كل البيانات متزامنة بالفعل.", "ok"); }
+      if (!q.length){ await refreshRemoteData(); await loadPostsRemote(); return showAlert("كل البيانات متزامنة بالفعل.", "ok"); }
       const rem = [];
-      for (const p of q){
-        try{
-          const r = await postJson(p);
-          if (r.status !== "success") {
-            if (isAuthRejectedMessage(r.message)) {
-              removeAccountPass(p.userId);
-              logoutCurrent(false);
-              return showAlert("تم تغيير كلمة المرور؛ يرجى تسجيل الدخول من جديد.", "err");
-            }
-            rem.push(p);
-          }
-        }catch(_){ rem.push(p); }
-      }
+      for (const p of q){ try{ const r = await postJson(p); if (r.status !== "success") rem.push(p); }catch(_){ rem.push(p); } }
       setQueue(rem); showAlert("تمت مزامنة البيانات المعلقة.", "ok"); setTimeout(refreshRemoteData, 1000);
     }
-    window.addEventListener("online", ()=>{
-      updateSyncUI();
-      if (!activeUser) tryAutoLoginOnBoot();
-      if (getQueue().length) syncPendingQueue();
-    });
+    window.addEventListener("online", ()=>{ updateSyncUI(); if (!activeUser) tryAutoLoginOnBoot(); if (getQueue().length) syncPendingQueue(); });
     window.addEventListener("offline", updateSyncUI);
 
     function buildUI(){
@@ -1257,25 +1375,14 @@
     }
     function recalc(){
       let sum = 0;
-      PRAYERS.forEach(p => {
-        const v = document.getElementById(`sel-${p.key}`)?.value;
-        if (v === "" || v === undefined) document.getElementById(`pts-${p.key}`).textContent = "غير محدد";
-        else { const num = Number(v); sum += num; document.getElementById(`pts-${p.key}`).textContent = `${num} نقطة`; }
-      });
+      PRAYERS.forEach(p => { const v = document.getElementById(`sel-${p.key}`)?.value; if (v === "" || v === undefined) document.getElementById(`pts-${p.key}`).textContent = "غير محدد"; else { const num = Number(v); sum += num; document.getElementById(`pts-${p.key}`).textContent = `${num} نقطة`; } });
       let sSum = 0; document.querySelectorAll(".scb:checked").forEach(c => sSum += Number(c.dataset.pts||0));
       let aSum = 0; document.querySelectorAll(".adhkar-cb:checked").forEach(c => aSum += Number(c.dataset.pts||0));
-      document.getElementById("kpiPray").textContent = sum;
-      document.getElementById("kpiSunnah").textContent = sSum;
-      document.getElementById("kpiAdhkar").textContent = aSum;
-      document.getElementById("kpiInitial").textContent = sum + sSum + aSum;
+      document.getElementById("kpiPray").textContent = sum; document.getElementById("kpiSunnah").textContent = sSum; document.getElementById("kpiAdhkar").textContent = aSum; document.getElementById("kpiInitial").textContent = sum + sSum + aSum;
     }
 
     function applyUserData(data){
-      if (data.user?.avatar && activeUser){
-        activeUser.avatar = data.user.avatar;
-        setSavedAccounts(getSavedAccounts().map(a => a.id === activeUser.id ? {...a, avatar: data.user.avatar} : a));
-        setHeaderAvatar();
-      }
+      if (data.user?.avatar && activeUser){ activeUser.avatar = data.user.avatar; setSavedAccounts(getSavedAccounts().map(a => a.id === activeUser.id ? {...a, avatar: data.user.avatar} : a)); setHeaderAvatar(); }
       const rec = data.currentRecord; evState = {fajr:{},dhuhr:{},asr:{},maghrib:{},isha:{}};
       document.querySelectorAll(".scb, .adhkar-cb").forEach(c=>c.checked=false);
       document.getElementById("kpiApproved").textContent = "0";
@@ -1313,17 +1420,14 @@
       document.getElementById("leaderboardCards").innerHTML = list.slice(3).map((u,i) => `<div class="lb-row"><div style="display:flex;align-items:center;gap:10px;"><strong>#${i+4}</strong><div><strong>${u.name}</strong><div class="hint">${u.role} • ${u.days} يوم</div></div></div><strong style="color:var(--brand);font-size:1.05rem;">${u.approvedPoints} نقطة</strong></div>`).join("");
     }
     async function fetchLeaderboard(){
-      const range = document.getElementById("lbRange")?.value || "all", now = new Date();
-      let from = "", to = "";
+      const range = document.getElementById("lbRange")?.value || "all", now = new Date(); let from = "", to = "";
       if (range === "week") { const d = new Date(now); d.setDate(d.getDate()-7); from = getLocalDateStr(d); to = getLocalDateStr(now); }
       else if (range === "month") { const d = new Date(now); d.setDate(d.getDate()-30); from = getLocalDateStr(d); to = getLocalDateStr(now); }
       else if (range === "custom") { from = document.getElementById("lbFrom").value; to = document.getElementById("lbTo").value; }
       try { const d = await getJson(`${SCRIPT_URL}?action=getLeaderboard&from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`); if (d.status === "success") renderLeaderboard(d.leaderboard || []); } catch(_){ renderLeaderboard([]); }
     }
 
-    async function fetchSupervisorQueue(){
-      try { const d = await postJson({ action:"getSupervisorQueue", userId:activeUser.id, password:activePassword }); if (d.status !== "success") return showAlert(d.message || "تعذر جلب المراجعة", "err"); supervisorQueueData = (d.queue || []).map((r, i) => ({ ...r, _uid: `${r.userId}_${r.date}_${r.rowIndex || i}` })); renderSupervisorQueue(); } catch(_){ showAlert("خطأ في جلب الطلبات.", "err"); }
-    }
+    async function fetchSupervisorQueue(){ try { const d = await postJson({ action:"getSupervisorQueue", userId:activeUser.id, password:activePassword }); if (d.status !== "success") return showAlert(d.message || "تعذر جلب المراجعة", "err"); supervisorQueueData = (d.queue || []).map((r, i) => ({ ...r, _uid: `${r.userId}_${r.date}_${r.rowIndex || i}` })); renderSupervisorQueue(); } catch(_){ showAlert("خطأ في جلب الطلبات.", "err"); } }
     function getFilteredSupervisor(){ const q = (document.getElementById("supSearch")?.value||"").trim().toLowerCase(), st = document.getElementById("supFilterStatus")?.value||"الكل"; return supervisorQueueData.filter(r => (st==="الكل"||r.reviewStatus===st) && (!q||r.name.toLowerCase().includes(q)||r.userId.toLowerCase().includes(q)||r.date.includes(q))); }
     function renderSupervisorQueue(){
       const rows = getFilteredSupervisor();
@@ -1347,48 +1451,34 @@
     async function sendApproval(r, reviewStatus, approvedPoints, supervisorNotes){ try { const res = await postJson({ action:"approvePrayerRecord", userId:activeUser.id, password:activePassword, rowIndex:r.rowIndex, targetDate:r.date, targetUserId:r.userId, reviewStatus, approvedPoints, supervisorNotes }); if (res.status !== "success") return showAlert(res.message || "تعذر الحفظ", "err"); r.reviewStatus = reviewStatus; r.approvedPoints = approvedPoints; r.supervisorNotes = supervisorNotes; showAlert(`تم تحديث حالة ${r.name} إلى: ${reviewStatus}`, "ok"); renderSupervisorQueue(); } catch(_){ showAlert("تعذر الحفظ.", "err"); } }
 
     function loadLocalAndRemoteDay(){ const iso = document.getElementById("selectedDate").value; document.getElementById("selectedDateAr").textContent = formatArDate(iso); const c = JSON.parse(localStorage.getItem(KEYS.CACHE+activeUser?.id)||"null"); if (c) applyUserData({...c, currentRecord:(c.history||[]).find(x=>x.date===iso)||null}); if (navigator.onLine) refreshRemoteData(); }
-    async function refreshRemoteData(){
-      if (!activeUser) return;
-      try {
-        const res = await postJson({ action:"login", userId:activeUser.id, password:activePassword, date:document.getElementById("selectedDate").value });
-        if (res.status === "success"){ localStorage.setItem(KEYS.CACHE+activeUser.id,JSON.stringify(res)); applyUserData(res); }
-        else if (isAuthRejectedMessage(res.message)) {
-          removeAccountPass(activeUser.id);
-          logoutCurrent(false);
-          showAlert("تم تغيير كلمة المرور؛ يرجى تسجيل الدخول من جديد.", "err");
-        }
-      } catch(_){}
-    }
+    async function refreshRemoteData(){ if (!activeUser) return; try { const res = await postJson({ action:"login", userId:activeUser.id, password:activePassword, date:document.getElementById("selectedDate").value }); if (res.status === "success"){ localStorage.setItem(KEYS.CACHE+activeUser.id,JSON.stringify(res)); applyUserData(res); } } catch(_){} }
     function onPickFile(e,k){ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ evState[k]={...(evState[k]||{}),fileBase64:r.result.split(",")[1],fileName:f.name,mimeType:f.type||"application/octet-stream"}; document.getElementById(`evlbl-${k}`).textContent=f.name; const aud=document.getElementById(`aud-${k}`); if((f.type||"").startsWith("audio/")){aud.src=URL.createObjectURL(f);aud.style.display="inline-block";} }; r.readAsDataURL(f); }
     async function toggleRec(k){ const b=document.getElementById(`rec-${k}`); if(recKey===k&&recorder?.state==="recording"){recorder.stop();b.classList.remove("on");b.textContent="🎙️ فويس";return;} if(recKey)return showAlert("أنهِ التسجيل الحالي أولاً.","warn"); try{ const s=await navigator.mediaDevices.getUserMedia({audio:true}); recChunks=[]; recorder=new MediaRecorder(s); recKey=k; recorder.ondataavailable=e=>e.data.size&&recChunks.push(e.data); recorder.onstop=()=>{ const blob=new Blob(recChunks,{type:"audio/webm"}); const r=new FileReader(); r.onload=()=>{ evState[k]={...(evState[k]||{}),fileBase64:r.result.split(",")[1],fileName:`voice_${k}.webm`,mimeType:"audio/webm"}; document.getElementById(`evlbl-${k}`).textContent=`voice_${k}.webm`; const aud=document.getElementById(`aud-${k}`); aud.src=URL.createObjectURL(blob); aud.style.display="inline-block"; }; r.readAsDataURL(blob); s.getTracks().forEach(t=>t.stop()); recKey=null; }; recorder.start(); b.classList.add("on"); b.textContent="⏹️ إيقاف"; }catch(_){ showAlert("تعذر الوصول للميكروفون.","err"); } }
 
     async function savePrayer(singleKey){
       const prayersPayload = {}; let sum = 0;
-      for (const p of PRAYERS){
-        const s=document.getElementById(`sel-${p.key}`);
-        if (singleKey === p.key && s.value === "") return showAlert(`اختر حالة صلاة ${p.label} أولاً.`, "warn");
-        const pts = s.value === "" ? "" : Number(s.value);
-        if (pts !== "") sum += pts;
-        prayersPayload[p.key]={status:s.value===""?"":(s.options[s.selectedIndex]?.dataset?.lbl||""),points:pts,fileBase64:evState[p.key]?.fileBase64||"",fileName:evState[p.key]?.fileName||"",mimeType:evState[p.key]?.mimeType||"",existingEvidence:evState[p.key]?.existingUrl||""};
-      }
-      const sunnahs=[]; let sSum=0;
-      document.querySelectorAll(".scb:checked").forEach(c=>{sunnahs.push(c.value);sSum+=Number(c.dataset.pts||0);});
-      document.querySelectorAll(".adhkar-cb:checked").forEach(c=>{sunnahs.push(c.value);sSum+=Number(c.dataset.pts||0);});
+      for (const p of PRAYERS){ const s=document.getElementById(`sel-${p.key}`); if (singleKey === p.key && s.value === "") return showAlert(`اختر حالة صلاة ${p.label} أولاً.`, "warn"); const pts = s.value === "" ? "" : Number(s.value); if (pts !== "") sum += pts; prayersPayload[p.key]={status:s.value===""?"":(s.options[s.selectedIndex]?.dataset?.lbl||""),points:pts,fileBase64:evState[p.key]?.fileBase64||"",fileName:evState[p.key]?.fileName||"",mimeType:evState[p.key]?.mimeType||"",existingEvidence:evState[p.key]?.existingUrl||""}; }
+      const sunnahs=[]; let sSum=0; document.querySelectorAll(".scb:checked").forEach(c=>{sunnahs.push(c.value);sSum+=Number(c.dataset.pts||0);}); document.querySelectorAll(".adhkar-cb:checked").forEach(c=>{sunnahs.push(c.value);sSum+=Number(c.dataset.pts||0);});
       const payload = {action:"submitPrayers",singlePrayer:singleKey||null,userId:activeUser.id,password:activePassword,date:document.getElementById("selectedDate").value,gender:document.getElementById("genderSelect").value,prayers:prayersPayload,sunnahs,sunnahPoints:sSum,totalInitialPoints:sum+sSum};
       if (!navigator.onLine){ setQueue([...getQueue(),payload]); return showAlert("حُفظ محلياً للمزامنة.","warn"); }
       try{ const res = await postJson(payload); if (res.status!=="success"){ setQueue([...getQueue(),payload]); return showAlert("أُضيفت للمزامنة المعلقة.","warn"); } showAlert(singleKey?"تم حفظ الصلاة بنجاح.":"تم حفظ التقرير اليومي.","ok"); setTimeout(refreshRemoteData,1000); }
       catch(_){ setQueue([...getQueue(),payload]); showAlert("أُضيفت للبيانات المعلقة.","warn"); }
     }
-    function switchTab(n){ document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===n)); document.querySelectorAll(".tab-pane").forEach(p=>p.classList.add("hidden")); document.getElementById(`tab-${n}`).classList.remove("hidden"); if(n==="leaderboard"&&navigator.onLine)fetchLeaderboard(); if(n==="supervisor"&&navigator.onLine)fetchSupervisorQueue(); }
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+    function switchTab(n){
+      document.querySelectorAll(".drawer-item[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===n));
+      document.querySelectorAll(".tab-pane").forEach(p=>p.classList.add("hidden"));
+      document.getElementById(`tab-${n}`).classList.remove("hidden");
+      if(n==="home"&&navigator.onLine)loadPostsRemote();
+      if(n==="leaderboard"&&navigator.onLine)fetchLeaderboard();
+      if(n==="supervisor"&&navigator.onLine)fetchSupervisorQueue();
     }
+
+    if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); }); }
 
     const todayIso = getLocalDateStr();
     document.getElementById("selectedDate").value = todayIso;
     document.getElementById("selectedDateAr").textContent = formatArDate(todayIso);
-    initCalendarWidgets(); renderAdhkarList(); renderRaqaeq(); startClock(); loadPrayerTimes(); buildUI(); renderSavedAccountsLogin(); tryAutoLoginOnBoot();
+    initCalendarWidgets(); renderAdhkarList(); renderRaqaeq(); renderPostsFeed(); startClock(); loadPrayerTimes(); buildUI(); renderSavedAccountsLogin(); tryAutoLoginOnBoot();
   </script>
 </body>
 </html>
