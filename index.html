@@ -231,7 +231,7 @@
     .file-input-hidden { display: none; }
     .file-name-txt { font-size: 0.78rem; color: var(--muted); max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .btn { border: none; border-radius: 12px; padding: 9px 14px; font-size: 0.85rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn { border: none; border-radius: 12px; padding: 9px 14px; font-size: 0.85rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
     .btn-brand { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; }
     .btn-gold { background: linear-gradient(135deg, #d3a84f, #b48832); color: #fff; }
     .btn-soft { background: var(--soft); color: var(--brand); border: 1px solid #bfd7c8; }
@@ -333,6 +333,7 @@
       <button type="button" class="drawer-item" data-tab="today" onclick="switchTab('today');toggleDrawer(false);">🕌 تسجيل الصلوات<span>›</span></button>
       <button type="button" class="drawer-item" data-tab="history" onclick="switchTab('history');toggleDrawer(false);">📅 السجل التراكمي<span>›</span></button>
       <button type="button" class="drawer-item" data-tab="leaderboard" onclick="switchTab('leaderboard');toggleDrawer(false);">🏆 لوحة الشرف<span>›</span></button>
+      <button type="button" class="drawer-item" data-tab="recitation" onclick="switchTab('recitation');toggleDrawer(false);">🎙️ التسميع<span>›</span></button>
       <button type="button" class="drawer-item hidden" id="supervisorTabBtn" data-tab="supervisor" onclick="switchTab('supervisor');toggleDrawer(false);">🛡️ مراجعة المشرف<span>›</span></button>
       <button type="button" class="drawer-item" onclick="toggleDrawer(false);openAdhkarModal();">📿 أذكار اليوم<span>›</span></button>
       <div class="drawer-prayers-box">
@@ -512,6 +513,45 @@
         </div>
       </div>
 
+      <div id="tab-recitation" class="tab-pane hidden">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <h2 style="margin:0;">🎙️ جلسات التسميع والدوام</h2>
+            <button type="button" class="btn btn-soft" onclick="loadLatestRecitation()">🔄 تحديث الجلسة</button>
+          </div>
+          <div id="latestRecitationBox" class="sup-card">
+            <div class="hint">⏳ جاري تحميل أحدث جلسة تسميع...</div>
+          </div>
+        </div>
+
+        <div class="card hidden" id="recitationSenderCard">
+          <h2>📤 إرسال تنبيه دوام / رابط Google Meet</h2>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div>
+              <label for="recType">📌 نوع التنبيه</label>
+              <select id="recType">
+                <option value="بدء الدوام">🟢 بدء الدوام</option>
+                <option value="نهاية الدوام">🔔 نهاية الدوام</option>
+                <option value="تنبيه عام">📢 تنبيه عام</option>
+              </select>
+            </div>
+            <div>
+              <label for="recChatId">💬 Chat ID (اختياري)</label>
+              <input type="text" id="recChatId" placeholder="اتركه فارغًا لاستخدام جروب 1/حفظ" />
+            </div>
+          </div>
+          <div style="margin-bottom:10px;">
+            <label for="recMeetLink">🎥 رابط Google Meet</label>
+            <input type="text" id="recMeetLink" placeholder="https://meet.google.com/..." />
+          </div>
+          <div style="margin-bottom:10px;">
+            <label for="recMessage">📝 رسالة إضافية</label>
+            <textarea id="recMessage" rows="2" placeholder="مثال: رجاءً الدخول قبل الموعد بـ 5 دقائق وتجهيز المحفوظ."></textarea>
+          </div>
+          <button type="button" id="sendRecBtn" class="btn btn-brand" style="width:100%" onclick="sendRecitationAlert()">🚀 إرسال وحفظ الجلسة</button>
+        </div>
+      </div>
+
       <div id="tab-supervisor" class="tab-pane hidden">
         <div class="card">
           <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -673,7 +713,7 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-cxzzPtjt47VKymAGWHUdfyKzGktbPhUco8DUkAesL-1RcGyJJuJxsDi0IyysyMBufw/exec";
-    const CLIENT_VERSION = "1.0.9";
+    const CLIENT_VERSION = "1.1.0";
     const RELOAD_GUARD_KEY = "etqan_reload_guard_ts";
     const KEYS = {
       ACCOUNTS: "etqan_acc_v5", LAST_ACC: "etqan_last_acc_v5", QUEUE: "etqan_q_v5",
@@ -1299,7 +1339,9 @@
       activeUser = { ...res.user, avatar: res.user.avatar || prevSaved?.avatar || "" }; activePassword = pass;
       const isStaff = Boolean(activeUser.role && !activeUser.role.includes("طالب"));
       document.getElementById("loginView").classList.add("hidden"); document.getElementById("appView").classList.remove("hidden");
-      document.getElementById("supervisorTabBtn").classList.toggle("hidden", !isStaff); document.getElementById("addRaqaeqToggleBtn").classList.toggle("hidden", !isStaff);
+      document.getElementById("supervisorTabBtn").classList.toggle("hidden", !isStaff);
+      document.getElementById("addRaqaeqToggleBtn").classList.toggle("hidden", !isStaff);
+      document.getElementById("recitationSenderCard")?.classList.toggle("hidden", !isStaff);
       setAuthVisible(true); setHeaderAvatar(); applyUserData(res); updateSyncUI();
       if (resetTab) switchTab("home");
       if (showToast) showAccountToast(activeUser.name);
@@ -1320,7 +1362,7 @@
         setSavedAccounts([{ id: res.user.id, name: res.user.name, role: res.user.role, avatar: res.user.avatar || "", pass }, ...getSavedAccounts().filter(x => x.id !== res.user.id)]);
         localStorage.setItem(KEYS.LAST_ACC, res.user.id); localStorage.setItem(KEYS.CACHE + res.user.id, JSON.stringify(res));
         activateSessionFromData(res, pass, { resetTab: !isBackground, showToast: !isBackground });
-        if (!isBackground) { loadRaqaeqRemote(); loadPostsRemote(); loadAdhkarRemote(); }
+        if (!isBackground) { loadRaqaeqRemote(); loadPostsRemote(); loadAdhkarRemote(); loadLatestRecitation(); }
       } catch (_) {
         if (!isBackground) {
           const cached = JSON.parse(localStorage.getItem(KEYS.CACHE + id) || "null");
@@ -1343,7 +1385,7 @@
       const acc = getSavedAccounts().find(x => x.id === lastId); if (!acc || !acc.pass) return;
       document.getElementById("loginId").value = acc.id; document.getElementById("loginPass").value = acc.pass;
       const cached = JSON.parse(localStorage.getItem(KEYS.CACHE + acc.id) || "null");
-      if (cached?.user) { activateSessionFromData(cached, acc.pass, { resetTab: true, showToast: true }); loadRaqaeqRemote(); loadPostsRemote(); loadAdhkarRemote(); doLogin(true, true); }
+      if (cached?.user) { activateSessionFromData(cached, acc.pass, { resetTab: true, showToast: true }); loadRaqaeqRemote(); loadPostsRemote(); loadAdhkarRemote(); loadLatestRecitation(); doLogin(true, true); }
       else doLogin(true, false);
     }
 
@@ -1383,7 +1425,7 @@
     async function syncPendingQueue() {
       const q = getQueue();
       if (!navigator.onLine) return showAlert("أنت أوفلاين — لا يمكن المزامنة الآن.", "warn");
-      if (!q.length) { await refreshRemoteData(); await loadPostsRemote(); await loadAdhkarRemote(); return showAlert("كل البيانات متزامنة بالفعل.", "ok"); }
+      if (!q.length) { await refreshRemoteData(); await loadPostsRemote(); await loadAdhkarRemote(); await loadLatestRecitation(); return showAlert("كل البيانات متزامنة بالفعل.", "ok"); }
       const rem = [];
       for (const p of q) { try { const r = await postJson(p); if (r.status !== "success") rem.push(p); } catch (_) { rem.push(p); } }
       setQueue(rem); showAlert("تمت مزامنة البيانات المعلقة.", "ok"); setTimeout(refreshRemoteData, 1000);
@@ -1458,6 +1500,72 @@
       else if (range === "custom") { from = document.getElementById("lbFrom").value; to = document.getElementById("lbTo").value; }
       try { const d = await getJson(`${SCRIPT_URL}?action=getLeaderboard&from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`); if (d.status === "success") renderLeaderboard(d.leaderboard || []); } catch (_) { renderLeaderboard([]); }
     }
+
+    /* ===================== دوال التسميع ===================== */
+    function renderLatestRecitation(rec) {
+      const box = document.getElementById("latestRecitationBox");
+      if (!box) return;
+      if (!rec) {
+        box.innerHTML = `<div class="hint">لا توجد جلسات تسميع مسجلة حتى الآن.</div>`;
+        return;
+      }
+      const safeLink = escapeHtml(rec.meet_link || "");
+      box.innerHTML = `
+        <div class="sup-head">
+          <div>
+            <strong style="color:var(--brand);font-size:1rem;">${escapeHtml(rec.type || "جلسة تسميع")}</strong>
+            <div class="hint">📅 ${escapeHtml(rec.date || "")} • بواسطة: ${escapeHtml(rec.sent_by || "")}</div>
+          </div>
+          <span class="pill-pts">${escapeHtml(rec.session_id || "")}</span>
+        </div>
+        ${rec.message ? `<p class="post-text" style="margin-top:8px;">${escapeHtml(rec.message)}</p>` : ""}
+        ${safeLink ? `<div style="margin-top:8px;"><a href="${safeLink}" target="_blank" rel="noopener" class="btn btn-gold">🎥 دخول Google Meet</a></div>` : ""}
+      `;
+    }
+
+    async function loadLatestRecitation() {
+      try {
+        const res = await getJson(`${SCRIPT_URL}?action=getLatestRecitation`);
+        if (res.status === "success") renderLatestRecitation(res.latest || null);
+      } catch (_) {
+        renderLatestRecitation(null);
+      }
+    }
+
+    async function sendRecitationAlert() {
+      if (!activeUser) return;
+      const type = document.getElementById("recType").value;
+      const chatId = document.getElementById("recChatId").value.trim();
+      const meetLink = document.getElementById("recMeetLink").value.trim();
+      const message = document.getElementById("recMessage").value.trim();
+      if (!meetLink && !message) return showAlert("أدخل رابط Google Meet أو رسالة أولاً.", "warn");
+
+      const btn = document.getElementById("sendRecBtn");
+      btn.disabled = true; btn.textContent = "⏳ جاري الإرسال...";
+      try {
+        const res = await postJson({
+          action: "sendRecitationAlert",
+          userId: activeUser.id,
+          userName: activeUser.name,
+          password: activePassword,
+          date: getLocalDateStr(),
+          type,
+          chatId,
+          meetLink,
+          message
+        });
+        if (res.status !== "success") return showAlert(res.message || "تعذر إرسال التنبيه.", "err");
+        document.getElementById("recMeetLink").value = "";
+        document.getElementById("recMessage").value = "";
+        showAlert(res.telegramSent ? "تم حفظ الجلسة وإرسالها على تليجرام." : "تم حفظ الجلسة (تحقق من Chat ID لتليجرام).", res.telegramSent ? "ok" : "warn");
+        await loadLatestRecitation();
+      } catch (_) {
+        showAlert("تعذر الاتصال بالسيرفر.", "err");
+      } finally {
+        btn.disabled = false; btn.textContent = "🚀 إرسال وحفظ الجلسة";
+      }
+    }
+
     async function fetchSupervisorQueue() {
       try {
         const d = await postJson({ action: "getSupervisorQueue", userId: activeUser.id, password: activePassword });
@@ -1524,7 +1632,10 @@
       document.querySelectorAll(".drawer-item[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === n));
       document.querySelectorAll(".tab-pane").forEach(p => p.classList.add("hidden"));
       document.getElementById(`tab-${n}`).classList.remove("hidden");
-      if (n === "home" && navigator.onLine) loadPostsRemote(); if (n === "leaderboard" && navigator.onLine) fetchLeaderboard(); if (n === "supervisor" && navigator.onLine) fetchSupervisorQueue();
+      if (n === "home" && navigator.onLine) loadPostsRemote();
+      if (n === "leaderboard" && navigator.onLine) fetchLeaderboard();
+      if (n === "recitation" && navigator.onLine) loadLatestRecitation();
+      if (n === "supervisor" && navigator.onLine) fetchSupervisorQueue();
     }
 
     if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
