@@ -45,7 +45,7 @@
       overflow-x: clip;
     }
 
-    /* Topbar */
+    /* Topbar - مثبت بدون رعشة */
     .topbar {
       background: linear-gradient(135deg, var(--brand), #071e14);
       color: #fff;
@@ -59,26 +59,80 @@
       will-change: transform;
       transform: translateZ(0);
     }
+
     .topbar.scrolled { padding: 6px 12px; }
-    .topbar-inner { max-width: 1140px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 36px;
+    }
+
     .topbar-right, .topbar-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .menu-btn { width: 36px; height: 36px; border-radius: 11px; border: 1px solid rgba(198, 156, 71, 0.6); background: rgba(255, 255, 255, 0.12); color: #ffe8a3; font-size: 1.15rem; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+
+    .menu-btn {
+      width: 36px; height: 36px; border-radius: 11px;
+      border: 1px solid rgba(198, 156, 71, 0.6);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffe8a3; font-size: 1.15rem; font-weight: 900; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
     .brand-title { font-weight: 900; font-size: 0.98rem; white-space: nowrap; }
-    .clock-pill { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(198, 156, 71, 0.65); border-radius: 999px; padding: 2px 11px; font-size: 0.78rem; font-weight: 800; color: #ffe8a3; white-space: nowrap; }
+
+    .clock-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(198, 156, 71, 0.65);
+      border-radius: 999px; padding: 2px 11px;
+      font-size: 0.78rem; font-weight: 800; color: #ffe8a3; white-space: nowrap;
+    }
+
     .net-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 800; white-space: nowrap; }
     .net-on { background: rgba(21, 128, 61, 0.28); color: #bbf7d0; border: 1px solid rgba(134, 239, 172, 0.45); }
     .net-off { background: rgba(185, 28, 28, 0.32); color: #fecaca; border: 1px solid rgba(252, 165, 165, 0.5); }
+
     .sync-badge { padding: 3px 10px; border-radius: 999px; font-size: 0.73rem; font-weight: 800; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.18); white-space: nowrap; }
     .sync-ok { background: #166534; color: #dcfce7; }
     .sync-pending { background: #b45309; color: #fef3c7; }
     .sync-off { background: #991b1b; color: #fee2e2; }
-    .top-sync-btn { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(198, 156, 71, 0.55); border-radius: 999px; padding: 3px 10px; font-size: 0.73rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
-    .topbar.scrolled .net-pill, .topbar.scrolled .sync-badge, .topbar.scrolled .ptimes-strip { display: none; }
-    .avatar-btn { width: 34px; height: 34px; border-radius: 50%; padding: 0; border: 2px solid var(--gold); background: var(--soft); color: var(--brand); font-weight: 900; cursor: pointer; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .top-sync-btn {
+      background: rgba(255, 255, 255, 0.14); color: #fff;
+      border: 1px solid rgba(198, 156, 71, 0.55); border-radius: 999px;
+      padding: 3px 10px; font-size: 0.73rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+
+    .topbar.scrolled .net-pill,
+    .topbar.scrolled .sync-badge,
+    .topbar.scrolled .ptimes-strip { display: none; }
+
+    .avatar-btn {
+      width: 34px; height: 34px; border-radius: 50%; padding: 0;
+      border: 2px solid var(--gold); background: var(--soft); color: var(--brand);
+      font-weight: 900; cursor: pointer; overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
     .avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
-    .ptimes-strip { max-width: 1140px; margin: 5px auto 0; display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; align-items: center; font-size: 0.71rem; min-height: 24px; }
+
+    .ptimes-strip {
+      max-width: 1140px;
+      margin: 5px auto 0;
+      display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; align-items: center;
+      font-size: 0.71rem;
+      min-height: 24px;
+    }
+
     .pt-chip { background: rgba(255, 255, 255, 0.1); padding: 2px 8px; border-radius: 8px; white-space: nowrap; }
-    .pt-loc-btn { background: rgba(198, 156, 71, 0.22); color: #ffe8a3; border: 1px solid rgba(198, 156, 71, 0.5); border-radius: 8px; padding: 1px 8px; font-size: 0.7rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .pt-loc-btn {
+      background: rgba(198, 156, 71, 0.22); color: #ffe8a3;
+      border: 1px solid rgba(198, 156, 71, 0.5); border-radius: 8px;
+      padding: 1px 8px; font-size: 0.7rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
 
     /* Side Drawer */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(5, 18, 12, 0.55); z-index: 140; display: flex; justify-content: flex-start; }
@@ -96,14 +150,22 @@
     .alert.warn { background: var(--warn-bg); color: var(--warn); border-color: #fcd34d; }
     .alert.err { background: var(--err-bg); color: var(--err); border-color: #fca5a5; }
 
-    .account-toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #0e3b27; color: #fff; border: 2px solid var(--gold); border-radius: 999px; padding: 9px 16px; z-index: 120; display: flex; align-items: center; gap: 10px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28); font-size: 0.86rem; font-weight: 800; max-width: 94vw; }
+    .account-toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #0e3b27; color: #fff; border: 2px solid var(--gold);
+      border-radius: 999px; padding: 9px 16px; z-index: 120;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28); font-size: 0.86rem; font-weight: 800; max-width: 94vw;
+    }
     .account-toast button { background: var(--gold); color: #0e3b27; border: none; border-radius: 999px; padding: 4px 11px; font-size: 0.78rem; font-weight: 900; cursor: pointer; }
 
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px; margin-bottom: 13px; box-shadow: var(--shadow); }
     .card h2 { margin: 0 0 12px; font-size: 1.06rem; color: var(--brand); font-weight: 900; }
 
     label { display: block; font-size: 0.83rem; font-weight: 800; margin-bottom: 4px; color: var(--brand); }
-    input[type="text"], input[type="password"], input[type="date"], input[type="number"], select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fbfdfb; font-size: 0.92rem; }
+    input[type="text"], input[type="password"], input[type="date"], input[type="number"], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fbfdfb; font-size: 0.92rem;
+    }
 
     .feed-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(270px, 1fr); gap: 14px; align-items: start; }
     @media (max-width: 880px) { .feed-layout { grid-template-columns: 1fr; } }
@@ -125,13 +187,16 @@
     .home-widgets { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 13px; }
     .ramadan-next-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 520px) { .ramadan-next-row { grid-template-columns: 1fr; } }
+
     .widget-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow); position: relative; overflow: hidden; min-height: 92px; }
     .ramadan-card { background: linear-gradient(135deg, #0e3b27 0%, #175438 65%, #236b49 100%); color: #fff; border-color: rgba(198, 156, 71, 0.7); }
     .ramadan-card .hint { color: #ffe8a3; }
     .ramadan-card strong { color: #fff !important; }
+
     .ramadan-ring { --pct: 0%; width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0; background: conic-gradient(#ffd670 var(--pct), rgba(255, 255, 255, 0.22) 0); display: flex; align-items: center; justify-content: center; position: relative; }
     .ramadan-ring::after { content: ""; width: 40px; height: 40px; border-radius: 50%; background: #0e3b27; position: absolute; }
     .ramadan-ring span { position: relative; z-index: 1; font-weight: 900; font-size: 0.85rem; color: #ffe8a3; }
+
     .next-prayer-card { background: linear-gradient(135deg, #fdf6e4 0%, #fffdf7 100%); border-color: #e2be72; }
     .next-prayer-badge { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.45rem; flex-shrink: 0; background: var(--brand); color: #ffe8a3; }
     .moon-badge, .date-badge { width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; flex-shrink: 0; }
@@ -464,7 +529,10 @@
               <h2 style="margin:0;">🎙️ جلسات التسميع والدوام (معزولة حسب الحلقة)</h2>
               <div class="hint">كل حلقة لها رابطها ورسائلها الخاصة بدون اختلاط.</div>
             </div>
-            <button type="button" class="btn btn-soft" onclick="loadRecitationData(recActiveGroupId)">🔄 تحديث الحلقة</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold hidden" id="manageGroupsBtn" onclick="openGroupManagerModal()">👥 إدارة الحلقات</button>
+              <button type="button" class="btn btn-soft" onclick="loadRecitationData(recActiveGroupId)">🔄 تحديث الحلقة</button>
+            </div>
           </div>
 
           <div id="recGroupSwitcher" class="group-chips" style="margin-bottom:12px;"></div>
@@ -477,7 +545,7 @@
         </div>
 
         <div class="card hidden" id="recitationSenderCard">
-          <h2>📤 إرسال تنبيه دوام / رابط Google Meet (للمدرسين والمشرفين)</h2>
+          <h2>📤 إرسال تنبيه دوام / رابط Google Meet (للتنفيذي والمعلم)</h2>
 
           <div style="margin-bottom:12px;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
@@ -544,6 +612,33 @@
       </div>
     </section>
   </main>
+
+  <!-- Group Manager Modal (Executive Only) -->
+  <div id="groupManagerModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeGroupManagerModal()">
+    <div class="modal-box" style="max-width:640px;">
+      <div class="modal-top">
+        <strong style="color:var(--brand);font-size:1.05rem;">👥 إدارة الحلقات وتعيين المدرس والطلاب (تنفيذي فقط)</strong>
+        <button type="button" class="btn btn-soft" onclick="closeGroupManagerModal()">✕</button>
+      </div>
+      <div class="grid-3" style="margin-bottom:10px;">
+        <div><label for="grpIdInput">🆔 معرف الحلقة (group_id)</label><input type="text" id="grpIdInput" placeholder="مثال: GRP-1" /></div>
+        <div><label for="grpNameInput">🏷️ اسم الحلقة</label><input type="text" id="grpNameInput" placeholder="مثال: حلقة الفجر" /></div>
+        <div><label for="grpTgChatInput">💬 Telegram Chat ID</label><input type="text" id="grpTgChatInput" placeholder="اختياري" /></div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label for="grpTeacherSelect">👨‍🏫 المدرس المشرف على الحلقة</label>
+        <select id="grpTeacherSelect"></select>
+        <div class="hint" style="margin-top:4px;">أو أضف IDs إضافية مفصولة بفاصلة:</div>
+        <input type="text" id="grpExtraTeachers" placeholder="مثال: 1000, 1008" style="margin-top:4px;" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label for="grpStudentSearch">🎓 الطلاب النشطون (active)</label>
+        <input type="text" id="grpStudentSearch" placeholder="🔍 ابحث باسم الطالب أو ID..." oninput="renderGroupStudentsList()" style="margin-bottom:8px;" />
+        <div id="grpStudentsBox" class="group-check-grid" style="max-height:220px;overflow-y:auto;"></div>
+      </div>
+      <button type="button" id="saveGroupBtn" class="btn btn-brand" style="width:100%" onclick="saveGroupAssignment()">💾 حفظ الحلقة وتعيين الأعضاء</button>
+    </div>
+  </div>
 
   <!-- Modals -->
   <div id="raqaeqModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeRaqaeqModal()">
@@ -690,13 +785,14 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-cxzzPtjt47VKymAGWHUdfyKzGktbPhUco8DUkAesL-1RcGyJJuJxsDi0IyysyMBufw/exec";
-    const CLIENT_VERSION = "1.2.0";
+    const CLIENT_VERSION = "1.2.1";
     const RELOAD_GUARD_KEY = "etqan_reload_guard_ts";
     const KEYS = {
       ACCOUNTS: "etqan_acc_v5", LAST_ACC: "etqan_last_acc_v5", QUEUE: "etqan_q_v5",
       CACHE: "etqan_cache_v5_", LOC: "etqan_loc_v5", RQ: "etqan_rq_v2",
       POSTS: "etqan_posts_v1", ADHKAR_DATA: "etqan_adhkar_sheet_v1",
-      ADHKAR_COUNTS: "etqan_adhkar_v1_", LAST_AUTO_UPDATE: "etqan_last_auto_update_ts"
+      ADHKAR_COUNTS: "etqan_adhkar_v1_", LAST_AUTO_UPDATE: "etqan_last_auto_update_ts",
+      LOCAL_GROUPS: "etqan_local_groups_v1"
     };
     const AUTO_UPDATE_HOURS = 12;
     const PRAYERS = [
@@ -742,7 +838,7 @@
     let postsList = [], postImagePayload = null, latestPrayerTimings = null;
     let adhkarItems = [...FALLBACK_ADHKAR], adhkarCategories = ["الصباح", "المساء", "الصلاة", "التسبيح"], currentAdhkarCat = "الصباح";
     let isTopbarScrolled = false, lastScrollToggleAt = 0, scrollRafId = null, isCheckingUpdate = false;
-    let recGroups = [], recActiveGroupId = "", recSessions = [], recCanSend = false;
+    let recGroups = [], recActiveGroupId = "", recSessions = [], recCanSend = false, recRoster = [];
     let currentLocation = JSON.parse(localStorage.getItem(KEYS.LOC) || "null") || {
       mode: "manual", countryCode: "EG", countryName: "مصر", governorate: "", city: "القاهرة", method: 5, prompted: false
     };
@@ -1044,15 +1140,22 @@
     function closeProfileModal() { document.getElementById("profileModal").classList.add("hidden"); }
     function setAuthVisible(loggedIn) { document.getElementById("authStatusGroup").classList.toggle("hidden", !loggedIn); }
 
+    function isExecutiveRole(role) { return String(role || "").trim() === "تنفيذي"; }
+    function canSendRecitationRole(role) { const r = String(role || "").trim(); return r === "تنفيذي" || r === "معلم"; }
+
     function activateSessionFromData(res, pass, options = {}) {
       const { resetTab = false, showToast = true } = options;
       const prevSaved = getSavedAccounts().find(x => x.id === res.user.id);
       activeUser = { ...res.user, avatar: res.user.avatar || prevSaved?.avatar || "" }; activePassword = pass;
-      const isStaff = Boolean(activeUser.role && !activeUser.role.includes("طالب"));
+      const role = String(activeUser.role || "").trim();
+      const isStaff = Boolean(role && !role.includes("طالب"));
+      const isExec = isExecutiveRole(role);
+      const canSendRec = canSendRecitationRole(role);
       document.getElementById("loginView").classList.add("hidden"); document.getElementById("appView").classList.remove("hidden");
       document.getElementById("supervisorTabBtn").classList.toggle("hidden", !isStaff);
       document.getElementById("addRaqaeqToggleBtn").classList.toggle("hidden", !isStaff);
-      document.getElementById("recitationSenderCard")?.classList.toggle("hidden", !isStaff);
+      document.getElementById("manageGroupsBtn")?.classList.toggle("hidden", !isExec);
+      document.getElementById("recitationSenderCard")?.classList.toggle("hidden", !canSendRec);
       setAuthVisible(true); setHeaderAvatar(); applyUserData(res); updateSyncUI();
       if (resetTab) switchTab("home");
       if (showToast) showAccountToast(activeUser.name);
@@ -1075,7 +1178,7 @@
         else showAlert("تعذر التحقق من السيرفر في الخلفية؛ البيانات المعروضة من الكاش.", "warn");
       } finally { if (!isBackground) { btn.disabled = false; btn.textContent = "🚀 دخول إلى الحساب"; } }
     }
-    function logoutCurrent(clearSavedPass = true) { hideAccountToast(); toggleDrawer(false); if (clearSavedPass && activeUser?.id) removeAccountPass(activeUser.id); localStorage.removeItem(KEYS.LAST_ACC); activeUser = null; activePassword = ""; recGroups = []; recActiveGroupId = ""; recSessions = []; setAuthVisible(false); setHeaderAvatar(); document.getElementById("appView").classList.add("hidden"); document.getElementById("loginView").classList.remove("hidden"); renderSavedAccountsLogin(); }
+    function logoutCurrent(clearSavedPass = true) { hideAccountToast(); toggleDrawer(false); if (clearSavedPass && activeUser?.id) removeAccountPass(activeUser.id); localStorage.removeItem(KEYS.LAST_ACC); activeUser = null; activePassword = ""; recGroups = []; recActiveGroupId = ""; recSessions = []; recRoster = []; setAuthVisible(false); setHeaderAvatar(); document.getElementById("appView").classList.add("hidden"); document.getElementById("loginView").classList.remove("hidden"); renderSavedAccountsLogin(); }
     function tryAutoLoginOnBoot() {
       if (activeUser) return; const lastId = localStorage.getItem(KEYS.LAST_ACC); if (!lastId) return;
       const acc = getSavedAccounts().find(x => x.id === lastId); if (!acc || !acc.pass) return;
@@ -1116,7 +1219,23 @@
     function renderLeaderboard(list) { if (!list || !list.length) { document.getElementById("podiumTriangle").innerHTML = ""; document.getElementById("leaderboardCards").innerHTML = `<div class="hint">لا توجد بيانات بعد.</div>`; return; } const top = list.slice(0, 3), medals = { 0: "🥇 الأول", 1: "🥈 الثاني", 2: "🥉 الثالث" }, slotCls = { 0: "slot-1", 1: "slot-2", 2: "slot-3" }; document.getElementById("podiumTriangle").innerHTML = top.map((u, i) => `<div class="podium-slot ${slotCls[i]}"><div style="font-weight:900;margin-bottom:6px;">${medals[i]}</div>${u.avatar ? `<img class="avatar-lg" src="${u.avatar}" onerror="this.outerHTML='<div class=\\'avatar-fallback\\'>${(u.name || 'إ').charAt(0)}</div>'" />` : `<div class="avatar-fallback">${(u.name || 'إ').charAt(0)}</div>`}<div style="font-weight:900;">${u.name}</div><div class="hint">${u.role}</div><div style="font-size:1.55rem;font-weight:900;color:var(--brand);margin-top:4px;">${u.approvedPoints}</div><div class="hint">نقطة معتمدة</div></div>`).join(""); document.getElementById("leaderboardCards").innerHTML = list.slice(3).map((u, i) => `<div class="lb-row"><div style="display:flex;align-items:center;gap:10px;"><strong>#${i + 4}</strong><div><strong>${u.name}</strong><div class="hint">${u.role} • ${u.days} يوم</div></div></div><strong style="color:var(--brand);font-size:1.05rem;">${u.approvedPoints} نقطة</strong></div>`).join(""); }
     async function fetchLeaderboard() { const range = document.getElementById("lbRange")?.value || "all", now = new Date(); let from = "", to = ""; if (range === "week") { const d = new Date(now); d.setDate(d.getDate() - 7); from = getLocalDateStr(d); to = getLocalDateStr(now); } else if (range === "month") { const d = new Date(now); d.setDate(d.getDate() - 30); from = getLocalDateStr(d); to = getLocalDateStr(now); } else if (range === "custom") { from = document.getElementById("lbFrom").value; to = document.getElementById("lbTo").value; } try { const d = await getJson(`${SCRIPT_URL}?action=getLeaderboard&from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`); if (d.status === "success") renderLeaderboard(d.leaderboard || []); } catch (_) { renderLeaderboard([]); } }
 
-    /* ===================== دوال التسميع المعزولة وتعدد الجروبات ===================== */
+    /* ===================== دوال التسميع وإدارة الحلقات (تنفيذي فقط) ===================== */
+    function getLocalGroups() { try { return JSON.parse(localStorage.getItem(KEYS.LOCAL_GROUPS) || "[]"); } catch (_) { return []; } }
+    function setLocalGroups(list) { localStorage.setItem(KEYS.LOCAL_GROUPS, JSON.stringify(list)); }
+
+    function mergeGroupsWithLocal(serverGroups) {
+      const map = new Map();
+      (serverGroups || []).forEach(g => { if (g?.group_id) map.set(g.group_id, g); });
+      getLocalGroups().forEach(g => {
+        if (!g?.group_id) return;
+        const isExec = isExecutiveRole(activeUser?.role);
+        const uid = String(activeUser?.id || "");
+        const allowed = isExec || (g.teacherIds || []).includes(uid) || (g.studentIds || []).includes(uid);
+        if (allowed && !map.has(g.group_id)) map.set(g.group_id, g);
+      });
+      return Array.from(map.values());
+    }
+
     function renderRecGroupSwitcher() {
       const box = document.getElementById("recGroupSwitcher");
       if (!recGroups.length) {
@@ -1224,10 +1343,7 @@
         `;
       }
 
-      if (!sessions || sessions.length <= 1) {
-        histBox.innerHTML = "";
-        return;
-      }
+      if (!sessions || sessions.length <= 1) { histBox.innerHTML = ""; return; }
       histBox.innerHTML = `<div class="hint" style="margin-bottom:6px;font-weight:800;">🕘 سجل آخر جلسات الحلقة:</div>` + sessions.slice(1).map(s => `
         <div class="session-log-item">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
@@ -1253,23 +1369,102 @@
           document.getElementById("latestRecitationBox").innerHTML = `<div class="hint">${escapeHtml(res.message || "تعذر تحميل الجلسات.")}</div>`;
           return;
         }
-        recGroups = Array.isArray(res.groups) ? res.groups : [];
+        recGroups = mergeGroupsWithLocal(Array.isArray(res.groups) ? res.groups : []);
         recActiveGroupId = res.activeGroupId || (recGroups[0]?.group_id || "");
         recSessions = Array.isArray(res.sessions) ? res.sessions : [];
-        recCanSend = Boolean(res.canSend);
+        if (Array.isArray(res.roster) && res.roster.length) recRoster = res.roster;
+        recCanSend = canSendRecitationRole(activeUser.role) && recGroups.length > 0;
 
         renderRecGroupSwitcher();
         renderRecTargetGroups();
         renderRecitationView(res.latest || null, recSessions);
+        document.getElementById("manageGroupsBtn")?.classList.toggle("hidden", !isExecutiveRole(activeUser.role));
         document.getElementById("recitationSenderCard")?.classList.toggle("hidden", !recCanSend);
         onRecTypeChange();
       } catch (_) {
-        document.getElementById("latestRecitationBox").innerHTML = `<div class="hint">تعذر الاتصال بالسيرفر.</div>`;
+        recGroups = mergeGroupsWithLocal([]);
+        recActiveGroupId = recGroups[0]?.group_id || "";
+        renderRecGroupSwitcher();
+        renderRecTargetGroups();
+        renderRecitationView(null, []);
       }
     }
 
+    function openGroupManagerModal() {
+      if (!isExecutiveRole(activeUser?.role)) return showAlert("إدارة الحلقات متاحة للتنفيذي فقط.", "err");
+      const teachers = recRoster.filter(u => String(u.role || "").trim() === "معلم");
+      const tSel = document.getElementById("grpTeacherSelect");
+      tSel.innerHTML = teachers.length
+        ? teachers.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)} (${escapeHtml(t.id)})</option>`).join("")
+        : `<option value="1000">محمد القطب (1000)</option><option value="1008">نور الدين سيف (1008)</option>`;
+      document.getElementById("grpIdInput").value = "";
+      document.getElementById("grpNameInput").value = "";
+      document.getElementById("grpTgChatInput").value = "";
+      document.getElementById("grpExtraTeachers").value = "";
+      document.getElementById("grpStudentSearch").value = "";
+      renderGroupStudentsList();
+      document.getElementById("groupManagerModal").classList.remove("hidden");
+    }
+
+    function closeGroupManagerModal() { document.getElementById("groupManagerModal").classList.add("hidden"); }
+
+    function renderGroupStudentsList() {
+      const q = (document.getElementById("grpStudentSearch")?.value || "").trim().toLowerCase();
+      const students = recRoster.filter(u => String(u.role || "").trim() === "طالب" && String(u.status || "active").toLowerCase() === "active");
+      const filtered = students.filter(s => !q || String(s.name).toLowerCase().includes(q) || String(s.id).toLowerCase().includes(q));
+      const box = document.getElementById("grpStudentsBox");
+      if (!filtered.length) {
+        box.innerHTML = `<div class="hint">لا يوجد طلاب نشطون مطابقون (أو لم تُرجع القائمة من السيرفر بعد).</div>`;
+        return;
+      }
+      box.innerHTML = filtered.map(s => `
+        <label class="group-check-item">
+          <input type="checkbox" class="grp-student-cb" value="${escapeHtml(s.id)}" />
+          <span>${escapeHtml(s.name)} (${escapeHtml(s.id)})</span>
+        </label>
+      `).join("");
+    }
+
+    async function saveGroupAssignment() {
+      if (!isExecutiveRole(activeUser?.role)) return showAlert("غير مصرح.", "err");
+      const groupId = document.getElementById("grpIdInput").value.trim();
+      const groupName = document.getElementById("grpNameInput").value.trim();
+      const telegramChatId = document.getElementById("grpTgChatInput").value.trim();
+      const mainTeacher = document.getElementById("grpTeacherSelect").value;
+      const extraTeachers = document.getElementById("grpExtraTeachers").value.split(/[,،\s]+/).map(s => s.trim()).filter(Boolean);
+      const teacherIds = Array.from(new Set([mainTeacher, ...extraTeachers].filter(Boolean)));
+      const studentIds = Array.from(document.querySelectorAll(".grp-student-cb:checked")).map(el => el.value);
+
+      if (!groupId || !groupName) return showAlert("أدخل معرف الحلقة واسمها.", "warn");
+      const btn = document.getElementById("saveGroupBtn"); btn.disabled = true; btn.textContent = "⏳ جاري الحفظ...";
+
+      const localObj = { group_id: groupId, group_name: groupName, telegram_chat_id: telegramChatId, teacherIds, studentIds };
+      try {
+        const res = await postJson({
+          action: "saveGroupAssignment",
+          userId: activeUser.id,
+          password: activePassword,
+          groupId, groupName, telegramChatId, teacherIds, studentIds
+        });
+        const locals = getLocalGroups().filter(g => g.group_id !== groupId);
+        locals.push(localObj);
+        setLocalGroups(locals);
+        closeGroupManagerModal();
+        if (res.status === "success") showAlert("تم حفظ الحلقة وتعيين المدرس والطلاب.", "ok");
+        else showAlert("حُفظت الحلقة محليًا؛ أضف معالج saveGroupAssignment في Apps Script للمزامنة الدائمة.", "warn");
+        await loadRecitationData(groupId);
+      } catch (_) {
+        const locals = getLocalGroups().filter(g => g.group_id !== groupId);
+        locals.push(localObj);
+        setLocalGroups(locals);
+        closeGroupManagerModal();
+        showAlert("حُفظت الحلقة محليًا (تعذر الوصول للسيرفر).", "warn");
+        await loadRecitationData(groupId);
+      } finally { btn.disabled = false; btn.textContent = "💾 حفظ الحلقة وتعيين الأعضاء"; }
+    }
+
     async function sendRecitationAlert() {
-      if (!activeUser) return;
+      if (!activeUser || !canSendRecitationRole(activeUser.role)) return showAlert("غير مسموح إلا للتنفيذي والمعلم.", "err");
       const groupIds = Array.from(document.querySelectorAll(".rec-target-cb:checked")).map(el => el.value);
       if (!groupIds.length) return showAlert("اختر جروبًا واحدًا على الأقل.", "warn");
 
@@ -1278,32 +1473,16 @@
       const message = document.getElementById("recMessage").value.trim();
       if (!meetLink && !message) return showAlert("أدخل رسالة أو رابط الجلسة أولاً.", "warn");
 
-      const btn = document.getElementById("sendRecBtn");
-      btn.disabled = true; btn.textContent = "⏳ جاري الإرسال...";
+      const btn = document.getElementById("sendRecBtn"); btn.disabled = true; btn.textContent = "⏳ جاري الإرسال...";
       try {
-        const res = await postJson({
-          action: "sendRecitationAlert",
-          userId: activeUser.id,
-          userName: activeUser.name,
-          password: activePassword,
-          date: getLocalDateStr(),
-          groupIds,
-          type,
-          meetLink,
-          message
-        });
+        const res = await postJson({ action: "sendRecitationAlert", userId: activeUser.id, userName: activeUser.name, password: activePassword, date: getLocalDateStr(), groupIds, type, meetLink, message });
         if (res.status !== "success") return showAlert(res.message || "تعذر إرسال التنبيه.", "err");
-        document.getElementById("recMeetLink").value = "";
-        document.getElementById("recMessage").value = "";
-        document.getElementById("recTemplate").value = "";
+        document.getElementById("recMeetLink").value = ""; document.getElementById("recMessage").value = ""; document.getElementById("recTemplate").value = "";
         updateRecPreview();
         showAlert(res.message || "تم الحفظ والإرسال.", res.telegramSent ? "ok" : "warn");
         await loadRecitationData(groupIds[0] || recActiveGroupId);
-      } catch (_) {
-        showAlert("تعذر الاتصال بالسيرفر.", "err");
-      } finally {
-        btn.disabled = false; btn.textContent = "🚀 إرسال وحفظ الجلسة";
-      }
+      } catch (_) { showAlert("تعذر الاتصال بالسيرفر.", "err"); }
+      finally { btn.disabled = false; btn.textContent = "🚀 إرسال وحفظ الجلسة"; }
     }
 
     async function fetchSupervisorQueue() { try { const d = await postJson({ action: "getSupervisorQueue", userId: activeUser.id, password: activePassword }); if (d.status !== "success") return showAlert(d.message || "تعذر جلب المراجعة", "err"); supervisorQueueData = (d.queue || []).map((r, i) => ({ ...r, _uid: `${r.userId}_${r.date}_${r.rowIndex || i}` })); renderSupervisorQueue(); } catch (_) { showAlert("خطأ في جلب الطلبات.", "err"); } }
